@@ -1,0 +1,22 @@
+# BestPerfectDeals.com
+
+> Best Amazon deals in the USA, hand-picked every day. Christmas deals up to 70% off on Amazon (general sitewide claim). Every product links straight to Amazon — check the current price there; this site never lists prices by hand.
+
+## Key pages
+
+- [Home](https://bestperfectdeals.com/): Christmas deals, shop by department, today's picked deals, and Our Books by Maza Prince.
+- [Christmas Deals](https://bestperfectdeals.com/christmas/): hand-picked Christmas products on Amazon.
+- [Electronics](https://bestperfectdeals.com/electronics/): headphones, speakers, TVs and smart home.
+- [Computers & Accessories](https://bestperfectdeals.com/computers/): laptops, tablets, keyboards, monitors and storage.
+- [Laptops](https://bestperfectdeals.com/computers/laptops/): laptop deals on Amazon.
+- [Cell Phones & Accessories](https://bestperfectdeals.com/cell-phones/): Samsung, iPhone, Pixel, chargers and cases.
+- [Camera & Photo](https://bestperfectdeals.com/camera/): mirrorless, action and instant cameras, lenses and drones.
+- [Video Games](https://bestperfectdeals.com/video-games/): PlayStation, Xbox and Nintendo.
+- [Books](https://bestperfectdeals.com/books/): Our Books by Maza Prince, plus kids' books, fiction, educational and coloring books.
+- [Maza Prince Books](https://muse.ai/s/maza-prince-books-df70nxmxnuzxaxd/7HtSt5svcL2uIIQZVDETWippdCCXtTXzt6f3yw1KQyM): the author's book landing page.
+- [Search](https://bestperfectdeals.com/search/): search all 856 picked deals.
+
+## Notes
+
+- 856 picked products across 13 departments. As an Amazon Associate, BestPerfectDeals.com earns from qualifying purchases at no extra cost to the buyer (see the affiliate disclosure in the footer of every page).
+- Prices and availability live on Amazon only.
