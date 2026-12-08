@@ -29,13 +29,17 @@
   window.airportSearch=search;
   window.setupAirportInput=function(input,hidden,list){
     if(!input||!hidden||!list)return;
-    var items=[],active=-1;
+    var items=[],active=-1,saved=input.value;
     function close(){list.style.display='none';list.innerHTML='';items=[];active=-1;}
-    function pick(d){hidden.value=d.code;input.value=d.label;close();}
+    function pick(d){hidden.value=d.code;input.value=d.label;saved=d.label;close();}
     input._pickAirport=pick;
     function render(){
       var q=input.value.replace(/\([A-Z]{3}\)[^)]*$/,'').trim();
-      items=search(q); active=items.length?0:-1;
+      // Short/empty query: show popular airports instead of searching the
+      // pre-filled label (which matched only itself — one lonely choice).
+      items=q.length<2?['MCO','CAI','JFK','LHR','DXB','CDG','FRA','YYZ']
+        .map(function(c){return window.AIRPORT_BY_CODE[c];}).filter(Boolean):search(q);
+      active=items.length?0:-1;
       if(!items.length){close();return;}
       list.innerHTML='';
       items.forEach(function(d,i){
@@ -47,8 +51,11 @@
       list.style.display='block';
     }
     input.addEventListener('input',function(){hidden.value='';render();});
-    input.addEventListener('focus',function(){input.select();render();});
-    input.addEventListener('blur',function(){setTimeout(close,150);});
+    // On focus, clear the pre-filled label so typing starts fresh (any
+    // airport worldwide); restore it on blur if nothing new was chosen.
+    input.addEventListener('focus',function(){saved=input.value;input.value='';render();});
+    input.addEventListener('blur',function(){setTimeout(function(){
+      if(!input.value&&hidden.value)input.value=saved;close();},150);});
     input.addEventListener('keydown',function(e){
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
         if(!items.length){render();return;}
