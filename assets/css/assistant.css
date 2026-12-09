@@ -1,0 +1,39 @@
+/* Best Perfect Deals "Ask me" assistant widget */
+#bpd-ask-btn{position:fixed;right:16px;bottom:16px;z-index:99990;display:flex;align-items:center;gap:8px;background:#0b2a4a;color:#fff;border:2px solid #f5b301;border-radius:999px;padding:8px 16px 8px 8px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#bpd-ask-btn:hover{background:#123a63}
+#bpd-ask-btn .bpd-ask-ico{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+#bpd-ask-btn .bpd-ask-ico svg{width:26px;height:26px}
+#bpd-ask-panel{position:fixed;right:16px;bottom:84px;z-index:99991;width:370px;max-width:calc(100vw - 24px);height:540px;max-height:calc(100vh - 110px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#16283c}
+#bpd-ask-panel.open{display:flex}
+.bpd-ask-head{background:#0b2a4a;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.bpd-ask-head .bpd-ask-ico{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.bpd-ask-head .bpd-ask-ico svg{width:24px;height:24px}
+.bpd-ask-head h2{margin:0;font-size:16px}
+.bpd-ask-head p{margin:0;font-size:12px;opacity:.85}
+.bpd-ask-close{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:4px}
+.bpd-ask-msgs{flex:1;overflow-y:auto;padding:12px;background:#f4f7fa;display:flex;flex-direction:column;gap:10px}
+.bpd-msg{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.bpd-msg.bot{background:#fff;border:1px solid #dde5ee;align-self:flex-start;border-bottom-left-radius:4px}
+.bpd-msg.user{background:#14663c;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bpd-msg[dir="rtl"]{text-align:right}
+.bpd-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bpd-chip{background:#fff;border:1px solid #b9c9da;color:#0b2a4a;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.bpd-chip:hover{border-color:#f5b301}
+.bpd-cards{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.bpd-card{display:flex;gap:10px;background:#fff;border:1px solid #dde5ee;border-radius:12px;padding:8px;align-items:center}
+.bpd-card .bpd-thumb{width:58px;height:58px;flex:none;border-radius:8px;background-color:#eef2f6;background-size:500% 400%;background-repeat:no-repeat}
+.bpd-card .bpd-info{flex:1;min-width:0}
+.bpd-card .bpd-name{font-weight:600;font-size:13.5px;line-height:1.3}
+.bpd-card .bpd-dept{font-size:12px;color:#5b7186;margin:2px 0 6px}
+.bpd-btn{display:inline-block;background:#f5b301;color:#16283c!important;font-weight:700;font-size:13px;text-decoration:none;border-radius:8px;padding:7px 12px}
+.bpd-btn:hover{background:#ffc61a}
+.bpd-btn.alt{background:#14663c;color:#fff!important}
+.bpd-ask-form{display:flex;gap:8px;padding:10px;border-top:1px solid #dde5ee;background:#fff}
+.bpd-ask-form input{flex:1;border:1px solid #b9c9da;border-radius:999px;padding:10px 14px;font-size:15px;outline:none;min-width:0}
+.bpd-ask-form input:focus{border-color:#f5b301}
+.bpd-ask-form button{background:#b3202c;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.bpd-ask-foot{padding:6px 12px 9px;font-size:11px;color:#5b7186;background:#fff;text-align:center}
+@media (max-width:480px){#bpd-ask-panel{right:12px;bottom:78px}#bpd-ask-btn{right:12px;bottom:12px}}
+.bpd-ask-form .bpd-mic{background:#eef2f6;color:#0b2a4a;border:1px solid #b9c9da;border-radius:50%;width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.bpd-ask-form .bpd-mic.listening{background:#b3202c;color:#fff;border-color:#b3202c;animation:bpd-pulse 1.2s ease-in-out infinite}
+@keyframes bpd-pulse{0%,100%{box-shadow:0 0 0 0 rgba(179,32,44,.45)}50%{box-shadow:0 0 0 8px rgba(179,32,44,0)}}
