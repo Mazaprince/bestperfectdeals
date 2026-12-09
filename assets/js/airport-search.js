@@ -6,24 +6,57 @@
     .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
     .replace(/[\u064b-\u0652\u0640]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/(^| )ال(?=[\u0621-\u064a])/g,'$1').trim();}
+  // Country names (English) so typing a country (Egypt, Canada, Germany)
+  // shows its airports, not only city/airport names.
+  var regionNames=null;
+  try{regionNames=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){}
+  var ALIAS={US:'USA America United States of America',GB:'UK Britain England Scotland Wales United Kingdom',
+    AE:'UAE Emirates',KR:'South Korea',KP:'North Korea',NL:'Holland',CZ:'Czech Republic Czechia',
+    RU:'Russia',VN:'Vietnam',IR:'Iran',SY:'Syria',LA:'Laos',BO:'Bolivia',VE:'Venezuela',
+    TZ:'Tanzania',MD:'Moldova',BN:'Brunei',PS:'Palestine',TR:'Turkey Turkiye',CI:'Ivory Coast',
+    CV:'Cape Verde',SZ:'Swaziland Eswatini',MK:'Macedonia North Macedonia',BA:'Bosnia',
+    DO:'Dominican Republic',TT:'Trinidad',AG:'Antigua',KN:'Saint Kitts',LC:'Saint Lucia',
+    VC:'Saint Vincent',ST:'Sao Tome',FM:'Micronesia',MH:'Marshall Islands',SB:'Solomon Islands'};
+  function countryName(cc){
+    if(regionNames){try{var n=regionNames.of(cc);if(n&&n!==cc)return n;}catch(e){}}
+    return cc;}
+  // Major airports first when a whole country matches.
+  var MAJOR=('CAI HBE HRG SSH LXR ASW RMF GZA SPX ALY '+
+    'YYZ YVR YUL YYC YEG YOW YWG YHZ '+
+    'CDG ORY NCE LYS MRS TLS BOD NTE '+
+    'FRA MUC BER HAM DUS CGN STR '+
+    'LHR LGW STN MAN EDI BHX GLA '+
+    'JFK LAX ORD ATL DFW DEN SFO MIA MCO SEA LAS BOS EWR IAH PHX '+
+    'DXB AUH SHJ DOH RUH JED DMM KWI MCT BAH '+
+    'SYD MEL BNE PER ADL AKL WLG CHC '+
+    'MAD BCN LIS OPO FCO MXP VCE AMS BRU ZRH GVA VIE PRG WAW BUD ATH IST '+
+    'HND NRT ICN PEK PVG HKG SIN BKK KUL DEL BOM BLR HYD MAA').split(' ');
+  var RANK={}; MAJOR.forEach(function(c,i){RANK[c]=i;});
   var DATA=(window.AIRPORTS||[]).map(function(r){
-    return {code:r[0],en:r[1],ar:r[2],cc:r[3],
-      label:(lang==='ar'?(r[2]+' — '+r[1]):(r[1]+(r[2]&&r[2]!==r[1]?' — '+r[2]:'')))+' ('+r[0]+') · '+r[3],
-      hay:norm(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+(r[4]||'')),
+    var country=countryName(r[3]);
+    return {code:r[0],en:r[1],ar:r[2],cc:r[3],country:country,
+      // English-only labels (Mohamed, 2026-12-08): Airport name (CODE) only, no Arabic
+      label:r[1]+' ('+r[0]+')',
+      rank:(r[0] in RANK)?RANK[r[0]]:9999,
+      hay:norm(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+country+' '+(ALIAS[r[3]]||'')+' '+(r[4]||'')),
+      countryNorm:norm(country+' '+(ALIAS[r[3]]||'')),
       name:norm(r[1]+' '+r[2]+' '+(r[4]||''))};});
   window.AIRPORT_BY_CODE={}; DATA.forEach(function(d){window.AIRPORT_BY_CODE[d.code]=d;});
   function search(q){
     q=norm(q); if(q.length<2) return [];
     var scored=[];
     for(var i=0;i<DATA.length;i++){var d=DATA[i],s=-1;
-      if(d.code.toLowerCase()===q)s=0;
-      else if(d.name.indexOf(q)===0)s=1;
-      else if((' '+d.name).indexOf(' '+q)>=0)s=2;
-      else if(d.hay.indexOf(q)>=0)s=3;
+      if((' '+d.countryNorm+' ').indexOf(' '+q+' ')>=0)s=0;
+      else if(d.code.toLowerCase()===q)s=0;
+      else if(d.name.indexOf(q)===0)s=2;
+      else if(d.countryNorm.indexOf(q)===0||
+              (' '+d.countryNorm).indexOf(' '+q)>=0)s=2;
+      else if((' '+d.name).indexOf(' '+q)>=0)s=3;
+      else if(d.hay.indexOf(q)>=0)s=4;
       if(s>=0)scored.push([s,d]);}
     if(!scored.length){var sq=q.replace(/ /g,'');
       for(var j=0;j<DATA.length;j++){if(DATA[j].hay.replace(/ /g,'').indexOf(sq)>=0)scored.push([4,DATA[j]]);}}
-    scored.sort(function(a,b){return a[0]-b[0]||a[1].label.length-b[1].label.length;});
+    scored.sort(function(a,b){return a[0]-b[0]||a[1].rank-b[1].rank||a[1].label.length-b[1].label.length;});
     return scored.slice(0,8).map(function(x){return x[1];});
   }
   window.airportSearch=search;
