@@ -107,7 +107,7 @@
   }
 
   /* ---------- UI ---------- */
-  var CART = '<img src="/favicon-192x192.png" alt="" style="width:30px;height:30px">';
+  var CART = '<img src="/favicon.svg" alt="" style="width:30px;height:30px">';
   var MIC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
   var btn = document.createElement("button");
