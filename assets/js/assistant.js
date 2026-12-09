@@ -6,7 +6,6 @@
   "use strict";
   var TAG = "maza00-20";
   var FLIGHTS_SITE = "/flights/";
-  var FLIGHTS_MAZA = "https://mazaaroundtheworld.com";
 
   /* ---------- language helpers ---------- */
   function isArabic(s) { return /[\u0600-\u06FF]/.test(s || ""); }
@@ -185,8 +184,7 @@
       addHtml('<div class="bpd-cards"><div class="bpd-card"><div class="bpd-info">' +
         '<div class="bpd-name">' + (ar ? "ابحث عن رحلات واحجز" : "Search flights & book") + '</div>' +
         '<div class="bpd-dept">bestperfectdeals.com/flights</div>' +
-        '<a class="bpd-btn alt" href="' + FLIGHTS_SITE + '">' + (ar ? "افتح صفحة الطيران" : "Open the flights page") + "</a> " +
-        '<a class="bpd-btn" href="' + FLIGHTS_MAZA + '" target="_blank" rel="noopener">mazaaroundtheworld.com</a>' +
+        '<a class="bpd-btn alt" href="' + FLIGHTS_SITE + '">' + (ar ? "افتح صفحة الطيران" : "Open the flights page") + "</a>' +
         "</div></div></div>");
       return;
     }
