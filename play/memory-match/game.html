@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Memory Match Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #eef3ff;
+        --bg-soft: #ffffff;
+        --ink: #1d2440;
+        --ink-soft: #5a6285;
+        --line: #d5dcf5;
+        --accent: #6c4bd8;
+        --accent-ink: #ffffff;
+        --kids: #ff8a3d;
+        --kids-deep: #e56f1d;
+        --pro: #0e7c86;
+        --pro-deep: #0a5f66;
+        --gold: #f5b301;
+        --good: #1f9d55;
+        --bad: #d64545;
+        --card-back-a: #6c4bd8;
+        --card-back-b: #4a2fb0;
+        --card-face: #ffffff;
+        --card-matched: #e3f7e9;
+        --shadow: 0 6px 18px rgba(29, 36, 64, 0.12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12152a;
+          --bg-soft: #1d2138;
+          --ink: #eef0ff;
+          --ink-soft: #a6abd0;
+          --line: #333a5e;
+          --accent: #8f74ec;
+          --card-face: #262b47;
+          --card-matched: #173d28;
+          --shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+      h1, h2, h3 { font-family: "Fredoka", "Nunito", sans-serif; margin: 0; }
+      .screen { display: none; }
+      .screen.active { display: block; }
+
+      /* ---------- Home / mode select ---------- */
+      .hero { text-align: center; padding: 18px 0 8px; }
+      .hero h1 { font-size: clamp(2.1rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: 0.5px; }
+      .hero h1 .m1 { color: var(--accent); }
+      .hero h1 .m2 { color: var(--kids); }
+      .hero p { color: var(--ink-soft); font-size: 1.05rem; font-weight: 600; margin: 8px auto 0; max-width: 480px; }
+      .mini-cards { display: flex; justify-content: center; gap: 10px; margin: 20px 0 6px; }
+      .mini-card {
+        width: 52px; height: 68px; border-radius: 12px; display: grid; place-items: center;
+        font-size: 1.7rem; background: var(--card-face); border: 2px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .mini-card.back {
+        background: repeating-linear-gradient(45deg, var(--card-back-a) 0 10px, var(--card-back-b) 10px 20px);
+        border-color: var(--card-back-b);
+      }
+      .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+      @media (max-width: 560px) { .mode-grid { grid-template-columns: 1fr; } }
+      .mode-btn {
+        border: none; cursor: pointer; text-align: left; border-radius: var(--radius);
+        padding: 22px 20px; color: #fff; box-shadow: var(--shadow);
+        font-family: inherit; min-height: 44px;
+        transition: transform 0.12s ease;
+      }
+      .mode-btn:active { transform: scale(0.98); }
+      .mode-btn.kids { background: linear-gradient(150deg, var(--kids) 0%, var(--kids-deep) 100%); }
+      .mode-btn.pro { background: linear-gradient(150deg, var(--pro) 0%, var(--pro-deep) 100%); }
+      .mode-btn .mode-emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+      .mode-btn h2 { font-size: 1.5rem; font-weight: 600; }
+      .mode-btn p { margin: 6px 0 0; font-weight: 600; opacity: 0.92; font-size: 0.95rem; line-height: 1.45; }
+      .mode-btn .mode-tag {
+        display: inline-block; margin-top: 12px; background: rgba(255,255,255,0.22);
+        padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.4px;
+      }
+      .howto {
+        margin-top: 26px; background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+      }
+      .howto h3 { font-size: 1.1rem; margin-bottom: 8px; }
+      .howto ol { margin: 0; padding-left: 20px; color: var(--ink-soft); font-weight: 600; line-height: 1.7; }
+
+      /* ---------- Level select ---------- */
+      .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+      .back-btn {
+        border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink);
+        border-radius: 12px; padding: 8px 14px; font-family: inherit; font-weight: 800;
+        cursor: pointer; min-height: 44px; font-size: 0.95rem;
+      }
+      .topbar h2 { font-size: 1.6rem; font-weight: 600; }
+      .topbar .sub { color: var(--ink-soft); font-weight: 700; font-size: 0.9rem; }
+      .level-list { display: grid; gap: 12px; margin-top: 18px; }
+      .chapter-head {
+        margin: 16px 2px 0; font-family: "Fredoka", sans-serif; font-weight: 600;
+        font-size: 1.02rem; color: var(--ink);
+      }
+      .chapter-head:first-child { margin-top: 2px; }
+      .chapter-head .ch-sub { display: block; font-family: "Nunito", sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); margin-top: 2px; }
+      .level-btn {
+        display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+        background: var(--bg-soft); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 14px 16px; cursor: pointer; font-family: inherit; color: var(--ink);
+        min-height: 44px; box-shadow: var(--shadow);
+      }
+      .level-btn:not(:disabled):active { transform: scale(0.99); }
+      .level-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .level-num {
+        flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.3rem; color: #fff;
+      }
+      .kids-theme .level-num { background: var(--kids); }
+      .pro-theme .level-num { background: var(--pro); }
+      .level-info { flex: 1 1 auto; min-width: 0; }
+      .level-info h3 { font-size: 1.15rem; font-weight: 600; }
+      .level-info p { margin: 2px 0 0; color: var(--ink-soft); font-weight: 700; font-size: 0.88rem; }
+      .level-stars { font-size: 1rem; color: var(--gold); letter-spacing: 2px; white-space: nowrap; }
+      .level-stars .off { color: var(--line); }
+      .lock-ico { width: 22px; height: 22px; color: var(--ink-soft); flex: 0 0 auto; }
+
+      /* ---------- Game ---------- */
+      .hud {
+        display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px;
+      }
+      .hud .stat {
+        flex: 1 1 56px; background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: 14px; padding: 8px 4px; text-align: center; box-shadow: var(--shadow);
+      }
+      .hud .stat .label { font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; color: var(--ink-soft); text-transform: uppercase; }
+      .hud .stat .value { font-family: "Fredoka", sans-serif; font-size: 1.15rem; font-weight: 600; }
+      .hud .stat .value.danger { color: var(--bad); }
+      .hud .stat .value.hot { color: var(--kids-deep); }
+      .board {
+        display: grid; gap: 10px; margin: 0 auto;
+      }
+      .card {
+        perspective: 700px; border: none; background: none; padding: 0; cursor: pointer;
+        aspect-ratio: 3 / 4; min-height: 0; width: 100%;
+      }
+      .card:disabled { cursor: default; }
+      .card-inner {
+        display: block;
+        position: relative; width: 100%; height: 100%;
+        transform-style: preserve-3d; transition: transform 0.38s ease;
+      }
+      .card.flipped .card-inner { transform: rotateY(180deg); }
+      .card-face {
+        position: absolute; inset: 0; border-radius: 14px; display: grid; place-items: center;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        overflow: hidden;
+      }
+      .card-back {
+        background: repeating-linear-gradient(45deg, var(--card-back-a) 0 12px, var(--card-back-b) 12px 24px);
+        border: 2px solid var(--card-back-b);
+      }
+      .card-back::after {
+        content: "?"; font-family: "Fredoka", sans-serif; font-weight: 700;
+        color: rgba(255,255,255,0.85); font-size: clamp(1.2rem, 5vw, 2rem);
+      }
+      .card-front {
+        background: var(--card-face); border: 2px solid var(--line);
+        transform: rotateY(180deg); font-size: clamp(1.6rem, 7.5vw, 2.9rem);
+        user-select: none;
+      }
+      .card.matched .card-front { background: var(--card-matched); border-color: var(--good); }
+      .card.golden .card-front { border-color: var(--gold); }
+      .card.golden .card-front::after {
+        content: "★"; position: absolute; top: 2px; right: 6px;
+        font-size: 0.95rem; color: var(--gold);
+      }
+      .card.matched.golden .card-front { border-color: var(--gold); }
+      .card.matched { animation: pop 0.35s ease; }
+      @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.07); } 100% { transform: scale(1); } }
+      .game-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .btn {
+        border-radius: 14px; padding: 10px 18px; font-family: "Fredoka", sans-serif; font-weight: 600;
+        font-size: 1rem; cursor: pointer; min-height: 48px; border: 2px solid transparent;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); flex: 1 1 auto; }
+      .btn:disabled { opacity: 0.5; cursor: default; }
+      .btn-ghost { background: var(--bg-soft); color: var(--ink); border-color: var(--line); }
+      .btn-sound { flex: 0 0 auto; width: 52px; padding: 10px 0; font-size: 1.15rem; }
+      .preview-note {
+        text-align: center; font-weight: 800; color: var(--accent); margin: 4px 0 10px; min-height: 1.4em;
+      }
+
+      /* ---------- Overlay ---------- */
+      .overlay {
+        position: fixed; inset: 0; background: rgba(10, 12, 30, 0.62);
+        display: none; align-items: center; justify-content: center; padding: 18px; z-index: 40;
+      }
+      .overlay.show { display: flex; }
+      .panel {
+        background: var(--bg-soft); color: var(--ink); border-radius: 22px; padding: 28px 24px;
+        max-width: 420px; width: 100%; text-align: center; box-shadow: var(--shadow);
+        max-height: calc(100dvh - 40px); overflow-y: auto;
+      }
+      .panel h2 { font-size: 1.7rem; font-weight: 700; }
+      .panel .big-emoji { font-size: 3rem; display: block; margin-bottom: 6px; }
+      .panel p { color: var(--ink-soft); font-weight: 700; line-height: 1.55; }
+      .panel .stars { font-size: 2.2rem; color: var(--gold); letter-spacing: 6px; margin: 8px 0 2px; }
+      .panel .stars .off { color: var(--line); }
+      .panel .score-line { font-family: "Fredoka", sans-serif; font-size: 1.3rem; font-weight: 600; margin: 6px 0 2px; }
+      .panel .btn-row { display: grid; gap: 10px; margin-top: 18px; }
+      .panel .btn { width: 100%; }
+      .btn-kids { background: var(--kids); color: #fff; }
+      .btn-pro { background: var(--pro); color: #fff; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card-inner { transition: none; }
+        .card.matched { animation: none; }
+        .mode-btn:active, .level-btn:active { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ============ HOME ============ -->
+      <section id="screen-home" class="screen active">
+        <div class="hero">
+          <h1><span class="m1">Memory</span> <span class="m2">Match</span></h1>
+          <p>Flip the cards, find the matching pairs, and clear the board. 30 levels in each mode, across 3 chapters — the boards keep growing and the final levels take real time and a sharp memory to beat.</p>
+          <div class="mini-cards" aria-hidden="true">
+            <div class="mini-card back"></div>
+            <div class="mini-card">🦁</div>
+            <div class="mini-card back"></div>
+            <div class="mini-card">🦁</div>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-btn kids" id="btn-kids" type="button">
+            <span class="mode-emoji" aria-hidden="true">🧒</span>
+            <h2>Kids Mode</h2>
+            <p>Friendly pictures, no time pressure, and a peek at the cards before each level — but the peek gets shorter and the boards grow to 24 pairs by the final chapter.</p>
+            <span class="mode-tag">30 LEVELS · 3 CHAPTERS · AGES 4+</span>
+          </button>
+          <button class="mode-btn pro" id="btn-pro" type="button">
+            <span class="mode-emoji" aria-hidden="true">🏆</span>
+            <h2>Pro Mode</h2>
+            <p>Boards up to 24 pairs, a ticking clock that gets tighter every chapter, combo bonuses, and golden pairs that add bonus time.</p>
+            <span class="mode-tag">30 LEVELS · 3 CHAPTERS · AGAINST THE CLOCK</span>
+          </button>
+        </div>
+
+        <div class="howto">
+          <h3>How to play</h3>
+          <ol>
+            <li>Tap any card to flip it over.</li>
+            <li>Flip a second card — if the pictures match, the pair stays face up.</li>
+            <li>Match every pair to finish the level. Fewer moves and fast combos earn more points and more stars.</li>
+            <li>One pair in every level is golden ★ — match it for double points, plus 5 bonus seconds in Pro Mode.</li>
+            <li>Kids Mode has a Peek button: see every card for a second, a few times per level. Peeking caps that level at 2 stars.</li>
+            <li>Each mode has 3 chapters of 10 levels. Boards grow from 4 pairs to 24, the starting peek shrinks from 3 seconds to under a second, and Pro Mode gives you less time per pair — Chapter 3 is built to take days, not minutes.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ LEVEL SELECT ============ -->
+      <section id="screen-levels" class="screen">
+        <div class="topbar">
+          <button class="back-btn" id="btn-levels-back" type="button">← Modes</button>
+          <div>
+            <h2 id="levels-title">Kids Mode</h2>
+            <div class="sub" id="levels-sub">Pick a level</div>
+          </div>
+        </div>
+        <div class="level-list" id="level-list"></div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="screen-game" class="screen">
+        <div class="topbar">
+          <button class="back-btn" id="btn-game-back" type="button">← Levels</button>
+          <div>
+            <h2 id="game-title">Level 1</h2>
+            <div class="sub" id="game-sub"></div>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div class="stat"><div class="label">Score</div><div class="value" id="hud-score">0</div></div>
+          <div class="stat"><div class="label">Moves</div><div class="value" id="hud-moves">0</div></div>
+          <div class="stat"><div class="label">Pairs</div><div class="value" id="hud-pairs">0/0</div></div>
+          <div class="stat"><div class="label">Combo</div><div class="value" id="hud-combo">–</div></div>
+          <div class="stat"><div class="label" id="hud-time-label">Time</div><div class="value" id="hud-time">0:00</div></div>
+        </div>
+
+        <p class="preview-note" id="preview-note"></p>
+        <div class="board" id="board"></div>
+
+        <div class="game-actions">
+          <button class="btn btn-ghost" id="btn-peek" type="button">👀 Peek</button>
+          <button class="btn btn-ghost" id="btn-restart" type="button">↻ Restart Level</button>
+          <button class="btn btn-ghost btn-sound" id="btn-sound" type="button" aria-label="Toggle sound">🔊</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ OVERLAY ============ -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+      <div class="panel" id="overlay-panel"></div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ================= Data ================= */
+      var SETS = {
+        animals: ["🐶", "🐱", "🐰", "🦊", "🐼", "🐸", "🐵", "🦁", "🐯", "🐨", "🦄", "🐷"],
+        fruits:  ["🍎", "🍌", "🍇", "🍓", "🍊", "🍉", "🍒", "🍑", "🍍", "🥝", "🍐", "🥭"],
+        sea:     ["🐠", "🐙", "🦀", "🐳", "🐢", "🦈", "🐬", "🦑", "🐡", "🦐", "🐚", "🦭"],
+        road:    ["🚗", "🚌", "🚲", "✈️", "🚁", "⛵", "🚂", "🚕", "🚒", "🏍️", "🚜"],
+        sweets:  ["🍦", "🍩", "🍰", "🍭", "🍪", "🍫", "🧁", "🍬", "🍮", "🍯", "🍿", "🥞"],
+        sports:  ["⚽", "🏀", "🎾", "🏈", "⚾", "🏐", "🏓", "🏸", "🎱", "🎳", "🥊", "🏊"],
+        space:   ["🚀", "🪐", "⭐", "🌙", "☄️", "👽", "🛸", "🔭", "🌍", "☀️", "🌟", "🛰️"],
+        music:   ["🎸", "🥁", "🎺", "🎻", "🎷", "🎤", "🎧", "🎹", "🪕", "🎼", "🪗", "🎵"],
+        nature:  ["🌸", "🌲", "🍄", "🌵", "🌻", "🍁", "🌴", "🌷", "🦋", "🐝", "🌺", "🍀"],
+        world:   ["🗽", "🗼", "🏰", "🎡", "🏝️", "⛰️", "🏜️", "🌋", "🕌", "⛩️", "🏯", "🗿", "🎭", "🎪", "🚢"],
+        farm:    ["🐘", "🦒", "🦓", "🐄", "🐑", "🐐", "🐔", "🦆", "🦉", "🦩", "🐊", "🦘", "🐪", "🦙", "🦌"],
+        food:    ["🍔", "🍕", "🌮", "🌯", "🍟", "🍗", "🥪", "🥗", "🍜", "🍣", "🥞", "🧀", "🍳", "🥓", "🥟"],
+        faces:   ["😀", "😁", "😂", "🤣", "😊", "😍", "🤩", "😎", "🤠", "🥳", "😜", "😴", "🤯", "🥺", "😱"],
+        objects: ["📱", "💻", "⌚", "📷", "🔑", "🧸", "🎁", "📚", "✏️", "🕶️", "👑", "💎", "🔮", "🪄", "🎈"],
+        weather: ["☀️", "🌧️", "⛈️", "🌩️", "🌨️", "❄️", "🌈", "🌪️", "🔥", "💧", "🌊", "⚡", "🌫️", "🌤️", "🌡️"],
+        fantasy: ["🦸", "🧙", "🧚", "🧜", "🧞", "🧛", "🥷", "🦹", "🤖", "👻", "🎃", "🦖", "🦕", "🐲", "🧌"]
+      };
+
+      /* 30 levels per mode, in 3 chapters of 10. Boards grow from 4 to 24
+         pairs, the Kids preview shrinks from 3s to 0.7s, and the Pro clock
+         gets tighter per pair the deeper you go — the last levels are a
+         genuine long-term challenge, not a one-sitting finish. */
+      var CHAPTERS = {
+        kids: ["Chapter 1 · Getting Started", "Chapter 2 · Bigger Boards", "Chapter 3 · Memory Masters"],
+        pro:  ["Chapter 1 · Warm-Up League", "Chapter 2 · Pro League", "Chapter 3 · Grand Master League"]
+      };
+
+      var MODES = {
+        kids: {
+          name: "Kids Mode",
+          themeClass: "kids-theme",
+          btnClass: "btn-kids",
+          timed: false,
+          levels: [
+            { name: "Animal Friends", sets: ["animals"], pairs: 4,  previewMs: 3000 },
+            { name: "Yummy Fruits",   sets: ["fruits"],  pairs: 6,  previewMs: 3000 },
+            { name: "Sea World",      sets: ["sea"],     pairs: 8,  previewMs: 2800 },
+            { name: "On the Road",    sets: ["road"],    pairs: 10, previewMs: 2600 },
+            { name: "Sweet Treats",   sets: ["sweets"],  pairs: 10, previewMs: 2400 },
+            { name: "Music Makers",   sets: ["music"],   pairs: 12, previewMs: 2200 },
+            { name: "Nature Walk",    sets: ["nature"],  pairs: 12, previewMs: 2000 },
+            { name: "Star Gazers",    sets: ["space"],   pairs: 12, previewMs: 1800 },
+            { name: "Zoo & Sea Mix",  sets: ["animals", "sea"], pairs: 14, previewMs: 1800 },
+            { name: "Super Mix Party", sets: ["fruits", "sweets", "road"], pairs: 14, previewMs: 1500 },
+            { name: "Farm Friends",   sets: ["farm"],    pairs: 14, previewMs: 1400 },
+            { name: "Yummy Fast Food", sets: ["food"],   pairs: 14, previewMs: 1400 },
+            { name: "Funny Faces",    sets: ["faces"],   pairs: 14, previewMs: 1350 },
+            { name: "Treasure Box",   sets: ["objects"], pairs: 15, previewMs: 1300 },
+            { name: "Weather Watch",  sets: ["weather"], pairs: 15, previewMs: 1250 },
+            { name: "Magic & Heroes", sets: ["fantasy"], pairs: 15, previewMs: 1200 },
+            { name: "Sports Party",   sets: ["sports", "sweets"], pairs: 16, previewMs: 1200 },
+            { name: "Ocean & Sky",    sets: ["sea", "space"], pairs: 16, previewMs: 1150 },
+            { name: "Farm & Forest",  sets: ["farm", "nature"], pairs: 16, previewMs: 1100 },
+            { name: "Food Festival",  sets: ["food", "fruits"], pairs: 17, previewMs: 1050 },
+            { name: "Happy Mix",      sets: ["faces", "objects"], pairs: 17, previewMs: 1000 },
+            { name: "Animal Kingdom II", sets: ["animals", "farm"], pairs: 18, previewMs: 1000 },
+            { name: "Road & World",   sets: ["road", "world"], pairs: 18, previewMs: 950 },
+            { name: "Sweet Music",    sets: ["sweets", "music"], pairs: 18, previewMs: 900 },
+            { name: "Nature & Weather", sets: ["nature", "weather"], pairs: 19, previewMs: 900 },
+            { name: "Sea Creatures II", sets: ["sea", "farm"], pairs: 19, previewMs: 850 },
+            { name: "Space Heroes",   sets: ["space", "fantasy"], pairs: 20, previewMs: 800 },
+            { name: "Everything Yummy", sets: ["fruits", "sweets", "food"], pairs: 20, previewMs: 800 },
+            { name: "Faces, Fun & Games", sets: ["faces", "sports", "objects"], pairs: 22, previewMs: 750 },
+            { name: "Ultimate Memory Party", sets: ["animals", "sea", "space", "world"], pairs: 24, previewMs: 700 }
+          ]
+        },
+        pro: {
+          name: "Pro Mode",
+          themeClass: "pro-theme",
+          btnClass: "btn-pro",
+          timed: true,
+          levels: [
+            { name: "Warm Up",        sets: ["sports"], pairs: 6,  seconds: 60 },
+            { name: "Speed Round",    sets: ["space"],  pairs: 8,  seconds: 75 },
+            { name: "Brain Teaser",   sets: ["music"],  pairs: 10, seconds: 95 },
+            { name: "Nature Memory",  sets: ["nature"], pairs: 12, seconds: 120 },
+            { name: "World Tour",     sets: ["world"],  pairs: 15, seconds: 150 },
+            { name: "Sweet Rush",     sets: ["sweets"], pairs: 12, seconds: 90 },
+            { name: "Deep Sea Dash",  sets: ["sea"],    pairs: 12, seconds: 100 },
+            { name: "Fruit & Candy",  sets: ["fruits", "sweets"], pairs: 14, seconds: 115 },
+            { name: "Animal Kingdom", sets: ["animals", "nature"], pairs: 15, seconds: 135 },
+            { name: "Grand Champion", sets: ["world", "space", "music"], pairs: 18, seconds: 170 },
+            { name: "Farm Rush",      sets: ["farm"],    pairs: 14, seconds: 110 },
+            { name: "Fast Food Frenzy", sets: ["food"],  pairs: 14, seconds: 105 },
+            { name: "Face Frenzy",    sets: ["faces"],   pairs: 15, seconds: 115 },
+            { name: "Treasure Hunt",  sets: ["objects"], pairs: 15, seconds: 110 },
+            { name: "Storm Watch",    sets: ["weather"], pairs: 15, seconds: 105 },
+            { name: "Hero Rush",      sets: ["fantasy", "faces"], pairs: 16, seconds: 120 },
+            { name: "Fruit & Farm",   sets: ["fruits", "farm"], pairs: 16, seconds: 115 },
+            { name: "Deep Space II",  sets: ["space", "fantasy"], pairs: 17, seconds: 125 },
+            { name: "Road Warriors",  sets: ["road", "sports"], pairs: 17, seconds: 120 },
+            { name: "World & Weather", sets: ["world", "weather"], pairs: 18, seconds: 130 },
+            { name: "Animal Rush II", sets: ["animals", "farm"], pairs: 18, seconds: 125 },
+            { name: "Sea & Sweets",   sets: ["sea", "sweets"], pairs: 19, seconds: 135 },
+            { name: "Music & Faces",  sets: ["music", "faces"], pairs: 19, seconds: 130 },
+            { name: "Food & Sport",   sets: ["food", "sports"], pairs: 20, seconds: 140 },
+            { name: "Nature Storm",   sets: ["nature", "weather"], pairs: 20, seconds: 135 },
+            { name: "Ocean Heroes",   sets: ["sea", "fantasy"], pairs: 21, seconds: 145 },
+            { name: "Treasure World", sets: ["objects", "world"], pairs: 21, seconds: 140 },
+            { name: "Mega Mix I",     sets: ["animals", "space", "music"], pairs: 22, seconds: 150 },
+            { name: "Mega Mix II",    sets: ["fruits", "sea", "faces", "food"], pairs: 23, seconds: 155 },
+            { name: "Grand Master Final", sets: ["world", "space", "fantasy", "objects"], pairs: 24, seconds: 160 }
+          ]
+        }
+      };
+
+      /* ================= State (this session only) ================= */
+      var progress = {
+        kids: { unlocked: 1, stars: MODES.kids.levels.map(function () { return 0; }), total: 0 },
+        pro:  { unlocked: 1, stars: MODES.pro.levels.map(function () { return 0; }), total: 0 }
+      };
+      var soundOn = true;
+      var currentMode = "kids";
+      var game = null; // active level state
+      var timerId = null;
+
+      /* ================= Sound (WebAudio, no files) ================= */
+      var audioCtx = null;
+      function beep(freq, dur, delay, type, vol) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var t = audioCtx.currentTime + (delay || 0);
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(vol || 0.12, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + dur);
+        } catch (e) { /* sound is a bonus, never break the game */ }
+      }
+      function sndFlip()  { beep(520, 0.08, 0, "triangle", 0.08); }
+      function sndMatch() { beep(660, 0.1, 0, "sine", 0.12); beep(880, 0.14, 0.09, "sine", 0.12); }
+      function sndMiss()  { beep(220, 0.15, 0, "sawtooth", 0.05); }
+      function sndWin()   { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, 0.16, i * 0.11, "triangle", 0.12); }); }
+      function sndLose()  { [392, 330, 262].forEach(function (f, i) { beep(f, 0.18, i * 0.13, "triangle", 0.1); }); }
+
+      /* ================= Helpers ================= */
+      function $(id) { return document.getElementById(id); }
+      function showScreen(id) {
+        ["screen-home", "screen-levels", "screen-game"].forEach(function (s) {
+          $(s).classList.toggle("active", s === id);
+        });
+        window.scrollTo(0, 0);
+      }
+      function fmtTime(sec) {
+        sec = Math.max(0, Math.floor(sec));
+        return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+      }
+      function shuffle(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return arr;
+      }
+      function starStr(n) {
+        var s = "";
+        for (var i = 0; i < 3; i++) s += '<span class="' + (i < n ? "" : "off") + '">★</span>';
+        return s;
+      }
+      function gridCols(pairs) {
+        var narrow = window.innerWidth < 560;
+        if (pairs <= 4) return 4;
+        if (pairs <= 6) return 4;
+        if (pairs <= 8) return 4;
+        if (pairs <= 10) return 5;
+        if (pairs <= 12) return narrow ? 4 : 6;
+        if (pairs <= 15) return narrow ? 5 : 6;
+        if (pairs <= 18) return 6;
+        return narrow ? 6 : 8;
+      }
+
+      /* ================= Level select ================= */
+      function openLevels(modeKey) {
+        currentMode = modeKey;
+        var mode = MODES[modeKey];
+        var prog = progress[modeKey];
+        $("levels-title").textContent = mode.name;
+        $("levels-sub").textContent = (prog.unlocked - 1) + " of " + mode.levels.length + " levels cleared · Total score: " + prog.total + " points";
+        var list = $("level-list");
+        list.className = "level-list " + mode.themeClass;
+        list.innerHTML = "";
+        var chapterSubs = mode.timed
+          ? ["Boards up to 18 pairs — learn the ropes.", "New picture sets and a tighter clock.", "Up to 24 pairs with the least time per pair. Only sharp memories finish this."]
+          : ["Small boards and a long look before you start.", "Bigger boards, new picture sets, and a shorter look.", "Huge boards up to 24 pairs and barely a glance to memorize them."];
+        mode.levels.forEach(function (lv, idx) {
+          if (idx % 10 === 0) {
+            var head = document.createElement("div");
+            head.className = "chapter-head";
+            head.innerHTML = CHAPTERS[modeKey][idx / 10] + '<span class="ch-sub">' + chapterSubs[idx / 10] + "</span>";
+            list.appendChild(head);
+          }
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "level-btn";
+          var locked = idx + 1 > prog.unlocked;
+          btn.disabled = locked;
+          var detail = lv.pairs + " pairs to match";
+          if (lv.sets.length > 1) detail += " · mixed picture sets";
+          if (mode.timed) detail += " · " + lv.seconds + " seconds on the clock";
+          else if (lv.previewMs) detail += " · " + (lv.previewMs / 1000).toFixed(1).replace(/\.0$/, "") + "s to memorize at the start";
+          var right = locked
+            ? '<svg class="lock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'
+            : '<span class="level-stars">' + starStr(prog.stars[idx]) + "</span>";
+          btn.innerHTML =
+            '<span class="level-num">' + (idx + 1) + "</span>" +
+            '<span class="level-info"><h3>' + lv.name + "</h3><p>" +
+            (locked ? "Finish the level before this one to unlock" : detail) + "</p></span>" + right;
+          if (!locked) {
+            btn.addEventListener("click", function () { startLevel(modeKey, idx); });
+          }
+          list.appendChild(btn);
+        });
+        showScreen("screen-levels");
+      }
+
+      /* ================= Game ================= */
+      function startLevel(modeKey, idx) {
+        stopTimer();
+        hideOverlay();
+        var mode = MODES[modeKey];
+        var lv = mode.levels[idx];
+        var pool = [];
+        lv.sets.forEach(function (s) { pool = pool.concat(SETS[s]); });
+        pool = pool.filter(function (f, i) { return pool.indexOf(f) === i; });
+        var faces = shuffle(pool.slice()).slice(0, lv.pairs);
+        var deck = shuffle(faces.concat(faces).map(function (face, i) {
+          return { id: i, face: face, matched: false };
+        }));
+        game = {
+          modeKey: modeKey, idx: idx, level: lv, mode: mode, deck: deck,
+          open: [], lock: false, moves: 0, matchedPairs: 0, score: 0,
+          streak: 0, elapsed: 0, timeLeft: lv.seconds || 0, over: false,
+          previewing: (lv.previewMs || 0) > 0,
+          goldenFace: faces[Math.floor(Math.random() * faces.length)],
+          peeksLeft: mode.timed ? 0 : (lv.pairs >= 18 ? 4 : lv.pairs >= 12 ? 3 : 2),
+          peekUsed: false, peeking: false
+        };
+        $("game-title").textContent = "Level " + (idx + 1) + " · " + lv.name;
+        $("game-sub").textContent = mode.name + (mode.timed ? " · beat the clock!" : " · take your time");
+        $("hud-time-label").textContent = mode.timed ? "Time Left" : "Time";
+        $("btn-peek").style.display = mode.timed ? "none" : "";
+        buildBoard();
+        updateHud();
+        updatePeekBtn();
+        showScreen("screen-game");
+
+        if (game.previewing) {
+          $("preview-note").textContent = "Memorize the cards… spot the golden ★ pair!";
+          flipAll(true);
+          setTimeout(function () {
+            if (!game || game.over) return;
+            flipAll(false);
+            game.previewing = false;
+            $("preview-note").textContent = "";
+            updatePeekBtn();
+            startTimer();
+          }, lv.previewMs);
+        } else {
+          $("preview-note").textContent = "";
+          startTimer();
+        }
+      }
+
+      function buildBoard() {
+        var board = $("board");
+        board.innerHTML = "";
+        board.style.gridTemplateColumns = "repeat(" + gridCols(game.level.pairs) + ", 1fr)";
+        board.style.gap = game.level.pairs >= 18 ? "7px" : "";
+        board.style.maxWidth = (game.level.pairs >= 20 ? 780 : game.level.pairs >= 15 ? 720 : game.level.pairs >= 12 ? 680 : 560) + "px";
+        game.deck.forEach(function (cardData) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "card" + (cardData.face === game.goldenFace ? " golden" : "");
+          btn.setAttribute("aria-label", "Hidden card");
+          btn.innerHTML =
+            '<span class="card-inner">' +
+              '<span class="card-face card-back"></span>' +
+              '<span class="card-face card-front">' + cardData.face + "</span>" +
+            "</span>";
+          btn.addEventListener("click", function () { onCardTap(btn, cardData); });
+          cardData.el = btn;
+          board.appendChild(btn);
+        });
+      }
+
+      function flipAll(up) {
+        game.deck.forEach(function (c) { c.el.classList.toggle("flipped", up); });
+      }
+
+      var noteTimer = null;
+      function flashNote(text) {
+        var el = $("preview-note");
+        el.textContent = text;
+        if (noteTimer) clearTimeout(noteTimer);
+        noteTimer = setTimeout(function () {
+          if (game && !game.previewing) el.textContent = "";
+        }, 1800);
+      }
+
+      function updatePeekBtn() {
+        var btn = $("btn-peek");
+        if (!game || game.mode.timed) return;
+        btn.textContent = "👀 Peek · " + game.peeksLeft + " left";
+        btn.disabled = game.peeksLeft <= 0 || game.previewing || game.over || game.peeking;
+      }
+
+      function doPeek() {
+        if (!game || game.over || game.lock || game.previewing || game.peeking) return;
+        if (game.mode.timed || game.peeksLeft <= 0) return;
+        game.peeksLeft--;
+        game.peekUsed = true;
+        game.peeking = true;
+        game.lock = true;
+        var peeked = [];
+        game.deck.forEach(function (c) {
+          if (!c.matched && game.open.indexOf(c) === -1 && !c.el.classList.contains("flipped")) {
+            c.el.classList.add("flipped");
+            c.el.setAttribute("aria-label", "Card showing " + c.face);
+            peeked.push(c);
+          }
+        });
+        sndFlip();
+        updatePeekBtn();
+        setTimeout(function () {
+          peeked.forEach(function (c) {
+            c.el.classList.remove("flipped");
+            c.el.setAttribute("aria-label", "Hidden card");
+          });
+          if (game) { game.peeking = false; game.lock = false; updatePeekBtn(); }
+        }, 1000);
+      }
+
+      function onCardTap(btn, cardData) {
+        if (!game || game.over || game.lock || game.previewing) return;
+        if (cardData.matched || btn.classList.contains("flipped")) return;
+        btn.classList.add("flipped");
+        btn.setAttribute("aria-label", "Card showing " + cardData.face);
+        sndFlip();
+        game.open.push(cardData);
+        if (game.open.length < 2) return;
+
+        game.moves++;
+        var a = game.open[0], b = game.open[1];
+        game.open = [];
+        if (a.face === b.face) {
+          a.matched = b.matched = true;
+          a.el.classList.add("matched"); b.el.classList.add("matched");
+          a.el.disabled = b.el.disabled = true;
+          game.matchedPairs++;
+          game.streak++;
+          var pts = 100 + (game.streak - 1) * 25;
+          if (a.face === game.goldenFace) {
+            pts *= 2;
+            if (game.mode.timed) {
+              game.timeLeft += 5;
+              flashNote("★ Golden pair! Double points and +5 seconds");
+            } else {
+              flashNote("★ Golden pair! Double points");
+            }
+          }
+          game.score += pts;
+          sndMatch();
+          updateHud();
+          if (game.matchedPairs === game.level.pairs) finishLevel(true);
+        } else {
+          game.streak = 0;
+          game.lock = true;
+          sndMiss();
+          updateHud();
+          setTimeout(function () {
+            [a, b].forEach(function (c) {
+              c.el.classList.remove("flipped");
+              c.el.setAttribute("aria-label", "Hidden card");
+            });
+            game.lock = false;
+          }, 750);
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(function () {
+          if (!game || game.over) { stopTimer(); return; }
+          if (game.mode.timed) {
+            game.timeLeft--;
+            if (game.timeLeft <= 10 && game.timeLeft > 0) beep(980, 0.05, 0, "square", 0.04);
+            if (game.timeLeft <= 0) { game.timeLeft = 0; updateHud(); finishLevel(false); return; }
+          } else {
+            game.elapsed++;
+          }
+          updateHud();
+        }, 1000);
+      }
+      function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+      function updateHud() {
+        if (!game) return;
+        $("hud-score").textContent = game.score;
+        $("hud-moves").textContent = game.moves;
+        $("hud-pairs").textContent = game.matchedPairs + "/" + game.level.pairs;
+        var cEl = $("hud-combo");
+        cEl.textContent = game.streak > 0 ? "×" + game.streak : "–";
+        cEl.classList.toggle("hot", game.streak >= 3);
+        var tEl = $("hud-time");
+        if (game.mode.timed) {
+          tEl.textContent = fmtTime(game.timeLeft);
+          tEl.classList.toggle("danger", game.timeLeft <= 10);
+        } else {
+          tEl.textContent = fmtTime(game.elapsed);
+          tEl.classList.remove("danger");
+        }
+      }
+
+      function calcStars(won) {
+        if (!won) return 0;
+        var pairs = game.level.pairs;
+        if (game.mode.timed) {
+          var frac = game.timeLeft / game.level.seconds;
+          if (game.moves <= pairs * 1.5 && frac >= 0.35) return 3;
+          if (game.moves <= pairs * 2.2 && frac >= 0.12) return 2;
+          return 1;
+        }
+        var s = 1;
+        if (game.moves <= Math.ceil(pairs * 1.4)) s = 3;
+        else if (game.moves <= Math.ceil(pairs * 2.1)) s = 2;
+        if (game.peekUsed) s = Math.min(s, 2);
+        return s;
+      }
+
+      function finishLevel(won) {
+        game.over = true;
+        stopTimer();
+        var prog = progress[game.modeKey];
+        var stars = calcStars(won);
+        var bonus = 0;
+        if (won) {
+          if (game.mode.timed) bonus = game.timeLeft * 5;
+          else bonus = Math.max(0, (game.level.pairs * 3 - game.moves)) * 10;
+          game.score += bonus;
+          if (stars > prog.stars[game.idx]) prog.stars[game.idx] = stars;
+          if (game.idx + 1 < game.mode.levels.length && game.idx + 2 > prog.unlocked) prog.unlocked = game.idx + 2;
+          prog.total += game.score;
+          sndWin();
+        } else {
+          sndLose();
+        }
+        updateHud();
+        setTimeout(function () { showEndPanel(won, stars, bonus); }, won ? 450 : 150);
+      }
+
+      /* ================= Overlay panels ================= */
+      function showOverlay(html) {
+        $("overlay-panel").innerHTML = html;
+        $("overlay").classList.add("show");
+      }
+      function hideOverlay() { $("overlay").classList.remove("show"); }
+
+      function showEndPanel(won, stars, bonus) {
+        var mode = game.mode, idx = game.idx;
+        var isLast = idx === mode.levels.length - 1;
+        var btnClass = mode.btnClass;
+        var html = "";
+        if (won && isLast) {
+          html =
+            '<span class="big-emoji" aria-hidden="true">👑</span>' +
+            "<h2>You finished " + mode.name + "!</h2>" +
+            '<div class="stars">' + starStr(stars) + "</div>" +
+            '<p class="score-line">Final level score: ' + game.score + " points</p>" +
+            "<p>Amazing memory! You cleared every level in " + mode.name +
+            ". Your total score is now " + progress[game.modeKey].total + " points. Play again to beat it!</p>" +
+            '<div class="btn-row">' +
+              '<button class="btn ' + btnClass + '" id="ov-again" type="button">Play Level Again</button>' +
+              '<button class="btn btn-ghost" id="ov-levels" type="button">All Levels</button>' +
+              '<button class="btn btn-ghost" id="ov-home" type="button">Home</button>' +
+            "</div>";
+        } else if (won) {
+          html =
+            '<span class="big-emoji" aria-hidden="true">🎉</span>' +
+            "<h2>Level Complete!</h2>" +
+            '<div class="stars">' + starStr(stars) + "</div>" +
+            '<p class="score-line">' + game.score + " points</p>" +
+            "<p>" + game.matchedPairs + " pairs matched in " + game.moves + " moves" +
+            (bonus > 0 ? " — including a " + bonus + " point bonus." : ".") +
+            " Level " + (idx + 2) + " is now unlocked!</p>" +
+            '<div class="btn-row">' +
+              '<button class="btn ' + btnClass + '" id="ov-next" type="button">Next Level →</button>' +
+              '<button class="btn btn-ghost" id="ov-again" type="button">Play Again</button>' +
+              '<button class="btn btn-ghost" id="ov-levels" type="button">All Levels</button>' +
+            "</div>";
+        } else {
+          html =
+            '<span class="big-emoji" aria-hidden="true">⏰</span>' +
+            "<h2>Time's Up!</h2>" +
+            "<p>You matched " + game.matchedPairs + " of " + game.level.pairs +
+            " pairs before the clock ran out. Give it another try — you were close!</p>" +
+            '<div class="btn-row">' +
+              '<button class="btn ' + btnClass + '" id="ov-again" type="button">Try Again</button>' +
+              '<button class="btn btn-ghost" id="ov-levels" type="button">All Levels</button>' +
+              '<button class="btn btn-ghost" id="ov-home" type="button">Home</button>' +
+            "</div>";
+        }
+        showOverlay(html);
+        var modeKey = game.modeKey;
+        var next = $("ov-next"), again = $("ov-again"), levels = $("ov-levels"), home = $("ov-home");
+        if (next) next.addEventListener("click", function () { startLevel(modeKey, idx + 1); });
+        if (again) again.addEventListener("click", function () { startLevel(modeKey, idx); });
+        if (levels) levels.addEventListener("click", function () { hideOverlay(); openLevels(modeKey); });
+        if (home) home.addEventListener("click", function () { hideOverlay(); showScreen("screen-home"); });
+      }
+
+      /* ================= Wiring ================= */
+      $("btn-kids").addEventListener("click", function () { openLevels("kids"); });
+      $("btn-pro").addEventListener("click", function () { openLevels("pro"); });
+      $("btn-levels-back").addEventListener("click", function () { showScreen("screen-home"); });
+      $("btn-game-back").addEventListener("click", function () {
+        stopTimer(); game = null; openLevels(currentMode);
+      });
+      $("btn-restart").addEventListener("click", function () {
+        if (game) startLevel(game.modeKey, game.idx);
+      });
+      $("btn-peek").addEventListener("click", doPeek);
+      $("btn-sound").addEventListener("click", function () {
+        soundOn = !soundOn;
+        $("btn-sound").textContent = soundOn ? "🔊" : "🔇";
+        if (soundOn) sndFlip();
+      });
+    </script>
+  </body>
+</html>

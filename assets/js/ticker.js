@@ -32,3 +32,20 @@
     document.head.appendChild(s);
   }
 })();
+
+/* Play Free Games nav entry: inserted after Video Games on every page. */
+(function () {
+  "use strict";
+  try {
+    var nav = document.getElementById("catNav");
+    if (!nav || nav.querySelector('a[href="/play/"]')) return;
+    var vg = nav.querySelector('a[href="/video-games/"]');
+    var a = document.createElement("a");
+    a.href = "/play/";
+    a.id = "play-nav-link";
+    a.textContent = "\uD83C\uDFAE Play Free Games";
+    if (location.pathname.indexOf("/play/") === 0) a.className = "active";
+    if (vg && vg.nextSibling) nav.insertBefore(a, vg.nextSibling);
+    else nav.appendChild(a);
+  } catch (e) { /* nav is decorative here; never break the page */ }
+})();

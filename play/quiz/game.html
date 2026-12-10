@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Quiz Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"] { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eceeff;
+        --bg-blob-1: #c9d4ff;
+        --bg-blob-2: #ffd9ec;
+        --card: #ffffff;
+        --card-soft: #f4f5ff;
+        --ink: #23204d;
+        --ink-soft: #5b578a;
+        --line: #d9dbf5;
+        --brand: #5a3ee0;
+        --brand-dark: #452cc0;
+        --kids: #ff8a3d;
+        --kids-dark: #e56f1d;
+        --pro: #0e9bb5;
+        --pro-dark: #0a7d92;
+        --good: #1faa55;
+        --good-bg: #dcf7e6;
+        --bad: #e23a4e;
+        --bad-bg: #ffe0e4;
+        --gold: #f5a800;
+        --shadow: 0 10px 0 rgba(35, 32, 77, 0.10), 0 18px 34px rgba(35, 32, 77, 0.14);
+        --shadow-sm: 0 5px 0 rgba(35, 32, 77, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12102a;
+          --bg-blob-1: #241d5e;
+          --bg-blob-2: #3d1440;
+          --card: #211d47;
+          --card-soft: #292457;
+          --ink: #f2f0ff;
+          --ink-soft: #b3aee0;
+          --line: #3b3670;
+          --brand: #7d63ff;
+          --brand-dark: #6a4ef0;
+          --good-bg: #123f27;
+          --bad-bg: #4d1620;
+          --shadow: 0 10px 0 rgba(0, 0, 0, 0.28), 0 18px 34px rgba(0, 0, 0, 0.35);
+          --shadow-sm: 0 5px 0 rgba(0, 0, 0, 0.28);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(420px 300px at 8% -40px, var(--bg-blob-1), transparent 70%),
+          radial-gradient(460px 320px at 105% 12%, var(--bg-blob-2), transparent 70%),
+          var(--bg);
+        min-height: 100vh;
+      }
+      h1, h2, h3, .display { font-family: "Fredoka", "Nunito", sans-serif; }
+
+      .wrap { max-width: 660px; margin: 0 auto; padding: 20px 16px 40px; }
+      .screen { display: none; }
+      .screen.active { display: block; animation: pop 0.28s ease both; }
+      @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .screen.active { animation: none; }
+        * { transition: none !important; }
+      }
+
+      /* ---------- Home ---------- */
+      .hero { text-align: center; padding: 18px 6px 6px; }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; font-weight: 800; font-size: 0.82rem; color: var(--ink-soft);
+      }
+      .hero-badge svg { width: 16px; height: 16px; }
+      .hero h1 { font-size: clamp(2.6rem, 11vw, 4rem); margin: 12px 0 4px; line-height: 1.02; letter-spacing: 0.5px; }
+      .hero h1 .q { color: var(--brand); }
+      .hero p { margin: 6px auto 0; max-width: 44ch; color: var(--ink-soft); font-weight: 700; font-size: 1.02rem; }
+
+      .mode-grid { display: grid; gap: 16px; margin-top: 26px; }
+      @media (min-width: 560px) { .mode-grid { grid-template-columns: 1fr 1fr; } }
+      .mode-card {
+        border: none; text-align: left; cursor: pointer; width: 100%;
+        border-radius: 24px; padding: 22px 20px 20px; color: #fff;
+        font-family: inherit; position: relative; overflow: hidden;
+        transition: transform 0.12s ease;
+      }
+      .mode-card:active { transform: scale(0.98); }
+      .mode-card.kids { background: linear-gradient(150deg, #ffa25e, var(--kids) 55%, var(--kids-dark)); box-shadow: 0 8px 0 #c25e10, 0 18px 30px rgba(229, 111, 29, 0.35); }
+      .mode-card.pro { background: linear-gradient(150deg, #2ec2da, var(--pro) 55%, var(--pro-dark)); box-shadow: 0 8px 0 #075a6b, 0 18px 30px rgba(14, 155, 181, 0.35); }
+      .mode-card .mode-emoji-art { position: absolute; right: -14px; top: -14px; width: 118px; height: 118px; opacity: 0.22; }
+      .mode-card h2 { margin: 0 0 4px; font-size: 1.7rem; position: relative; }
+      .mode-card p { margin: 0 0 14px; font-weight: 700; opacity: 0.92; position: relative; font-size: 0.95rem; }
+      .mode-card .mode-meta { display: flex; gap: 8px; flex-wrap: wrap; position: relative; }
+      .chip {
+        background: rgba(255,255,255,0.22); border: 1.5px solid rgba(255,255,255,0.45);
+        border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 800;
+      }
+      .mode-card .play-row { margin-top: 16px; display: flex; align-items: center; gap: 8px; font-family: "Fredoka", sans-serif; font-size: 1.05rem; position: relative; }
+      .mode-card .play-row svg { width: 20px; height: 20px; }
+
+      .howto {
+        margin-top: 22px; background: var(--card); border: 2px solid var(--line);
+        border-radius: 22px; padding: 18px 20px; box-shadow: var(--shadow-sm);
+      }
+      .howto h3 { margin: 0 0 10px; font-size: 1.1rem; }
+      .howto ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+      .howto li { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; color: var(--ink-soft); font-size: 0.95rem; }
+      .howto li svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+      .howto li b { color: var(--ink); }
+
+      .download-btn {
+        margin-top: 18px; width: 100%; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        background: var(--card); color: var(--ink); border: 2px dashed var(--brand);
+        border-radius: 18px; padding: 14px; font-family: "Fredoka", sans-serif; font-size: 1.05rem;
+      }
+      .download-btn svg { width: 20px; height: 20px; }
+      .download-btn small { display: block; font-family: "Nunito", sans-serif; font-weight: 800; color: var(--ink-soft); font-size: 0.75rem; }
+
+      /* ---------- Level select ---------- */
+      .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+        background: var(--card); border: 2px solid var(--line); color: var(--ink);
+        border-radius: 999px; padding: 8px 16px 8px 12px; font-family: "Fredoka", sans-serif; font-size: 0.98rem;
+        box-shadow: var(--shadow-sm);
+      }
+      .back-btn svg { width: 17px; height: 17px; }
+      .topbar .spacer { flex: 1; }
+      .sound-btn {
+        width: 44px; height: 44px; border-radius: 50%; cursor: pointer; flex: none;
+        background: var(--card); border: 2px solid var(--line); color: var(--ink);
+        display: grid; place-items: center; box-shadow: var(--shadow-sm);
+      }
+      .sound-btn svg { width: 20px; height: 20px; }
+
+      .levels-head h2 { margin: 2px 0 2px; font-size: 1.9rem; }
+      .levels-head p { margin: 0 0 18px; color: var(--ink-soft); font-weight: 700; }
+      .level-list { display: grid; gap: 12px; }
+      .level-btn {
+        display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer;
+        background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 15px 16px;
+        color: var(--ink); font-family: inherit; box-shadow: var(--shadow-sm);
+        transition: transform 0.12s ease;
+      }
+      .level-btn:not(:disabled):active { transform: scale(0.985); }
+      .level-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .level-num {
+        width: 48px; height: 48px; border-radius: 15px; flex: none; display: grid; place-items: center;
+        font-family: "Fredoka", sans-serif; font-size: 1.3rem; color: #fff;
+      }
+      .kids-theme .level-num { background: var(--kids); }
+      .pro-theme .level-num { background: var(--pro); }
+      .level-btn:disabled .level-num { background: var(--ink-soft); }
+      .level-info { flex: 1; min-width: 0; }
+      .level-info .lname { font-family: "Fredoka", sans-serif; font-size: 1.12rem; display: block; }
+      .level-info .lsub { color: var(--ink-soft); font-weight: 700; font-size: 0.85rem; display: block; }
+      .level-stars { display: flex; gap: 2px; flex: none; }
+      .level-stars svg { width: 20px; height: 20px; }
+      .lock-ic { width: 22px; height: 22px; color: var(--ink-soft); flex: none; }
+
+      /* ---------- Quiz ---------- */
+      .hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .hud-pill {
+        background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-weight: 900; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px;
+      }
+      .hud-pill svg { width: 16px; height: 16px; }
+      .hearts { display: inline-flex; gap: 3px; }
+      .hearts svg { width: 19px; height: 19px; }
+      .hearts .lost { opacity: 0.22; filter: grayscale(1); }
+      .streak-pill { color: #e56f1d; border-color: #ffd9bd; }
+      @media (prefers-color-scheme: dark) { .streak-pill { border-color: #6b3a14; } }
+
+      .progress-track { height: 12px; background: var(--card-soft); border: 2px solid var(--line); border-radius: 999px; margin: 14px 0 6px; overflow: hidden; }
+      .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), #9a7bff); border-radius: 999px; transition: width 0.35s ease; }
+      .q-count { font-weight: 800; color: var(--ink-soft); font-size: 0.85rem; text-align: right; }
+
+      .timer-track { height: 10px; background: var(--card-soft); border-radius: 999px; overflow: hidden; margin-top: 12px; border: 2px solid var(--line); }
+      .timer-fill { height: 100%; width: 100%; background: var(--good); border-radius: 999px; }
+      .timer-fill.warn { background: var(--gold); }
+      .timer-fill.danger { background: var(--bad); }
+
+      .question-card {
+        background: var(--card); border: 2px solid var(--line); border-radius: 26px;
+        padding: 24px 20px 22px; margin-top: 14px; box-shadow: var(--shadow);
+      }
+      .cat-chip {
+        display: inline-block; background: var(--card-soft); border: 2px solid var(--line);
+        color: var(--brand); border-radius: 999px; padding: 4px 12px; font-size: 0.76rem; font-weight: 900;
+        letter-spacing: 0.06em; text-transform: uppercase;
+      }
+      .question-text { font-family: "Fredoka", sans-serif; font-size: clamp(1.35rem, 5.4vw, 1.7rem); line-height: 1.25; margin: 14px 0 4px; }
+      .answers { display: grid; gap: 11px; margin-top: 18px; }
+      @media (min-width: 560px) { .answers { grid-template-columns: 1fr 1fr; } }
+      .answer-btn {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+        background: var(--card-soft); border: 2.5px solid var(--line); border-radius: 18px;
+        padding: 13px 15px; font-family: "Nunito", sans-serif; font-weight: 800; font-size: 1.02rem; color: var(--ink);
+        transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease;
+        min-height: 58px;
+      }
+      .answer-btn:not(:disabled):active { transform: scale(0.98); }
+      .answer-btn:disabled { cursor: default; }
+      .answer-btn .shape { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 10px; }
+      .answer-btn .shape svg { width: 17px; height: 17px; }
+      .shape.s0 { background: #ffe1e6; } .shape.s1 { background: #d9f3e3; }
+      .shape.s2 { background: #fff0cd; } .shape.s3 { background: #e2dcff; }
+      @media (prefers-color-scheme: dark) {
+        .shape.s0 { background: #57222d; } .shape.s1 { background: #17452c; }
+        .shape.s2 { background: #574312; } .shape.s3 { background: #372d6b; }
+      }
+      .answer-btn.correct { background: var(--good-bg); border-color: var(--good); }
+      .answer-btn.wrong { background: var(--bad-bg); border-color: var(--bad); animation: shake 0.32s ease; }
+      .answer-btn.dim { opacity: 0.45; }
+      @keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+      .feedback { min-height: 30px; margin-top: 14px; font-family: "Fredoka", sans-serif; font-size: 1.12rem; text-align: center; }
+      .feedback.good { color: var(--good); }
+      .feedback.bad { color: var(--bad); }
+
+      /* ---------- Result ---------- */
+      .result-card {
+        background: var(--card); border: 2px solid var(--line); border-radius: 26px;
+        padding: 30px 22px 26px; text-align: center; box-shadow: var(--shadow); margin-top: 8px;
+      }
+      .result-card .big-ic { width: 84px; height: 84px; margin: 0 auto 8px; display: grid; place-items: center; border-radius: 50%; background: var(--card-soft); border: 2px solid var(--line); }
+      .result-card .big-ic svg { width: 44px; height: 44px; }
+      .result-card h2 { margin: 6px 0 4px; font-size: 2rem; }
+      .result-card p { margin: 0 auto; color: var(--ink-soft); font-weight: 700; max-width: 40ch; }
+      .result-stars { display: flex; justify-content: center; gap: 6px; margin: 16px 0 4px; }
+      .result-stars svg { width: 44px; height: 44px; }
+      .stat-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px; }
+      .stat-box { background: var(--card-soft); border: 2px solid var(--line); border-radius: 16px; padding: 10px 18px; min-width: 104px; }
+      .stat-box .v { font-family: "Fredoka", sans-serif; font-size: 1.35rem; display: block; }
+      .stat-box .k { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+      .btn-row { display: grid; gap: 11px; margin-top: 20px; }
+      @media (min-width: 560px) { .btn-row { grid-template-columns: 1fr 1fr; } .btn-row .wide { grid-column: 1 / -1; } }
+      .btn {
+        cursor: pointer; border-radius: 16px; padding: 14px 18px; min-height: 54px;
+        font-family: "Fredoka", sans-serif; font-size: 1.08rem; border: 2px solid transparent;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      }
+      .btn svg { width: 19px; height: 19px; }
+      .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 5px 0 var(--brand-dark); }
+      .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--brand-dark); }
+      .btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+      .btn-ghost:active { transform: translateY(2px); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(18, 15, 45, 0.55); display: none;
+        align-items: flex-end; justify-content: center; z-index: 50; padding: 14px;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal {
+        background: var(--card); color: var(--ink); border-radius: 24px; padding: 26px 22px;
+        max-width: 480px; width: 100%; box-shadow: var(--shadow); text-align: center;
+        margin-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      @media (min-width: 560px) { .modal-backdrop { align-items: center; } }
+      .modal h3 { margin: 0 0 8px; font-size: 1.45rem; font-family: "Fredoka", sans-serif; }
+      .modal p { margin: 0 0 16px; color: var(--ink-soft); font-weight: 700; }
+      .modal ul { text-align: left; margin: 0 auto 18px; max-width: 320px; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .modal li { display: flex; gap: 9px; font-weight: 700; color: var(--ink-soft); font-size: 0.94rem; align-items: flex-start; }
+      .modal li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+      .soon-tag { display: inline-block; background: var(--gold); color: #3d2b00; font-weight: 900; border-radius: 999px; padding: 4px 14px; font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 12px; }
+
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ============ HOME ============ -->
+      <section class="screen active" id="screen-home">
+        <div class="hero">
+          <span class="hero-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5a800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.5 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.5 3.5-4 3.5"/></svg>
+            Free to play &middot; No sign-up
+          </span>
+          <h1>Quiz <span class="q">Game</span></h1>
+          <p>Two ways to play, twenty levels each — 180 questions per mode. Answer fast, keep your hearts, and chase the perfect score. This is a marathon, not a sprint: the later levels are longer, faster and much harder, so nobody breezes through it in a day.</p>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card kids" id="btn-kids" type="button">
+            <svg class="mode-emoji-art" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="10" opacity="0.55"/><circle cx="9" cy="10" r="1.6" fill="#e56f1d"/><circle cx="15" cy="10" r="1.6" fill="#e56f1d"/><path d="M7.5 14.5c1.2 1.8 2.8 2.6 4.5 2.6s3.3-.8 4.5-2.6" stroke="#e56f1d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+            <h2>Kids Mode</h2>
+            <p>Animals, colors, numbers and fun facts — friendly questions for young players.</p>
+            <div class="mode-meta">
+              <span class="chip">20 levels</span>
+              <span class="chip">180 questions</span>
+              <span class="chip">25 sec / question</span>
+            </div>
+            <div class="play-row">
+              <svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.25)"/><path d="M10 8.2v7.6L16.5 12z"/></svg>
+              Play Kids Mode
+            </div>
+          </button>
+
+          <button class="mode-card pro" id="btn-pro" type="button">
+            <svg class="mode-emoji-art" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.6 5.6 6 .7-4.4 4.1 1.1 5.9L12 15.4 6.7 18.3l1.1-5.9L3.4 8.3l6-.7z" opacity="0.6"/></svg>
+            <h2>Pro Mode</h2>
+            <p>Geography, science, history and sports — real brain-teasers for teens and adults.</p>
+            <div class="mode-meta">
+              <span class="chip">20 levels</span>
+              <span class="chip">180 questions</span>
+              <span class="chip">15 sec / question</span>
+            </div>
+            <div class="play-row">
+              <svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.25)"/><path d="M10 8.2v7.6L16.5 12z"/></svg>
+              Play Pro Mode
+            </div>
+          </button>
+        </div>
+
+        <div class="howto">
+          <h3>How to play</h3>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e23a4e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.4C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z" fill="#e23a4e" stroke="none"/></svg>
+              <span><b>3 hearts per level.</b> A wrong answer — or running out of time — costs one heart.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#5a3ee0" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 2.6M9 2.5h6"/></svg>
+              <span><b>Beat the clock.</b> Faster answers earn bonus points on top of the 100 base points.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>
+              <span><b>Earn up to 3 stars</b> per level and unlock the next one. Finish all twenty to become Champion — the questions get longer, the clock gets faster, and the final levels are a serious grind.</span>
+            </li>
+          </ul>
+        </div>
+
+        <button class="download-btn" id="btn-download" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5M4 19h16"/></svg>
+          <span>Download Full Version<small>More question packs &middot; No ads &middot; Play offline</small></span>
+        </button>
+      </section>
+
+      <!-- ============ LEVEL SELECT ============ -->
+      <section class="screen" id="screen-levels">
+        <div class="topbar">
+          <button class="back-btn" id="btn-back-home" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            Home
+          </button>
+          <div class="spacer"></div>
+          <button class="sound-btn" id="btn-sound-1" type="button" aria-label="Toggle sound"></button>
+        </div>
+        <div class="levels-head">
+          <h2 id="levels-title">Kids Mode</h2>
+          <p id="levels-sub">Pick a level to start.</p>
+        </div>
+        <div class="level-list" id="level-list"></div>
+      </section>
+
+      <!-- ============ QUIZ ============ -->
+      <section class="screen" id="screen-quiz">
+        <div class="topbar">
+          <button class="back-btn" id="btn-quit" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            Quit
+          </button>
+          <div class="spacer"></div>
+          <button class="sound-btn" id="btn-sound-2" type="button" aria-label="Toggle sound"></button>
+        </div>
+
+        <div class="hud">
+          <span class="hud-pill" id="hud-level">Level 1</span>
+          <span class="hud-pill">
+            <svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>
+            <span id="hud-score">0</span>
+          </span>
+          <span class="hud-pill streak-pill" id="hud-streak" style="display:none">
+            <svg viewBox="0 0 24 24" fill="#ff8a3d"><path d="M12 2s1 3.2-1.2 5.6C9 9.5 8 11 8 13a4.5 4.5 0 0 0 9 0c0-1.2-.5-2.2-1-3-.3 1-1 1.7-2 2 .5-3.5-.5-7.5-2-10z"/></svg>
+            <span id="hud-streak-n">x2</span>
+          </span>
+          <div class="spacer" style="flex:1"></div>
+          <span class="hearts" id="hud-hearts" aria-label="Hearts remaining"></span>
+        </div>
+
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="q-count" id="q-count">Question 1 of 8</div>
+
+        <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+
+        <div class="question-card">
+          <span class="cat-chip" id="q-cat">Animals</span>
+          <div class="question-text" id="q-text">Question?</div>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============ RESULT ============ -->
+      <section class="screen" id="screen-result">
+        <div class="result-card">
+          <div class="big-ic" id="result-icon"></div>
+          <h2 id="result-title">Level Complete!</h2>
+          <div class="result-stars" id="result-stars"></div>
+          <p id="result-msg"></p>
+          <div class="stat-row">
+            <div class="stat-box"><span class="v" id="stat-score">0</span><span class="k">Level score</span></div>
+            <div class="stat-box"><span class="v" id="stat-correct">0/8</span><span class="k">Correct</span></div>
+            <div class="stat-box"><span class="v" id="stat-total">0</span><span class="k">Mode total</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary wide" id="btn-next" type="button">Next Level</button>
+            <button class="btn btn-ghost" id="btn-replay" type="button">Replay Level</button>
+            <button class="btn btn-ghost" id="btn-map" type="button">Level Map</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CHAMPION ============ -->
+      <section class="screen" id="screen-champion">
+        <div class="result-card">
+          <div class="big-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5a800" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#ffe9b0"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.5 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.5 3.5-4 3.5"/></svg>
+          </div>
+          <h2 id="champ-title">Kids Champion!</h2>
+          <p id="champ-msg">You finished all twenty levels. Amazing brain power!</p>
+          <div class="stat-row">
+            <div class="stat-box"><span class="v" id="champ-score">0</span><span class="k">Total score</span></div>
+            <div class="stat-box"><span class="v" id="champ-stars">0/30</span><span class="k">Stars earned</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary wide" id="btn-champ-other" type="button">Try the Other Mode</button>
+            <button class="btn btn-ghost" id="btn-champ-map" type="button">Level Map</button>
+            <button class="btn btn-ghost" id="btn-champ-home" type="button">Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ DOWNLOAD MODAL ============ -->
+    <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <span class="soon-tag">COMING SOON</span>
+        <h3 id="modal-title">Quiz Game — Full Version</h3>
+        <p>The downloadable full version is on its way. It will include:</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Hundreds of extra questions in new packs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> No ads, ever</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1faa55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Play fully offline, anywhere</li>
+        </ul>
+        <p>Until it launches, the complete game above is free to play right here in your browser.</p>
+        <button class="btn btn-primary" id="btn-modal-close" type="button">Keep Playing Free</button>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ================= QUESTION BANK ================= */
+      var MODES = {
+        kids: {
+          label: "Kids Mode",
+          sub: "Friendly questions and a relaxed clock at first — but twenty levels deep, the questions get longer and the clock gets tight.",
+          seconds: 25,
+          levels: [
+            { name: "Animal Friends", sub: "Creatures big and small", questions: [
+              { cat: "Animals", q: "What sound does a cow make?", options: ["Moo", "Woof", "Meow", "Roar"], answer: "Moo" },
+              { cat: "Animals", q: "How many legs does a spider have?", options: ["4", "6", "8", "10"], answer: "8" },
+              { cat: "Animals", q: "Which animal is called the King of the Jungle?", options: ["Tiger", "Elephant", "Lion", "Bear"], answer: "Lion" },
+              { cat: "Animals", q: "What sweet food do bees make?", options: ["Milk", "Honey", "Jam", "Juice"], answer: "Honey" },
+              { cat: "Animals", q: "Which bird cannot fly, but swims very well?", options: ["Eagle", "Penguin", "Owl", "Parrot"], answer: "Penguin" },
+              { cat: "Animals", q: "What is a baby dog called?", options: ["Kitten", "Cub", "Puppy", "Calf"], answer: "Puppy" },
+              { cat: "Animals", q: "Which animal has a very long neck?", options: ["Horse", "Giraffe", "Zebra", "Hippo"], answer: "Giraffe" },
+              { cat: "Animals", q: "What color is a polar bear's fur?", options: ["Brown", "Black", "White", "Gray"], answer: "White" }
+            ]},
+            { name: "Colors & Shapes", sub: "Mix, match and count sides", questions: [
+              { cat: "Colors", q: "What color do you get when you mix blue and yellow?", options: ["Purple", "Green", "Orange", "Pink"], answer: "Green" },
+              { cat: "Shapes", q: "How many sides does a triangle have?", options: ["2", "3", "4", "5"], answer: "3" },
+              { cat: "Colors", q: "How many colors are in a rainbow?", options: ["5", "6", "7", "9"], answer: "7" },
+              { cat: "Shapes", q: "A soccer ball is shaped most like a…", options: ["Cube", "Circle ball", "Pyramid", "Star"], answer: "Circle ball" },
+              { cat: "Colors", q: "What color do you get when you mix red and white?", options: ["Pink", "Brown", "Purple", "Orange"], answer: "Pink" },
+              { cat: "Shapes", q: "How many sides does a square have?", options: ["3", "4", "5", "6"], answer: "4" },
+              { cat: "Colors", q: "On a clear sunny day, the sky looks…", options: ["Green", "Blue", "Purple", "Black"], answer: "Blue" },
+              { cat: "Colors", q: "What color is a ripe banana?", options: ["Red", "Blue", "Yellow", "White"], answer: "Yellow" }
+            ]},
+            { name: "Number Fun", sub: "Counting and simple sums", questions: [
+              { cat: "Numbers", q: "What is 5 + 3?", options: ["6", "7", "8", "9"], answer: "8" },
+              { cat: "Numbers", q: "What is 10 − 4?", options: ["5", "6", "7", "8"], answer: "6" },
+              { cat: "Numbers", q: "How many days are there in a week?", options: ["5", "6", "7", "8"], answer: "7" },
+              { cat: "Numbers", q: "What number comes right after 19?", options: ["18", "20", "21", "29"], answer: "20" },
+              { cat: "Numbers", q: "What is half of 10?", options: ["2", "4", "5", "20"], answer: "5" },
+              { cat: "Numbers", q: "How many months are there in a year?", options: ["10", "11", "12", "13"], answer: "12" },
+              { cat: "Numbers", q: "What is 7 + 6?", options: ["11", "12", "13", "14"], answer: "13" },
+              { cat: "Numbers", q: "How many wheels does a bicycle have?", options: ["1", "2", "3", "4"], answer: "2" }
+            ]},
+            { name: "Our World", sub: "Nature, seasons and the Earth", questions: [
+              { cat: "World", q: "Which planet do we live on?", options: ["Mars", "Earth", "Venus", "Jupiter"], answer: "Earth" },
+              { cat: "World", q: "What do we call water that falls from the sky?", options: ["Snow only", "Rain", "Wind", "Fog"], answer: "Rain" },
+              { cat: "World", q: "Which season comes right after summer?", options: ["Winter", "Spring", "Autumn (Fall)", "Summer again"], answer: "Autumn (Fall)" },
+              { cat: "World", q: "The Sun rises in the…", options: ["North", "South", "East", "West"], answer: "East" },
+              { cat: "World", q: "How many continents are there on Earth?", options: ["5", "6", "7", "8"], answer: "7" },
+              { cat: "World", q: "Which is the biggest ocean on Earth?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: "Pacific" },
+              { cat: "World", q: "What does a caterpillar turn into?", options: ["A bee", "A butterfly", "A bird", "A frog"], answer: "A butterfly" },
+              { cat: "World", q: "Which animal lives in the desert and has humps on its back?", options: ["Camel", "Donkey", "Goat", "Elephant"], answer: "Camel" }
+            ]},
+            { name: "Super Brain", sub: "The big kids' challenge", questions: [
+              { cat: "Super Brain", q: "What is 15 + 15?", options: ["25", "30", "35", "40"], answer: "30" },
+              { cat: "Super Brain", q: "Which planet is known as the Red Planet?", options: ["Mars", "Venus", "Saturn", "Mercury"], answer: "Mars" },
+              { cat: "Super Brain", q: "How many minutes are there in one hour?", options: ["30", "50", "60", "100"], answer: "60" },
+              { cat: "Super Brain", q: "What is the fastest land animal?", options: ["Lion", "Horse", "Cheetah", "Kangaroo"], answer: "Cheetah" },
+              { cat: "Super Brain", q: "Ice is made of frozen…", options: ["Milk", "Water", "Sand", "Air"], answer: "Water" },
+              { cat: "Super Brain", q: "How many cents make one dollar?", options: ["10", "50", "100", "1000"], answer: "100" },
+              { cat: "Super Brain", q: "What do we use to see faraway stars?", options: ["Microscope", "Telescope", "Camera", "Mirror"], answer: "Telescope" },
+              { cat: "Super Brain", q: "Which bird is a symbol of wisdom?", options: ["Owl", "Duck", "Eagle", "Penguin"], answer: "Owl" }
+            ]},
+            { name: "Yummy Food", sub: "Tasty treats and healthy eats", questions: [
+              { cat: "Food", q: "Which fruit completes the saying: 'An ___ a day keeps the doctor away'?", options: ["Apple", "Banana", "Grape", "Peach"], answer: "Apple" },
+              { cat: "Food", q: "What is the main ingredient in guacamole?", options: ["Tomato", "Avocado", "Onion", "Cheese"], answer: "Avocado" },
+              { cat: "Food", q: "Which orange vegetable do rabbits love to eat?", options: ["Potato", "Carrot", "Onion", "Pepper"], answer: "Carrot" },
+              { cat: "Food", q: "Which drink comes from cows?", options: ["Juice", "Milk", "Water", "Tea"], answer: "Milk" },
+              { cat: "Food", q: "What food made from wheat is used for sandwiches?", options: ["Rice", "Pasta", "Bread", "Cake"], answer: "Bread" },
+              { cat: "Food", q: "Which sweet treat is made from cocoa beans?", options: ["Candy floss", "Chocolate", "Jelly", "Honey"], answer: "Chocolate" },
+              { cat: "Food", q: "Which green vegetable looks like a tiny tree?", options: ["Peas", "Broccoli", "Beans", "Lettuce"], answer: "Broccoli" },
+              { cat: "Food", q: "Which fruit is yellow, curved and peeled before eating?", options: ["Banana", "Melon", "Lemon", "Plum"], answer: "Banana" }
+            ]},
+            { name: "My Body", sub: "Senses, bones and how you work", questions: [
+              { cat: "Body", q: "What do you use to hear sounds?", options: ["Eyes", "Ears", "Nose", "Hands"], answer: "Ears" },
+              { cat: "Body", q: "Which part of your body pumps blood all around you?", options: ["Brain", "Stomach", "Heart", "Lungs"], answer: "Heart" },
+              { cat: "Body", q: "How many fingers are on one hand?", options: ["4", "5", "6", "10"], answer: "5" },
+              { cat: "Body", q: "What do you use to taste food?", options: ["Tongue", "Teeth", "Lips", "Chin"], answer: "Tongue" },
+              { cat: "Body", q: "Which hard bone protects your brain?", options: ["Ribs", "Spine", "Skull", "Elbow"], answer: "Skull" },
+              { cat: "Body", q: "How many senses do people have?", options: ["3", "4", "5", "7"], answer: "5" },
+              { cat: "Body", q: "What are the hard white parts inside your mouth called?", options: ["Bones", "Teeth", "Stones", "Nails"], answer: "Teeth" },
+              { cat: "Body", q: "Which gas do you breathe in to stay alive?", options: ["Smoke", "Oxygen", "Helium", "Steam"], answer: "Oxygen" }
+            ]},
+            { name: "Space Explorers", sub: "Planets, rockets and the Moon", questions: [
+              { cat: "Space", q: "Which star is closest to Earth?", options: ["The Moon", "The Sun", "Mars", "Venus"], answer: "The Sun" },
+              { cat: "Space", q: "How many moons does Earth have?", options: ["0", "1", "2", "5"], answer: "1" },
+              { cat: "Space", q: "Which is the biggest planet in our solar system?", options: ["Saturn", "Earth", "Jupiter", "Neptune"], answer: "Jupiter" },
+              { cat: "Space", q: "What do astronauts blast off in to reach space?", options: ["A plane", "A rocket", "A boat", "A train"], answer: "A rocket" },
+              { cat: "Space", q: "Which planet is famous for its beautiful rings?", options: ["Mars", "Venus", "Saturn", "Mercury"], answer: "Saturn" },
+              { cat: "Space", q: "What invisible force pulls things down to Earth?", options: ["Wind", "Gravity", "Magic", "Light"], answer: "Gravity" },
+              { cat: "Space", q: "How long does Earth take to travel once around the Sun?", options: ["One day", "One month", "One year", "Ten years"], answer: "One year" },
+              { cat: "Space", q: "Which planet is closest to the Sun?", options: ["Mercury", "Earth", "Mars", "Jupiter"], answer: "Mercury" }
+            ]},
+            { name: "Words & Stories", sub: "Letters, meanings and book smarts", questions: [
+              { cat: "Words", q: "How many letters are in the English alphabet?", options: ["24", "25", "26", "28"], answer: "26" },
+              { cat: "Words", q: "Which of these letters is a vowel?", options: ["B", "A", "T", "S"], answer: "A" },
+              { cat: "Words", q: "What is the opposite of 'hot'?", options: ["Warm", "Cold", "Dry", "Soft"], answer: "Cold" },
+              { cat: "Words", q: "A person who writes books is called an…", options: ["Author", "Artist", "Actor", "Farmer"], answer: "Author" },
+              { cat: "Words", q: "What is the opposite of 'beginning'?", options: ["Middle", "Start", "End", "Top"], answer: "End" },
+              { cat: "Words", q: "Which word means 'very, very big'?", options: ["Tiny", "Giant", "Thin", "Quiet"], answer: "Giant" },
+              { cat: "Words", q: "What is a group of wolves called?", options: ["A herd", "A flock", "A pack", "A swarm"], answer: "A pack" },
+              { cat: "Words", q: "Which mark goes at the end of a question?", options: ["A full stop", "A comma", "A question mark", "An exclamation mark"], answer: "A question mark" }
+            ]},
+            { name: "Ultimate Brain", sub: "Tricky questions from every topic so far", questions: [
+              { cat: "Ultimate", q: "What is 25 + 25?", options: ["40", "45", "50", "55"], answer: "50" },
+              { cat: "Ultimate", q: "How many sides does a hexagon have?", options: ["5", "6", "7", "8"], answer: "6" },
+              { cat: "Ultimate", q: "What is the capital city of the United States?", options: ["New York", "Washington, D.C.", "Los Angeles", "Chicago"], answer: "Washington, D.C." },
+              { cat: "Ultimate", q: "What is 100 − 37?", options: ["57", "63", "67", "73"], answer: "63" },
+              { cat: "Ultimate", q: "Which gas do plants take in from the air?", options: ["Oxygen", "Carbon dioxide", "Helium", "Nitrogen"], answer: "Carbon dioxide" },
+              { cat: "Ultimate", q: "How many minutes are there in 2 hours?", options: ["60", "90", "100", "120"], answer: "120" },
+              { cat: "Ultimate", q: "Which tool measures how hot or cold something is?", options: ["A ruler", "A thermometer", "A clock", "A scale"], answer: "A thermometer" },
+              { cat: "Ultimate", q: "What is 9 × 3?", options: ["21", "24", "27", "32"], answer: "27" }
+            ]},
+            { name: "Ocean Friends", sub: "Creatures of the deep blue sea", questions: [
+              { cat: "Sea", q: "Which ocean animal has eight arms?", options: ["Crab", "Octopus", "Shark", "Seahorse"], answer: "Octopus" },
+              { cat: "Sea", q: "Which is the biggest fish in the ocean?", options: ["Great white shark", "Tuna", "Whale shark", "Swordfish"], answer: "Whale shark" },
+              { cat: "Sea", q: "Which sea creature has no brain and can sting you?", options: ["Jellyfish", "Clownfish", "Turtle", "Seal"], answer: "Jellyfish" },
+              { cat: "Sea", q: "What do fish use to breathe underwater?", options: ["Lungs", "Gills", "Noses", "Fins"], answer: "Gills" },
+              { cat: "Sea", q: "Which sea animal carries a shell and walks sideways?", options: ["Shrimp", "Squid", "Crab", "Whale"], answer: "Crab" },
+              { cat: "Sea", q: "Which sea animal is famous for jumping out of the water and making clicking sounds?", options: ["Dolphin", "Walrus", "Penguin", "Octopus"], answer: "Dolphin" },
+              { cat: "Sea", q: "How many arms does a starfish usually have?", options: ["3", "4", "5", "8"], answer: "5" },
+              { cat: "Sea", q: "Which tiny sea animal is shaped like a horse?", options: ["Seahorse", "Sea snake", "Sea cow", "Sea spider"], answer: "Seahorse" },
+              { cat: "Sea", q: "What do whales breathe through, on top of their heads?", options: ["Their mouth", "A blowhole", "Their ears", "Their tail"], answer: "A blowhole" },
+              { cat: "Sea", q: "Which sea creature can grow a pearl inside its shell?", options: ["Oyster", "Lobster", "Shrimp", "Crab"], answer: "Oyster" }
+            ]},
+            { name: "Dino World", sub: "Giants from long, long ago", questions: [
+              { cat: "Dinosaurs", q: "Which dinosaur had three horns on its face?", options: ["T. rex", "Triceratops", "Stegosaurus", "Brontosaurus"], answer: "Triceratops" },
+              { cat: "Dinosaurs", q: "The mighty T. rex mostly ate…", options: ["Leaves", "Grass", "Meat", "Fish"], answer: "Meat" },
+              { cat: "Dinosaurs", q: "Which dinosaur had a super-long neck for reaching treetop leaves?", options: ["Velociraptor", "Brachiosaurus", "Triceratops", "Ankylosaurus"], answer: "Brachiosaurus" },
+              { cat: "Dinosaurs", q: "What do we call dinosaur bones and footprints found in the ground?", options: ["Treasures", "Fossils", "Crystals", "Seeds"], answer: "Fossils" },
+              { cat: "Dinosaurs", q: "Which dinosaur had bony plates on its back and spikes on its tail?", options: ["Stegosaurus", "Diplodocus", "Pterodactyl", "T. rex"], answer: "Stegosaurus" },
+              { cat: "Dinosaurs", q: "How long ago did dinosaurs live?", options: ["100 years ago", "1,000 years ago", "Millions of years ago", "They still live today"], answer: "Millions of years ago" },
+              { cat: "Dinosaurs", q: "Which flying reptile soared through dinosaur-time skies?", options: ["Eagle", "Pterodactyl", "Bat", "Dragonfly"], answer: "Pterodactyl" },
+              { cat: "Dinosaurs", q: "The word 'dinosaur' means…", options: ["Big bone", "Terrible lizard", "Fast runner", "Giant egg"], answer: "Terrible lizard" },
+              { cat: "Dinosaurs", q: "Which small, speedy dinosaur's name means 'swift thief'?", options: ["Velociraptor", "Triceratops", "Stegosaurus", "Spinosaurus"], answer: "Velociraptor" },
+              { cat: "Dinosaurs", q: "What is believed to have wiped out the dinosaurs?", options: ["A giant snowstorm", "A huge flood", "A giant asteroid", "Hungry cavemen"], answer: "A giant asteroid" }
+            ]},
+            { name: "Sports Stars", sub: "Games, goals and gold medals", questions: [
+              { cat: "Sports", q: "How many players does a soccer team have on the field?", options: ["9", "10", "11", "12"], answer: "11" },
+              { cat: "Sports", q: "Which sport uses a racket, a net and a yellow ball?", options: ["Tennis", "Golf", "Boxing", "Swimming"], answer: "Tennis" },
+              { cat: "Sports", q: "What color medal does the winner of a race get?", options: ["Silver", "Bronze", "Gold", "Blue"], answer: "Gold" },
+              { cat: "Sports", q: "How many rings are on the Olympic flag?", options: ["4", "5", "6", "7"], answer: "5" },
+              { cat: "Sports", q: "In basketball, a long shot from behind the arc is worth how many points?", options: ["1", "2", "3", "5"], answer: "3" },
+              { cat: "Sports", q: "Which sport is played on ice with skates and a puck?", options: ["Ice hockey", "Baseball", "Cricket", "Rugby"], answer: "Ice hockey" },
+              { cat: "Sports", q: "What do swimmers wear over their eyes?", options: ["Gloves", "Goggles", "A helmet", "A scarf"], answer: "Goggles" },
+              { cat: "Sports", q: "In soccer, who is the only player allowed to catch the ball with their hands?", options: ["The captain", "The goalkeeper", "The fastest player", "Nobody"], answer: "The goalkeeper" },
+              { cat: "Sports", q: "How many holes are in a full game of golf?", options: ["9", "12", "18", "24"], answer: "18" },
+              { cat: "Sports", q: "Which sport has rounds, gloves and a ring?", options: ["Boxing", "Tennis", "Bowling", "Skiing"], answer: "Boxing" }
+            ]},
+            { name: "Music & Sounds", sub: "Instruments, beats and bands", questions: [
+              { cat: "Music", q: "How many strings does a normal guitar have?", options: ["4", "5", "6", "8"], answer: "6" },
+              { cat: "Music", q: "Which instrument has black and white keys?", options: ["Piano", "Flute", "Drum", "Violin"], answer: "Piano" },
+              { cat: "Music", q: "What do you hit with sticks to keep the beat?", options: ["A trumpet", "Drums", "A harp", "A cello"], answer: "Drums" },
+              { cat: "Music", q: "Which shiny brass instrument do you blow into?", options: ["Trumpet", "Guitar", "Piano", "Violin"], answer: "Trumpet" },
+              { cat: "Music", q: "A big group of people singing together is called a…", options: ["Band", "Choir", "Duet", "Solo"], answer: "Choir" },
+              { cat: "Music", q: "Which instrument makes music when you shake it?", options: ["Flute", "Maracas", "Cello", "Piano"], answer: "Maracas" },
+              { cat: "Music", q: "How many musicians play together in a quartet?", options: ["2", "3", "4", "5"], answer: "4" },
+              { cat: "Music", q: "Who leads an orchestra, waving a small stick called a baton?", options: ["The singer", "The conductor", "The drummer", "The dancer"], answer: "The conductor" },
+              { cat: "Music", q: "Which big string instrument is played sitting down, held between the knees?", options: ["Violin", "Guitar", "Cello", "Flute"], answer: "Cello" },
+              { cat: "Music", q: "The speed of a song is called its…", options: ["Tempo", "Color", "Size", "Taste"], answer: "Tempo" }
+            ]},
+            { name: "Tech Time", sub: "Computers, robots and gadgets", questions: [
+              { cat: "Tech", q: "Which part of a computer shows the pictures?", options: ["Keyboard", "Monitor", "Mouse", "Speaker"], answer: "Monitor" },
+              { cat: "Tech", q: "What is the little arrow on the screen that follows your mouse called?", options: ["The pointer", "The sticker", "The flag", "The dot"], answer: "The pointer" },
+              { cat: "Tech", q: "Which of these can make calls, take photos and play games?", options: ["A toaster", "A smartphone", "A lamp", "A book"], answer: "A smartphone" },
+              { cat: "Tech", q: "What do robots use instead of a brain?", options: ["A battery heart", "A computer", "A clock", "A camera"], answer: "A computer" },
+              { cat: "Tech", q: "Which button turns most devices on and off?", options: ["The power button", "The space bar", "The volume knob", "The home key"], answer: "The power button" },
+              { cat: "Tech", q: "The internet connects which things all over the world?", options: ["Bicycles", "Computers", "Toasters", "Books"], answer: "Computers" },
+              { cat: "Tech", q: "Which flying gadget can take photos from the sky?", options: ["A drone", "A kite", "A ceiling fan", "A toy rocket"], answer: "A drone" },
+              { cat: "Tech", q: "What do you type on to write words on a computer?", options: ["A keyboard", "A mouse pad", "A screen", "A printer"], answer: "A keyboard" },
+              { cat: "Tech", q: "A tablet computer is controlled mostly with your…", options: ["Feet", "Voice only", "Fingers", "Elbows"], answer: "Fingers" },
+              { cat: "Tech", q: "What does a phone need when its battery is empty?", options: ["A charger", "A new case", "A photo", "A ringtone"], answer: "A charger" }
+            ]},
+            { name: "Weather Watch", sub: "Sun, storms and seasons", questions: [
+              { cat: "Weather", q: "What do we call soft white flakes of frozen water falling from the sky?", options: ["Rain", "Snow", "Hail", "Dust"], answer: "Snow" },
+              { cat: "Weather", q: "What colorful arc can appear in the sky after rain?", options: ["A rainbow", "A cloud ring", "A moonbeam", "A star line"], answer: "A rainbow" },
+              { cat: "Weather", q: "What is the loud rumbling sound that follows lightning?", options: ["Thunder", "An echo", "Wind song", "A wave crash"], answer: "Thunder" },
+              { cat: "Weather", q: "Which season is usually the coldest of the year?", options: ["Spring", "Summer", "Autumn", "Winter"], answer: "Winter" },
+              { cat: "Weather", q: "What do we call a giant spinning storm with very strong winds over the ocean?", options: ["A breeze", "A hurricane", "A shower", "A fog bank"], answer: "A hurricane" },
+              { cat: "Weather", q: "Clouds are made of tiny drops of…", options: ["Sand", "Smoke", "Water", "Cotton"], answer: "Water" },
+              { cat: "Weather", q: "What do you hold over your head to stay dry in the rain?", options: ["An umbrella", "A towel", "A kite", "A bucket"], answer: "An umbrella" },
+              { cat: "Weather", q: "Which of these falls from storm clouds as hard balls of ice?", options: ["Snow", "Hail", "Rain", "Mist"], answer: "Hail" },
+              { cat: "Weather", q: "Besides light, what else does the Sun give us?", options: ["Rain", "Heat", "Wind", "Snow"], answer: "Heat" },
+              { cat: "Weather", q: "What do we call air that moves?", options: ["Wind", "Fog", "Steam", "Shadow"], answer: "Wind" }
+            ]},
+            { name: "Number Challenge", sub: "Bigger sums, sharper brains", questions: [
+              { cat: "Numbers", q: "What is 12 × 2?", options: ["22", "24", "26", "14"], answer: "24" },
+              { cat: "Numbers", q: "What is 100 − 45?", options: ["45", "50", "55", "65"], answer: "55" },
+              { cat: "Numbers", q: "What is 7 × 5?", options: ["30", "35", "40", "45"], answer: "35" },
+              { cat: "Numbers", q: "How many sides does a pentagon have?", options: ["4", "5", "6", "7"], answer: "5" },
+              { cat: "Numbers", q: "What is double of 16?", options: ["26", "30", "32", "36"], answer: "32" },
+              { cat: "Numbers", q: "What number sits exactly between 49 and 51?", options: ["48", "50", "52", "100"], answer: "50" },
+              { cat: "Numbers", q: "What is 60 ÷ 10?", options: ["5", "6", "10", "16"], answer: "6" },
+              { cat: "Numbers", q: "How many minutes are there in half an hour?", options: ["15", "20", "30", "45"], answer: "30" },
+              { cat: "Numbers", q: "What is 6 × 6?", options: ["30", "32", "36", "42"], answer: "36" },
+              { cat: "Numbers", q: "What comes next: 5, 10, 15, 20, …?", options: ["21", "24", "25", "30"], answer: "25" }
+            ]},
+            { name: "World Tour", sub: "Famous places and faraway lands", questions: [
+              { cat: "World", q: "What is the capital city of the United Kingdom?", options: ["Paris", "London", "Dublin", "Berlin"], answer: "London" },
+              { cat: "World", q: "Which country is home to kangaroos and koalas?", options: ["Brazil", "India", "Australia", "Canada"], answer: "Australia" },
+              { cat: "World", q: "The Eiffel Tower stands in which city?", options: ["Rome", "Paris", "London", "Madrid"], answer: "Paris" },
+              { cat: "World", q: "The Great Wall is a famous landmark of which country?", options: ["Japan", "China", "India", "Egypt"], answer: "China" },
+              { cat: "World", q: "Which language is mostly spoken in Brazil?", options: ["Spanish", "French", "Portuguese", "Italian"], answer: "Portuguese" },
+              { cat: "World", q: "The ancient pyramids of Giza are in which country?", options: ["Mexico", "Greece", "Egypt", "Peru"], answer: "Egypt" },
+              { cat: "World", q: "The Statue of Liberty stands in which city?", options: ["Washington, D.C.", "New York", "Boston", "Miami"], answer: "New York" },
+              { cat: "World", q: "The Sahara Desert is on which continent?", options: ["Asia", "Africa", "Australia", "Europe"], answer: "Africa" },
+              { cat: "World", q: "What is the capital city of Japan?", options: ["Beijing", "Seoul", "Tokyo", "Bangkok"], answer: "Tokyo" },
+              { cat: "World", q: "Which country is famous for maple syrup and hockey?", options: ["Canada", "Sweden", "Russia", "Finland"], answer: "Canada" }
+            ]},
+            { name: "Super Scientists", sub: "Experiments and nature's secrets", questions: [
+              { cat: "Science", q: "What do plants need from the sky to make their food?", options: ["Moonlight", "Sunlight", "Rain only", "Wind"], answer: "Sunlight" },
+              { cat: "Science", q: "At what temperature does water boil, in Celsius?", options: ["50°C", "80°C", "100°C", "200°C"], answer: "100°C" },
+              { cat: "Science", q: "A frog begins its life as a…", options: ["Puppy", "Tadpole", "Chick", "Caterpillar"], answer: "Tadpole" },
+              { cat: "Science", q: "What sweet liquid do bees collect from flowers?", options: ["Nectar", "Sap", "Juice", "Syrup"], answer: "Nectar" },
+              { cat: "Science", q: "Which metal is used for nails and is pulled by magnets?", options: ["Gold", "Iron", "Plastic", "Silver"], answer: "Iron" },
+              { cat: "Science", q: "How many legs does every insect have?", options: ["4", "6", "8", "10"], answer: "6" },
+              { cat: "Science", q: "Which part of a plant grows underground and drinks water?", options: ["Leaves", "Flowers", "Roots", "Fruit"], answer: "Roots" },
+              { cat: "Science", q: "Bears sleeping through the whole winter is called…", options: ["Migration", "Hibernation", "Camouflage", "Shedding"], answer: "Hibernation" },
+              { cat: "Science", q: "Bats find their way in the dark mostly by using their…", options: ["Eyes", "Ears", "Nose", "Whiskers"], answer: "Ears" },
+              { cat: "Science", q: "Which of these animals is a mammal, even though it swims like a fish?", options: ["Shark", "Dolphin", "Octopus", "Jellyfish"], answer: "Dolphin" }
+            ]},
+            { name: "Grand Championship", sub: "The ultimate kids' final — everything mixed, nothing easy", questions: [
+              { cat: "Final", q: "What is 13 × 3?", options: ["33", "36", "39", "43"], answer: "39" },
+              { cat: "Final", q: "Which is the largest hot desert on Earth?", options: ["Gobi", "Sahara", "Mojave", "Kalahari"], answer: "Sahara" },
+              { cat: "Final", q: "Which bird is the fastest in the world when it dives?", options: ["Eagle", "Peregrine falcon", "Owl", "Sparrow"], answer: "Peregrine falcon" },
+              { cat: "Final", q: "How many players does a baseball team have on the field?", options: ["8", "9", "10", "11"], answer: "9" },
+              { cat: "Final", q: "What is 144 ÷ 12?", options: ["11", "12", "14", "16"], answer: "12" },
+              { cat: "Final", q: "Which is the smallest planet in our solar system?", options: ["Venus", "Mars", "Mercury", "Pluto"], answer: "Mercury" },
+              { cat: "Final", q: "What is the main language spoken in Egypt?", options: ["French", "Arabic", "Spanish", "Turkish"], answer: "Arabic" },
+              { cat: "Final", q: "How many degrees are in a right angle?", options: ["45", "90", "180", "360"], answer: "90" },
+              { cat: "Final", q: "Which part of your body is the control center for everything you do?", options: ["Heart", "Brain", "Liver", "Stomach"], answer: "Brain" },
+              { cat: "Final", q: "What is three quarters of 100?", options: ["50", "60", "75", "80"], answer: "75" }
+            ]}
+          ]
+        },
+        pro: {
+          label: "Pro Mode",
+          sub: "Real brain-teasers on a tight clock. Only the sharpest minds finish all twenty levels — the last five are a real grind.",
+          seconds: 15,
+          levels: [
+            { name: "Warm-Up", sub: "Easy starters to get rolling", questions: [
+              { cat: "General", q: "What is the capital of France?", options: ["London", "Berlin", "Paris", "Madrid"], answer: "Paris" },
+              { cat: "Sports", q: "How many players does a soccer team field at once?", options: ["9", "10", "11", "12"], answer: "11" },
+              { cat: "Space", q: "Which planet is closest to the Sun?", options: ["Venus", "Mercury", "Earth", "Mars"], answer: "Mercury" },
+              { cat: "Science", q: "What is H₂O more commonly known as?", options: ["Salt", "Oxygen", "Water", "Hydrogen"], answer: "Water" },
+              { cat: "Art", q: "Who painted the Mona Lisa?", options: ["Van Gogh", "Picasso", "Da Vinci", "Rembrandt"], answer: "Da Vinci" },
+              { cat: "Geography", q: "How many continents are there on Earth?", options: ["5", "6", "7", "8"], answer: "7" },
+              { cat: "Animals", q: "What is the largest mammal in the world?", options: ["African elephant", "Blue whale", "Giraffe", "Polar bear"], answer: "Blue whale" },
+              { cat: "Money", q: "What is the currency of Japan?", options: ["Won", "Yuan", "Yen", "Ringgit"], answer: "Yen" }
+            ]},
+            { name: "Around the World", sub: "Capitals, rivers and records", questions: [
+              { cat: "Geography", q: "What is the capital of Australia?", options: ["Sydney", "Melbourne", "Canberra", "Perth"], answer: "Canberra" },
+              { cat: "Geography", q: "Which river is generally considered the longest in the world?", options: ["Amazon", "Nile", "Yangtze", "Mississippi"], answer: "Nile" },
+              { cat: "Geography", q: "Which country has the largest population today?", options: ["China", "USA", "Indonesia", "India"], answer: "India" },
+              { cat: "Landmarks", q: "The Great Wall is located in which country?", options: ["Japan", "China", "Mongolia", "Korea"], answer: "China" },
+              { cat: "Geography", q: "What is the capital of Canada?", options: ["Toronto", "Vancouver", "Ottawa", "Montreal"], answer: "Ottawa" },
+              { cat: "Geography", q: "Which is the largest hot desert on Earth?", options: ["Gobi", "Sahara", "Kalahari", "Mojave"], answer: "Sahara" },
+              { cat: "Geography", q: "Mount Everest sits on Nepal's border with which country?", options: ["India", "Bhutan", "China", "Pakistan"], answer: "China" },
+              { cat: "Geography", q: "What is the smallest country in the world?", options: ["Monaco", "Malta", "Vatican City", "Liechtenstein"], answer: "Vatican City" }
+            ]},
+            { name: "Science Lab", sub: "Bodies, elements and the universe", questions: [
+              { cat: "Science", q: "What is the chemical symbol for gold?", options: ["Gd", "Au", "Ag", "Go"], answer: "Au" },
+              { cat: "Science", q: "How many bones are in the adult human body?", options: ["186", "206", "226", "256"], answer: "206" },
+              { cat: "Science", q: "Which force keeps our feet on the ground?", options: ["Magnetism", "Friction", "Gravity", "Inertia"], answer: "Gravity" },
+              { cat: "Science", q: "Which organ pumps blood around the body?", options: ["Liver", "Lung", "Heart", "Brain"], answer: "Heart" },
+              { cat: "Science", q: "Roughly how fast does light travel?", options: ["300 km/s", "3,000 km/s", "30,000 km/s", "300,000 km/s"], answer: "300,000 km/s" },
+              { cat: "Space", q: "Which planet is famous for its wide ring system?", options: ["Jupiter", "Saturn", "Uranus", "Neptune"], answer: "Saturn" },
+              { cat: "Science", q: "Which gas do humans need to breathe to live?", options: ["Carbon dioxide", "Nitrogen", "Oxygen", "Helium"], answer: "Oxygen" },
+              { cat: "Science", q: "The shape of a DNA molecule is called a…", options: ["Single spiral", "Double helix", "Triple loop", "Flat ladder"], answer: "Double helix" }
+            ]},
+            { name: "History & Sports", sub: "Big moments and famous firsts", questions: [
+              { cat: "History", q: "In which year did humans first land on the Moon?", options: ["1959", "1965", "1969", "1972"], answer: "1969" },
+              { cat: "History", q: "Who was the first President of the United States?", options: ["Abraham Lincoln", "Thomas Jefferson", "George Washington", "John Adams"], answer: "George Washington" },
+              { cat: "Sports", q: "Which country won the first FIFA World Cup in 1930?", options: ["Brazil", "Argentina", "Italy", "Uruguay"], answer: "Uruguay" },
+              { cat: "History", q: "The ancient Olympic Games began in which country?", options: ["Italy", "Greece", "Egypt", "Turkey"], answer: "Greece" },
+              { cat: "History", q: "World War II ended in which year?", options: ["1943", "1944", "1945", "1947"], answer: "1945" },
+              { cat: "Literature", q: "Who wrote Romeo and Juliet?", options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"], answer: "William Shakespeare" },
+              { cat: "Sports", q: "How often are the Olympic Games held?", options: ["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"], answer: "Every 4 years" },
+              { cat: "Games", q: "Which chess piece can only move diagonally?", options: ["Knight", "Rook", "Bishop", "Queen's pawn"], answer: "Bishop" }
+            ]},
+            { name: "Mastermind", sub: "Serious brain-teasers, no freebies", questions: [
+              { cat: "Science", q: "Which part of the cell is known as its powerhouse?", options: ["Nucleus", "Ribosome", "Mitochondria", "Golgi body"], answer: "Mitochondria" },
+              { cat: "Science", q: "The chemical symbol 'Fe' stands for which element?", options: ["Lead", "Iron", "Fluorine", "Zinc"], answer: "Iron" },
+              { cat: "Math", q: "What is the square root of 144?", options: ["11", "12", "14", "16"], answer: "12" },
+              { cat: "History", q: "Paper was invented in ancient…", options: ["Egypt", "Greece", "China", "India"], answer: "China" },
+              { cat: "Science", q: "Which is the rarest human blood type?", options: ["O negative", "AB negative", "B negative", "A negative"], answer: "AB negative" },
+              { cat: "Tech", q: "How many bits are there in one byte?", options: ["4", "8", "16", "32"], answer: "8" },
+              { cat: "Geography", q: "Which is the deepest ocean on Earth?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: "Pacific" },
+              { cat: "Science", q: "Who developed the theory of general relativity?", options: ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Galileo Galilei"], answer: "Albert Einstein" }
+            ]},
+            { name: "Globe Trotter", sub: "Capitals, straits and far-off places", questions: [
+              { cat: "Geography", q: "What is the capital of Norway?", options: ["Bergen", "Oslo", "Trondheim", "Tromsø"], answer: "Oslo" },
+              { cat: "Geography", q: "Which river carries the most water of any river on Earth?", options: ["Nile", "Amazon", "Congo", "Yangtze"], answer: "Amazon" },
+              { cat: "Geography", q: "The Great Barrier Reef lies off the coast of which country?", options: ["Brazil", "South Africa", "Australia", "Indonesia"], answer: "Australia" },
+              { cat: "Geography", q: "Which strait separates Spain from Morocco?", options: ["Bosphorus", "Strait of Gibraltar", "Strait of Malacca", "English Channel"], answer: "Strait of Gibraltar" },
+              { cat: "Geography", q: "What is the capital of South Korea?", options: ["Busan", "Incheon", "Seoul", "Daegu"], answer: "Seoul" },
+              { cat: "Geography", q: "The Atacama, one of the driest deserts on Earth, is in which country?", options: ["Peru", "Chile", "Bolivia", "Argentina"], answer: "Chile" },
+              { cat: "Geography", q: "Mount Kilimanjaro is located in which country?", options: ["Kenya", "Ethiopia", "Tanzania", "Uganda"], answer: "Tanzania" },
+              { cat: "Geography", q: "What is the capital of Iceland?", options: ["Reykjavik", "Akureyri", "Tórshavn", "Nuuk"], answer: "Reykjavik" }
+            ]},
+            { name: "Science Frontiers", sub: "Particles, bodies and breakthroughs", questions: [
+              { cat: "Science", q: "What is the chemical symbol for sodium?", options: ["So", "Sd", "Na", "N"], answer: "Na" },
+              { cat: "Science", q: "Roughly how fast does sound travel through air?", options: ["34 m/s", "343 m/s", "1,000 m/s", "3,430 m/s"], answer: "343 m/s" },
+              { cat: "Science", q: "Which blood cells carry oxygen around the body?", options: ["White blood cells", "Platelets", "Red blood cells", "Plasma cells"], answer: "Red blood cells" },
+              { cat: "Science", q: "Electrical resistance is measured in which unit?", options: ["Volts", "Amps", "Ohms", "Watts"], answer: "Ohms" },
+              { cat: "Science", q: "Which planet is the hottest in our solar system?", options: ["Mercury", "Venus", "Mars", "Jupiter"], answer: "Venus" },
+              { cat: "Science", q: "Which particle is nicknamed the 'God particle'?", options: ["Photon", "Gluon", "Higgs boson", "Neutrino"], answer: "Higgs boson" },
+              { cat: "Science", q: "DNA is short for…", options: ["Deoxyribonucleic acid", "Dinucleic acid", "Deoxyribose nucleic atom", "Dual helix acid"], answer: "Deoxyribonucleic acid" },
+              { cat: "Science", q: "Which vitamin does human skin make from sunlight?", options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], answer: "Vitamin D" }
+            ]},
+            { name: "History Deep Dive", sub: "Empires, wars and turning points", questions: [
+              { cat: "History", q: "In which year did the Berlin Wall fall?", options: ["1985", "1987", "1989", "1991"], answer: "1989" },
+              { cat: "History", q: "Who was the first human in space?", options: ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "Valentina Tereshkova"], answer: "Yuri Gagarin" },
+              { cat: "History", q: "Ancient Egyptian picture writing is called…", options: ["Cuneiform", "Hieroglyphics", "Sanskrit", "Runes"], answer: "Hieroglyphics" },
+              { cat: "History", q: "In which century did the Western Roman Empire fall?", options: ["3rd century", "5th century", "7th century", "10th century"], answer: "5th century" },
+              { cat: "History", q: "Who was Britain's Prime Minister for most of World War II?", options: ["Neville Chamberlain", "Clement Attlee", "Winston Churchill", "Anthony Eden"], answer: "Winston Churchill" },
+              { cat: "History", q: "World War I began in which year?", options: ["1912", "1914", "1916", "1918"], answer: "1914" },
+              { cat: "History", q: "Who is credited with inventing the movable-type printing press in Europe?", options: ["Leonardo da Vinci", "Johannes Gutenberg", "Isaac Newton", "Galileo Galilei"], answer: "Johannes Gutenberg" },
+              { cat: "History", q: "Which ship carried the Pilgrims to America in 1620?", options: ["Santa María", "Mayflower", "Beagle", "Endeavour"], answer: "Mayflower" }
+            ]},
+            { name: "Tech & Inventions", sub: "Computers, code and bright ideas", questions: [
+              { cat: "Tech", q: "Who co-founded Apple together with Steve Jobs?", options: ["Bill Gates", "Steve Wozniak", "Elon Musk", "Jeff Bezos"], answer: "Steve Wozniak" },
+              { cat: "Tech", q: "Who invented the World Wide Web?", options: ["Tim Berners-Lee", "Alan Turing", "Vint Cerf", "Linus Torvalds"], answer: "Tim Berners-Lee" },
+              { cat: "Tech", q: "What does 'CPU' stand for?", options: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Processing Utility"], answer: "Central Processing Unit" },
+              { cat: "Tech", q: "Who is credited with inventing the telephone?", options: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Guglielmo Marconi"], answer: "Alexander Graham Bell" },
+              { cat: "Tech", q: "In which year was the first iPhone released?", options: ["2005", "2007", "2009", "2010"], answer: "2007" },
+              { cat: "Tech", q: "What does 'HTML' stand for?", options: ["HyperText Markup Language", "HighText Machine Language", "Hyperlink Text Mode Language", "Home Tool Markup Language"], answer: "HyperText Markup Language" },
+              { cat: "Tech", q: "The binary number system uses which two digits?", options: ["1 and 2", "0 and 1", "0 and 9", "2 and 10"], answer: "0 and 1" },
+              { cat: "Tech", q: "Who designed the first concept of a programmable computer, the Analytical Engine?", options: ["Charles Babbage", "Ada Lovelace", "John von Neumann", "Alan Turing"], answer: "Charles Babbage" }
+            ]},
+            { name: "Grand Mastermind", sub: "Championship-level trivia", questions: [
+              { cat: "Math", q: "What is the square root of 169?", options: ["11", "12", "13", "14"], answer: "13" },
+              { cat: "Geography", q: "What is the capital of Mongolia?", options: ["Ulaanbaatar", "Astana", "Bishkek", "Thimphu"], answer: "Ulaanbaatar" },
+              { cat: "Science", q: "What is the chemical symbol for tungsten?", options: ["Tu", "Tg", "W", "Tn"], answer: "W" },
+              { cat: "Math", q: "What is the smallest prime number?", options: ["0", "1", "2", "3"], answer: "2" },
+              { cat: "Literature", q: "Who is credited with writing the Odyssey?", options: ["Virgil", "Homer", "Sophocles", "Plato"], answer: "Homer" },
+              { cat: "Space", q: "Which planet has the shortest day?", options: ["Mercury", "Mars", "Jupiter", "Neptune"], answer: "Jupiter" },
+              { cat: "Animals", q: "How many hearts does an octopus have?", options: ["1", "2", "3", "4"], answer: "3" },
+              { cat: "Math", q: "What is 15% of 200?", options: ["15", "20", "30", "45"], answer: "30" }
+            ]},
+            { name: "Capitals II", sub: "Ten more capitals — no easy ones", questions: [
+              { cat: "Geography", q: "What is the capital of Brazil?", options: ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"], answer: "Brasília" },
+              { cat: "Geography", q: "What is the capital of Turkey?", options: ["Istanbul", "Ankara", "Izmir", "Antalya"], answer: "Ankara" },
+              { cat: "Geography", q: "What is the capital of Poland?", options: ["Kraków", "Gdańsk", "Warsaw", "Poznań"], answer: "Warsaw" },
+              { cat: "Geography", q: "What is the capital of Argentina?", options: ["Santiago", "Buenos Aires", "Lima", "Córdoba"], answer: "Buenos Aires" },
+              { cat: "Geography", q: "What is the capital of Thailand?", options: ["Chiang Mai", "Phuket", "Bangkok", "Pattaya"], answer: "Bangkok" },
+              { cat: "Geography", q: "What is the capital of New Zealand?", options: ["Auckland", "Wellington", "Christchurch", "Hamilton"], answer: "Wellington" },
+              { cat: "Geography", q: "What is the capital of Egypt?", options: ["Alexandria", "Giza", "Luxor", "Cairo"], answer: "Cairo" },
+              { cat: "Geography", q: "What is the capital of Sweden?", options: ["Gothenburg", "Malmö", "Stockholm", "Uppsala"], answer: "Stockholm" },
+              { cat: "Geography", q: "What is the capital of Peru?", options: ["Cusco", "Lima", "Arequipa", "Quito"], answer: "Lima" },
+              { cat: "Geography", q: "What is the capital of Vietnam?", options: ["Ho Chi Minh City", "Da Nang", "Hue", "Hanoi"], answer: "Hanoi" }
+            ]},
+            { name: "Deep Science", sub: "Atoms, bodies and the laws of nature", questions: [
+              { cat: "Science", q: "What is the atomic number of carbon?", options: ["4", "6", "8", "12"], answer: "6" },
+              { cat: "Science", q: "Which organ in the body produces insulin?", options: ["Liver", "Pancreas", "Spleen", "Kidney"], answer: "Pancreas" },
+              { cat: "Science", q: "Which subatomic particle carries a negative charge?", options: ["Proton", "Neutron", "Electron", "Photon"], answer: "Electron" },
+              { cat: "Science", q: "What is the hardest naturally occurring substance on Earth?", options: ["Quartz", "Titanium", "Diamond", "Obsidian"], answer: "Diamond" },
+              { cat: "Science", q: "Which law says energy cannot be created or destroyed, only changed?", options: ["Ohm's law", "The first law of thermodynamics", "Boyle's law", "Newton's third law"], answer: "The first law of thermodynamics" },
+              { cat: "Science", q: "What is the pH of pure water?", options: ["1", "5", "7", "14"], answer: "7" },
+              { cat: "Science", q: "Which planet is home to the Great Red Spot storm?", options: ["Saturn", "Jupiter", "Neptune", "Mars"], answer: "Jupiter" },
+              { cat: "Science", q: "How many chromosomes are in a typical human cell?", options: ["23", "36", "46", "64"], answer: "46" },
+              { cat: "Science", q: "Which gas makes up about 78% of Earth's atmosphere?", options: ["Oxygen", "Carbon dioxide", "Argon", "Nitrogen"], answer: "Nitrogen" },
+              { cat: "Science", q: "Who proposed the theory of evolution by natural selection?", options: ["Gregor Mendel", "Charles Darwin", "Louis Pasteur", "Carolus Linnaeus"], answer: "Charles Darwin" }
+            ]},
+            { name: "Arts & Culture", sub: "Masterpieces, music and the stage", questions: [
+              { cat: "Literature", q: "Who wrote the novel 'Don Quixote'?", options: ["Miguel de Cervantes", "Gabriel García Márquez", "Jorge Luis Borges", "Pablo Neruda"], answer: "Miguel de Cervantes" },
+              { cat: "Art", q: "The Louvre, home of the Mona Lisa, is in which city?", options: ["London", "Paris", "Rome", "Madrid"], answer: "Paris" },
+              { cat: "Music", q: "How many symphonies did Beethoven compose?", options: ["5", "7", "9", "12"], answer: "9" },
+              { cat: "Art", q: "Who sculpted the marble statue of David in Florence?", options: ["Donatello", "Michelangelo", "Raphael", "Bernini"], answer: "Michelangelo" },
+              { cat: "Culture", q: "The tango dance originated in which country?", options: ["Spain", "Brazil", "Argentina", "Cuba"], answer: "Argentina" },
+              { cat: "Literature", q: "Who wrote 'Pride and Prejudice'?", options: ["Charlotte Brontë", "Jane Austen", "Mary Shelley", "Virginia Woolf"], answer: "Jane Austen" },
+              { cat: "Music", q: "How many keys does a standard piano have?", options: ["76", "84", "88", "96"], answer: "88" },
+              { cat: "Art", q: "Who painted 'The Starry Night'?", options: ["Claude Monet", "Pablo Picasso", "Vincent van Gogh", "Salvador Dalí"], answer: "Vincent van Gogh" },
+              { cat: "Culture", q: "Most ballet terms come from which language?", options: ["Italian", "French", "Russian", "German"], answer: "French" },
+              { cat: "Culture", q: "Which city is famous for its Carnival samba parades?", options: ["Havana", "Rio de Janeiro", "Buenos Aires", "Lima"], answer: "Rio de Janeiro" }
+            ]},
+            { name: "Money & Business", sub: "Markets, companies and economics", questions: [
+              { cat: "Money", q: "What does GDP stand for?", options: ["Gross Domestic Product", "General Domestic Profit", "Gross Demand Percentage", "Global Domestic Product"], answer: "Gross Domestic Product" },
+              { cat: "Money", q: "What is the currency of Switzerland?", options: ["Euro", "Swiss franc", "Krone", "Pound sterling"], answer: "Swiss franc" },
+              { cat: "Money", q: "A long stretch of falling stock prices is known as a…", options: ["Bull market", "Bear market", "Stag market", "Wolf market"], answer: "Bear market" },
+              { cat: "Money", q: "Who wrote the economics classic 'The Wealth of Nations'?", options: ["Karl Marx", "Adam Smith", "John Maynard Keynes", "Milton Friedman"], answer: "Adam Smith" },
+              { cat: "Money", q: "What does CEO stand for?", options: ["Chief Executive Officer", "Central Executive Officer", "Chief Employment Officer", "Corporate Executive Owner"], answer: "Chief Executive Officer" },
+              { cat: "Money", q: "Which is the largest stock exchange in the world by market value?", options: ["Nasdaq", "London Stock Exchange", "New York Stock Exchange", "Tokyo Stock Exchange"], answer: "New York Stock Exchange" },
+              { cat: "Money", q: "What is it called when prices keep rising and money buys less?", options: ["Deflation", "Inflation", "Recession", "Stagnation"], answer: "Inflation" },
+              { cat: "Money", q: "What is the smallest unit of a bitcoin called?", options: ["A wei", "A satoshi", "A gwei", "A bitcent"], answer: "A satoshi" },
+              { cat: "Money", q: "Which institution is the central bank of the United States?", options: ["The Treasury", "The Federal Reserve", "The World Bank", "The IMF"], answer: "The Federal Reserve" },
+              { cat: "Money", q: "A company's first sale of shares to the public is called an…", options: ["IPO", "CEO", "GDP", "ETF"], answer: "IPO" }
+            ]},
+            { name: "Sports Arena", sub: "Records, rules and legends", questions: [
+              { cat: "Sports", q: "Which tennis Grand Slam tournament is played on grass courts?", options: ["Australian Open", "French Open", "Wimbledon", "US Open"], answer: "Wimbledon" },
+              { cat: "Sports", q: "In golf, one stroke under par on a hole is called a…", options: ["Bogey", "Birdie", "Eagle", "Albatross"], answer: "Birdie" },
+              { cat: "Sports", q: "Which swimmer holds the record for the most Olympic gold medals?", options: ["Ian Thorpe", "Michael Phelps", "Mark Spitz", "Caeleb Dressel"], answer: "Michael Phelps" },
+              { cat: "Sports", q: "A marathon is approximately how many kilometres long?", options: ["26", "32", "42", "50"], answer: "42" },
+              { cat: "Sports", q: "In American football, a touchdown is worth how many points?", options: ["3", "6", "7", "8"], answer: "6" },
+              { cat: "Sports", q: "Which boxer was nicknamed 'The Greatest'?", options: ["Mike Tyson", "Muhammad Ali", "Joe Frazier", "Rocky Marciano"], answer: "Muhammad Ali" },
+              { cat: "Sports", q: "How many squares are there on a standard chessboard?", options: ["48", "56", "64", "72"], answer: "64" },
+              { cat: "Sports", q: "Which sport uses a shuttlecock?", options: ["Squash", "Badminton", "Table tennis", "Cricket"], answer: "Badminton" },
+              { cat: "Sports", q: "How many players per team are on a volleyball court during play?", options: ["4", "5", "6", "7"], answer: "6" },
+              { cat: "Sports", q: "In which sport would you see a slam dunk?", options: ["Volleyball", "Basketball", "Handball", "Rugby"], answer: "Basketball" }
+            ]},
+            { name: "Ancient Worlds", sub: "Empires and civilizations of old", questions: [
+              { cat: "History", q: "The pyramids of Giza were built by which civilization?", options: ["The Romans", "The ancient Egyptians", "The Aztecs", "The Greeks"], answer: "The ancient Egyptians" },
+              { cat: "History", q: "What was the main language of the Roman Empire?", options: ["Greek", "Latin", "Hebrew", "Arabic"], answer: "Latin" },
+              { cat: "History", q: "Which Roman city was buried when Mount Vesuvius erupted in 79 AD?", options: ["Pompeii", "Athens", "Carthage", "Naples"], answer: "Pompeii" },
+              { cat: "History", q: "Who became the first emperor of Rome?", options: ["Julius Caesar", "Augustus", "Nero", "Constantine"], answer: "Augustus" },
+              { cat: "History", q: "The Great Wall of China was built mainly to guard against invasions from the…", options: ["South", "East", "North", "West"], answer: "North" },
+              { cat: "History", q: "Cuneiform, one of the earliest writing systems, came from which people?", options: ["The Vikings", "The Sumerians", "The Romans", "The Mongols"], answer: "The Sumerians" },
+              { cat: "History", q: "Stonehenge stands in which modern country?", options: ["Scotland", "Ireland", "England", "France"], answer: "England" },
+              { cat: "History", q: "The Phoenicians were famous sailors and traders on which sea?", options: ["The Red Sea", "The Mediterranean Sea", "The Black Sea", "The Baltic Sea"], answer: "The Mediterranean Sea" },
+              { cat: "History", q: "The ancient Olympic Games were held in honor of which god?", options: ["Apollo", "Ares", "Zeus", "Poseidon"], answer: "Zeus" },
+              { cat: "History", q: "Which age of metalworking came right after the Stone Age?", options: ["Iron Age", "Bronze Age", "Steel Age", "Golden Age"], answer: "Bronze Age" }
+            ]},
+            { name: "Body Pro", sub: "Anatomy for advanced players", questions: [
+              { cat: "Body", q: "What is the largest organ of the human body?", options: ["Liver", "Brain", "Skin", "Lungs"], answer: "Skin" },
+              { cat: "Body", q: "How many chambers does the human heart have?", options: ["2", "3", "4", "5"], answer: "4" },
+              { cat: "Body", q: "Which is the longest bone in the human body?", options: ["Humerus", "Tibia", "Femur", "Fibula"], answer: "Femur" },
+              { cat: "Body", q: "Which pigment gives skin and hair their color?", options: ["Keratin", "Melanin", "Collagen", "Hemoglobin"], answer: "Melanin" },
+              { cat: "Body", q: "Which part of the brain is mainly responsible for balance and coordination?", options: ["Cerebrum", "Cerebellum", "Brainstem", "Thalamus"], answer: "Cerebellum" },
+              { cat: "Body", q: "How many teeth does a full adult set have, including wisdom teeth?", options: ["28", "30", "32", "36"], answer: "32" },
+              { cat: "Body", q: "Which blood vessels carry blood away from the heart?", options: ["Veins", "Arteries", "Capillaries", "Valves"], answer: "Arteries" },
+              { cat: "Body", q: "The smallest bone in the human body is found in the…", options: ["Nose", "Ear", "Toe", "Finger"], answer: "Ear" },
+              { cat: "Body", q: "Which large muscle does most of the work when you breathe?", options: ["Diaphragm", "Biceps", "Gluteus", "Trapezius"], answer: "Diaphragm" },
+              { cat: "Body", q: "Vision is processed mainly in which lobe of the brain?", options: ["Frontal", "Parietal", "Temporal", "Occipital"], answer: "Occipital" }
+            ]},
+            { name: "Space Race", sub: "Rockets, astronauts and beyond", questions: [
+              { cat: "Space", q: "Who was the first person to walk on the Moon?", options: ["Buzz Aldrin", "Neil Armstrong", "Michael Collins", "Yuri Gagarin"], answer: "Neil Armstrong" },
+              { cat: "Space", q: "Earth is part of which galaxy?", options: ["Andromeda", "The Milky Way", "Triangulum", "Whirlpool"], answer: "The Milky Way" },
+              { cat: "Space", q: "NASA's famous space telescope launched in 1990 is called…", options: ["Voyager", "Hubble", "Galileo", "Kepler"], answer: "Hubble" },
+              { cat: "Space", q: "Which planet is often called the Evening Star?", options: ["Mars", "Venus", "Mercury", "Jupiter"], answer: "Venus" },
+              { cat: "Space", q: "About how long does sunlight take to reach Earth?", options: ["8 seconds", "8 minutes", "1 hour", "1 day"], answer: "8 minutes" },
+              { cat: "Space", q: "What was the first artificial satellite sent into space?", options: ["Explorer 1", "Sputnik 1", "Telstar", "Vostok 1"], answer: "Sputnik 1" },
+              { cat: "Space", q: "The Moon's surface is covered with bowl-shaped holes called…", options: ["Canyons", "Craters", "Dunes", "Dust basins"], answer: "Craters" },
+              { cat: "Space", q: "Valentina Tereshkova was the first woman to…", options: ["Walk on the Moon", "Travel into space", "Build a rocket", "Discover a planet"], answer: "Travel into space" },
+              { cat: "Space", q: "A 'shooting star' is actually a…", options: ["Comet", "Meteor", "Satellite", "Falling planet"], answer: "Meteor" },
+              { cat: "Space", q: "Which dwarf planet was once counted as the ninth planet?", options: ["Eris", "Ceres", "Pluto", "Haumea"], answer: "Pluto" }
+            ]},
+            { name: "Logic & Numbers", sub: "Puzzles that punish guessing", questions: [
+              { cat: "Math", q: "What is 17 × 6?", options: ["96", "102", "108", "112"], answer: "102" },
+              { cat: "Math", q: "What is the next prime number after 13?", options: ["15", "17", "19", "21"], answer: "17" },
+              { cat: "Math", q: "How many sides does an octagon have?", options: ["6", "7", "8", "9"], answer: "8" },
+              { cat: "Math", q: "What is 2 to the power of 5?", options: ["10", "16", "32", "64"], answer: "32" },
+              { cat: "Math", q: "The angles inside any triangle always add up to…", options: ["90°", "180°", "270°", "360°"], answer: "180°" },
+              { cat: "Math", q: "What is 15% of 300?", options: ["30", "40", "45", "60"], answer: "45" },
+              { cat: "Logic", q: "If you flip a coin twice, how many different outcomes are possible?", options: ["2", "3", "4", "8"], answer: "4" },
+              { cat: "Math", q: "What is pi (π) rounded to two decimal places?", options: ["3.12", "3.14", "3.16", "3.18"], answer: "3.14" },
+              { cat: "Math", q: "How many minutes are there in one full week?", options: ["1,440", "7,200", "10,080", "12,600"], answer: "10,080" },
+              { cat: "Math", q: "What is the square root of 625?", options: ["15", "20", "25", "35"], answer: "25" }
+            ]},
+            { name: "Ultimate Gauntlet", sub: "The final ten — champions only", questions: [
+              { cat: "Final", q: "What is the capital of Kazakhstan?", options: ["Almaty", "Astana", "Tashkent", "Bishkek"], answer: "Astana" },
+              { cat: "Final", q: "The chemical symbol 'Pb' stands for which element?", options: ["Platinum", "Lead", "Phosphorus", "Polonium"], answer: "Lead" },
+              { cat: "Final", q: "In which year did the Titanic sink?", options: ["1905", "1912", "1918", "1923"], answer: "1912" },
+              { cat: "Final", q: "Which country has the most natural lakes in the world?", options: ["Russia", "USA", "Canada", "Finland"], answer: "Canada" },
+              { cat: "Final", q: "How many time zones does Russia span?", options: ["7", "9", "11", "13"], answer: "11" },
+              { cat: "Final", q: "Which language has the most native speakers in the world?", options: ["English", "Hindi", "Spanish", "Mandarin Chinese"], answer: "Mandarin Chinese" },
+              { cat: "Final", q: "What is the currency of South Korea?", options: ["Yen", "Won", "Yuan", "Baht"], answer: "Won" },
+              { cat: "Final", q: "Which metal is liquid at room temperature?", options: ["Mercury", "Gallium", "Tin", "Aluminium"], answer: "Mercury" },
+              { cat: "Final", q: "In which year were the first modern Olympic Games held?", options: ["1886", "1896", "1900", "1908"], answer: "1896" },
+              { cat: "Final", q: "What is 9 × 12 − 8?", options: ["96", "100", "104", "108"], answer: "100" }
+            ]}
+          ]
+        }
+      };
+
+      /* ================= STATE ================= */
+      function blankArr(n) { var a = []; for (var i = 0; i < n; i++) a.push(0); return a; }
+      var progress = {
+        kids: { unlocked: 1, stars: blankArr(MODES.kids.levels.length), total: 0 },
+        pro:  { unlocked: 1, stars: blankArr(MODES.pro.levels.length), total: 0 }
+      };
+      var mode = "kids";
+      var levelIdx = 0;
+      var qIdx = 0;
+      var levelScore = 0;
+      var correctCount = 0;
+      var hearts = 3;
+      var streak = 0;
+      var timerId = null;
+      var timeLeft = 0;
+      var levelSeconds = 0;
+      var answered = false;
+      var soundOn = true;
+
+      /* ================= HELPERS ================= */
+      function $(id) { return document.getElementById(id); }
+      function show(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+        $(id).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      var STAR_ON = '<svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>';
+      var STAR_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#b9b4d8" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>';
+      var HEART = '<svg viewBox="0 0 24 24" fill="#e23a4e"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.4C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>';
+      var SHAPES = [
+        '<svg viewBox="0 0 24 24" fill="#e23a4e"><path d="M12 4l9 16H3z"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="#1faa55"><path d="M12 3l7 9-7 9-7-9z"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="#f5a800"><circle cx="12" cy="12" r="9"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="#5a3ee0"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>'
+      ];
+
+      /* ================= SOUND (WebAudio) ================= */
+      var audioCtx = null;
+      function beep(freq, dur, type, delay, vol) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var t = audioCtx.currentTime + (delay || 0);
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(vol || 0.14, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + dur);
+        } catch (e) { /* sound is optional */ }
+      }
+      function sndClick() { beep(520, 0.07, "triangle", 0, 0.08); }
+      function sndGood() { beep(660, 0.12, "sine", 0); beep(880, 0.18, "sine", 0.09); }
+      function sndBad() { beep(180, 0.25, "sawtooth", 0, 0.08); }
+      function sndWin() { beep(523, 0.14, "triangle", 0); beep(659, 0.14, "triangle", 0.12); beep(784, 0.14, "triangle", 0.24); beep(1047, 0.3, "triangle", 0.36); }
+
+      var SOUND_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a9 9 0 0 1 0 12"/></svg>';
+      var SOUND_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+      function paintSoundBtns() {
+        $("btn-sound-1").innerHTML = soundOn ? SOUND_ON_SVG : SOUND_OFF_SVG;
+        $("btn-sound-2").innerHTML = soundOn ? SOUND_ON_SVG : SOUND_OFF_SVG;
+      }
+      function toggleSound() {
+        soundOn = !soundOn;
+        paintSoundBtns();
+        if (soundOn) sndClick();
+      }
+
+      /* ================= LEVEL SELECT ================= */
+      function openLevels(m) {
+        mode = m;
+        var data = MODES[mode];
+        var screen = $("screen-levels");
+        screen.classList.remove("kids-theme", "pro-theme");
+        screen.classList.add(mode === "kids" ? "kids-theme" : "pro-theme");
+        $("levels-title").textContent = data.label;
+        $("levels-sub").textContent = data.sub;
+        var list = $("level-list");
+        list.innerHTML = "";
+        data.levels.forEach(function (lv, i) {
+          var unlocked = i < progress[mode].unlocked;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "level-btn";
+          btn.disabled = !unlocked;
+          var starsHtml = "";
+          if (unlocked) {
+            for (var s = 0; s < 3; s++) starsHtml += (s < progress[mode].stars[i]) ? STAR_ON : STAR_OFF;
+            btn.innerHTML =
+              '<span class="level-num">' + (i + 1) + '</span>' +
+              '<span class="level-info"><span class="lname">' + lv.name + '</span>' +
+              '<span class="lsub">' + lv.sub + ' &middot; ' + lv.questions.length + ' questions</span></span>' +
+              '<span class="level-stars">' + starsHtml + '</span>';
+            btn.addEventListener("click", function () { sndClick(); startLevel(i); });
+          } else {
+            btn.innerHTML =
+              '<span class="level-num">' + (i + 1) + '</span>' +
+              '<span class="level-info"><span class="lname">' + lv.name + '</span>' +
+              '<span class="lsub">Finish the level before this one to unlock</span></span>' +
+              '<svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+          }
+          list.appendChild(btn);
+        });
+        paintSoundBtns();
+        show("screen-levels");
+      }
+
+      /* ================= QUIZ ENGINE ================= */
+      function startLevel(idx) {
+        levelIdx = idx;
+        qIdx = 0;
+        levelScore = 0;
+        correctCount = 0;
+        hearts = 3;
+        streak = 0;
+        show("screen-quiz");
+        paintSoundBtns();
+        renderQuestion();
+      }
+
+      function renderHearts() {
+        var h = "";
+        for (var i = 0; i < 3; i++) h += '<span class="' + (i < hearts ? "" : "lost") + '">' + HEART + "</span>";
+        $("hud-hearts").innerHTML = h;
+      }
+
+      function renderQuestion() {
+        answered = false;
+        var data = MODES[mode];
+        var lv = data.levels[levelIdx];
+        var item = lv.questions[qIdx];
+        $("hud-level").textContent = data.label.replace(" Mode", "") + " · Level " + (levelIdx + 1);
+        $("hud-score").textContent = levelScore;
+        renderHearts();
+        var st = $("hud-streak");
+        if (streak >= 2) { st.style.display = "inline-flex"; $("hud-streak-n").textContent = "x" + streak + " streak"; }
+        else st.style.display = "none";
+        $("progress-fill").style.width = (qIdx / lv.questions.length * 100) + "%";
+        $("q-count").textContent = "Question " + (qIdx + 1) + " of " + lv.questions.length;
+        $("q-cat").textContent = item.cat;
+        $("q-text").textContent = item.q;
+        $("feedback").textContent = "";
+        $("feedback").className = "feedback";
+
+        var box = $("answers");
+        box.innerHTML = "";
+        var opts = shuffle(item.options);
+        opts.forEach(function (opt, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "answer-btn";
+          b.innerHTML = '<span class="shape s' + i + '">' + SHAPES[i] + '</span><span>' + opt + "</span>";
+          b.addEventListener("click", function () { pickAnswer(b, opt); });
+          box.appendChild(b);
+        });
+
+        /* The clock tightens as levels rise, so later stages stay tense:
+           Kids eases 25s down to 11s by level 20, Pro tightens 15s down to 8s. */
+        levelSeconds = mode === "kids"
+          ? Math.max(11, data.seconds - Math.floor(levelIdx * 0.75))
+          : Math.max(8, data.seconds - Math.floor(levelIdx / 2));
+        startTimer(levelSeconds);
+      }
+
+      function startTimer(seconds) {
+        stopTimer();
+        timeLeft = seconds;
+        var fill = $("timer-fill");
+        fill.style.width = "100%";
+        fill.className = "timer-fill";
+        var total = seconds;
+        timerId = setInterval(function () {
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          var pct = timeLeft / total * 100;
+          fill.style.width = pct + "%";
+          fill.className = "timer-fill" + (pct <= 25 ? " danger" : pct <= 50 ? " warn" : "");
+          if (timeLeft <= 0) {
+            stopTimer();
+            timeOut();
+          }
+        }, 100);
+      }
+      function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+      function lockAnswers(correctText) {
+        var btns = $("answers").children;
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].disabled = true;
+          var label = btns[i].textContent;
+          if (label === correctText) btns[i].classList.add("correct");
+          else if (!btns[i].classList.contains("wrong")) btns[i].classList.add("dim");
+        }
+      }
+
+      function pickAnswer(btn, opt) {
+        if (answered) return;
+        answered = true;
+        stopTimer();
+        var item = MODES[mode].levels[levelIdx].questions[qIdx];
+        if (opt === item.answer) {
+          btn.classList.add("correct");
+          streak++;
+          var timeBonus = Math.round(50 * (timeLeft / (levelSeconds || MODES[mode].seconds)));
+          var streakBonus = Math.min(30, (streak - 1) * 10);
+          var gained = 100 + timeBonus + streakBonus;
+          levelScore += gained;
+          correctCount++;
+          $("hud-score").textContent = levelScore;
+          var fb = $("feedback");
+          fb.textContent = streak >= 3 ? "On fire! +" + gained + " points" : "Correct! +" + gained + " points";
+          fb.className = "feedback good";
+          sndGood();
+          lockAnswers(item.answer);
+        } else {
+          btn.classList.add("wrong");
+          streak = 0;
+          hearts--;
+          renderHearts();
+          var fb2 = $("feedback");
+          fb2.textContent = "Not quite — the answer was “" + item.answer + "”.";
+          fb2.className = "feedback bad";
+          sndBad();
+          lockAnswers(item.answer);
+        }
+        setTimeout(nextStep, 1500);
+      }
+
+      function timeOut() {
+        if (answered) return;
+        answered = true;
+        var item = MODES[mode].levels[levelIdx].questions[qIdx];
+        streak = 0;
+        hearts--;
+        renderHearts();
+        var fb = $("feedback");
+        fb.textContent = "Time's up! The answer was “" + item.answer + "”.";
+        fb.className = "feedback bad";
+        sndBad();
+        lockAnswers(item.answer);
+        setTimeout(nextStep, 1500);
+      }
+
+      function nextStep() {
+        var lv = MODES[mode].levels[levelIdx];
+        if (hearts <= 0) { finishLevel(false); return; }
+        qIdx++;
+        if (qIdx >= lv.questions.length) { finishLevel(true); return; }
+        renderQuestion();
+      }
+
+      /* ================= RESULTS ================= */
+      function starRow(n) {
+        var h = "";
+        for (var i = 0; i < 3; i++) h += (i < n ? STAR_ON : STAR_OFF);
+        return h;
+      }
+      var TROPHY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#f5a800" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#ffe9b0"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.5 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.5 3.5-4 3.5"/></svg>';
+      var HEART_SVG = '<svg viewBox="0 0 24 24" fill="#e23a4e"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.4C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>';
+
+      function finishLevel(passed) {
+        stopTimer();
+        var data = MODES[mode];
+        var lv = data.levels[levelIdx];
+        var isLast = levelIdx === data.levels.length - 1;
+
+        if (passed) {
+          var stars = hearts; /* 3 hearts left = 3 stars, etc. */
+          progress[mode].stars[levelIdx] = Math.max(progress[mode].stars[levelIdx], stars);
+          progress[mode].unlocked = Math.max(progress[mode].unlocked, Math.min(data.levels.length, levelIdx + 2));
+          recomputeTotal();
+
+          if (isLast) { showChampion(); return; }
+
+          $("result-icon").innerHTML = TROPHY_SVG;
+          $("result-title").textContent = "Level " + (levelIdx + 1) + " Complete!";
+          $("result-stars").innerHTML = starRow(stars);
+          $("result-msg").textContent =
+            stars === 3 ? "Perfect run — not a single heart lost. Brilliant!" :
+            stars === 2 ? "Great job! One heart lost — a perfect run is within reach." :
+                          "You made it through! Replay the level to earn more stars.";
+          $("stat-score").textContent = levelScore;
+          $("stat-correct").textContent = correctCount + "/" + lv.questions.length;
+          $("stat-total").textContent = progress[mode].total;
+          $("btn-next").textContent = "Next: Level " + (levelIdx + 2) + " — " + data.levels[levelIdx + 1].name;
+          $("btn-next").style.display = "";
+          sndWin();
+          show("screen-result");
+        } else {
+          $("result-icon").innerHTML = HEART_SVG;
+          $("result-title").textContent = "Out of Hearts!";
+          $("result-stars").innerHTML = starRow(0);
+          $("result-msg").textContent = "You answered " + correctCount + " of " + lv.questions.length + " correctly before the hearts ran out. Give it another try — you have got this!";
+          $("stat-score").textContent = levelScore;
+          $("stat-correct").textContent = correctCount + "/" + lv.questions.length;
+          $("stat-total").textContent = progress[mode].total;
+          $("btn-next").style.display = "none";
+          show("screen-result");
+        }
+      }
+
+      /* Track best score per level so the mode total never double-counts replays. */
+      var bestScores = { kids: blankArr(MODES.kids.levels.length), pro: blankArr(MODES.pro.levels.length) };
+      function recomputeTotal() {
+        if (levelScore > bestScores[mode][levelIdx]) bestScores[mode][levelIdx] = levelScore;
+        var t = 0;
+        for (var i = 0; i < bestScores[mode].length; i++) t += bestScores[mode][i];
+        progress[mode].total = t;
+      }
+
+      function showChampion() {
+        var data = MODES[mode];
+        var starTotal = 0;
+        for (var i = 0; i < data.levels.length; i++) starTotal += progress[mode].stars[i];
+        $("champ-title").textContent = (mode === "kids" ? "Kids" : "Pro") + " Champion!";
+        $("champ-msg").textContent = mode === "kids"
+          ? "You finished all twenty Kids Mode levels — all 180 questions! Amazing brain power — try Pro Mode for a real challenge!"
+          : "You conquered all twenty Pro Mode levels — all 180 questions. That is a seriously sharp mind!";
+        $("champ-score").textContent = progress[mode].total;
+        $("champ-stars").textContent = starTotal + "/" + (data.levels.length * 3);
+        $("btn-champ-other").textContent = mode === "kids" ? "Try Pro Mode" : "Try Kids Mode";
+        sndWin();
+        show("screen-champion");
+      }
+
+      /* ================= WIRING ================= */
+      $("btn-kids").addEventListener("click", function () { sndClick(); openLevels("kids"); });
+      $("btn-pro").addEventListener("click", function () { sndClick(); openLevels("pro"); });
+      $("btn-back-home").addEventListener("click", function () { sndClick(); show("screen-home"); });
+      $("btn-quit").addEventListener("click", function () { sndClick(); stopTimer(); openLevels(mode); });
+      $("btn-sound-1").addEventListener("click", toggleSound);
+      $("btn-sound-2").addEventListener("click", toggleSound);
+      $("btn-replay").addEventListener("click", function () { sndClick(); startLevel(levelIdx); });
+      $("btn-map").addEventListener("click", function () { sndClick(); openLevels(mode); });
+      $("btn-next").addEventListener("click", function () { sndClick(); startLevel(levelIdx + 1); });
+      $("btn-champ-map").addEventListener("click", function () { sndClick(); openLevels(mode); });
+      $("btn-champ-home").addEventListener("click", function () { sndClick(); show("screen-home"); });
+      $("btn-champ-other").addEventListener("click", function () { sndClick(); openLevels(mode === "kids" ? "pro" : "kids"); });
+
+      var backdrop = $("modal-backdrop");
+      $("btn-download").addEventListener("click", function () { sndClick(); backdrop.classList.add("open"); });
+      $("btn-modal-close").addEventListener("click", function () { sndClick(); backdrop.classList.remove("open"); });
+      backdrop.addEventListener("click", function (e) { if (e.target === backdrop) backdrop.classList.remove("open"); });
+
+      paintSoundBtns();
+    </script>
+  </body>
+</html>

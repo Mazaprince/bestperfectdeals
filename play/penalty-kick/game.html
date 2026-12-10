@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Penalty Kick Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef3ec;
+        --panel: #ffffff;
+        --ink: #14231a;
+        --muted: #5a6d60;
+        --line: #d5e0d2;
+        --green: #1d9e4b;
+        --green-dark: #14703a;
+        --gold: #f5b301;
+        --red: #e0483e;
+        --navy: #0d1b2e;
+        --stage-edge: #0a2417;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a120d;
+          --panel: #12211a;
+          --ink: #e8f2e9;
+          --muted: #9db3a4;
+          --line: #24402f;
+          --green: #2fbf63;
+          --green-dark: #1d9e4b;
+          --stage-edge: #05130b;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Barlow", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font-family: inherit; cursor: pointer; min-height: 2.75rem; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 28px; }
+
+      /* ---------- Scoreboard bar ---------- */
+      .scorebar {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--navy); color: #fff; border-radius: 14px;
+        padding: 10px 14px; margin-bottom: 12px;
+      }
+      .scorebar .game-name {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+        font-size: 1.45rem; letter-spacing: .04em; text-transform: uppercase;
+        margin-right: auto; line-height: 1;
+      }
+      .scorebar .game-name span { color: var(--gold); }
+      .stat { text-align: center; min-width: 74px; }
+      .stat .k { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: #9fb6cc; }
+      .stat .v { font-family: "Barlow Condensed", sans-serif; font-size: 1.3rem; font-weight: 700; line-height: 1.05; }
+      .icon-btn {
+        background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
+        border-radius: 10px; min-width: 2.75rem; padding: 0 10px; font-size: 1.05rem;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .icon-btn:hover { background: rgba(255,255,255,.22); }
+
+      /* ---------- Stage ---------- */
+      .stage {
+        position: relative; border-radius: 16px; overflow: hidden;
+        border: 3px solid var(--stage-edge);
+        box-shadow: 0 14px 34px rgba(6, 30, 16, .28);
+        background: #0d2b1a;
+      }
+      canvas { display: block; width: 100%; height: auto; touch-action: none; }
+
+      .banner {
+        position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%) scale(.6);
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase;
+        font-size: clamp(2rem, 8vw, 4rem); letter-spacing: .03em; color: #fff;
+        text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 26px rgba(0,0,0,.5);
+        opacity: 0; pointer-events: none; white-space: nowrap; z-index: 4;
+      }
+      .banner.show { animation: banner-pop 1.25s ease forwards; }
+      .banner.goal { color: #7dff9a; }
+      .banner.bad { color: #ff9d94; }
+      .banner.post { color: var(--gold); }
+      @keyframes banner-pop {
+        0% { opacity: 0; transform: translate(-50%,-50%) scale(.6); }
+        14% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); }
+        24% { transform: translate(-50%,-50%) scale(1); }
+        82% { opacity: 1; }
+        100% { opacity: 0; transform: translate(-50%,-56%) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .banner.show { animation-duration: .01s; }
+      }
+
+      /* ---------- Overlay panels ---------- */
+      .overlay {
+        position: absolute; inset: 0; z-index: 5;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(5, 18, 10, .66); padding: 16px;
+      }
+      .overlay[hidden] { display: none; }
+      .card {
+        background: var(--panel); color: var(--ink); border-radius: 16px;
+        padding: 22px 22px 18px; max-width: 520px; width: 100%;
+        text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.4);
+        max-height: 100%; overflow-y: auto;
+      }
+      .card h2 {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase;
+        font-size: 2rem; margin: 0 0 4px; letter-spacing: .02em; line-height: 1.05;
+      }
+      .card p { margin: 6px 0; color: var(--muted); font-size: 1rem; }
+      .card .big-score {
+        font-family: "Barlow Condensed", sans-serif; font-size: 2.6rem; font-weight: 700;
+        color: var(--green-dark); line-height: 1; margin: 8px 0 2px;
+      }
+      .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 6px; }
+      .mode-btn {
+        border-radius: 14px; border: 2px solid var(--line); background: var(--bg);
+        padding: 16px 12px; text-align: center; color: var(--ink);
+      }
+      .mode-btn .mode-title {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.5rem;
+        text-transform: uppercase; display: block; line-height: 1.1;
+      }
+      .mode-btn .mode-desc { display: block; font-size: .9rem; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+      .mode-btn.kids { border-color: #8fd0a2; }
+      .mode-btn.kids:hover { background: #e2f5e8; }
+      .mode-btn.pro { border-color: #e8a49e; }
+      .mode-btn.pro:hover { background: #fdeceb; }
+      @media (prefers-color-scheme: dark) {
+        .mode-btn.kids:hover { background: #173826; }
+        .mode-btn.pro:hover { background: #3a1d1a; }
+      }
+      .btn {
+        border: none; border-radius: 12px; padding: 10px 22px;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.25rem;
+        text-transform: uppercase; letter-spacing: .04em;
+      }
+      .btn-primary { background: var(--green); color: #fff; }
+      .btn-primary:hover { background: var(--green-dark); }
+      .btn-ghost { background: transparent; color: var(--muted); border: 2px solid var(--line); }
+      .btn-ghost:hover { color: var(--ink); }
+      .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+      .trophy { width: 74px; height: 74px; margin: 2px auto 4px; display: block; }
+
+      /* ---------- Controls under stage ---------- */
+      .controls {
+        display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap;
+      }
+      .kicks { display: flex; gap: 7px; align-items: center; }
+      .kick-dot {
+        width: 26px; height: 26px; border-radius: 50%;
+        border: 2px solid var(--muted); background: var(--panel);
+        position: relative; flex: none;
+      }
+      .kick-dot::after {
+        content: ""; position: absolute; inset: 6px 3px auto auto; width: 6px; height: 6px;
+        border-radius: 50%; background: var(--muted); opacity: .5;
+      }
+      .kick-dot.goal { background: var(--green); border-color: var(--green-dark); }
+      .kick-dot.goal::after { background: #fff; }
+      .kick-dot.saved { background: var(--red); border-color: #b23229; }
+      .kick-dot.saved::after { background: #fff; }
+      .kick-dot.miss { background: #9aa79c; border-color: #77857a; }
+      .kick-dot.miss::after { background: #fff; }
+      .kick-dot.now { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,179,1,.35); }
+      .need-label { font-weight: 600; color: var(--muted); font-size: .95rem; }
+      .wind-label { font-weight: 700; color: #9a6a00; font-size: .95rem; letter-spacing: .06em; }
+      @media (prefers-color-scheme: dark) { .wind-label { color: var(--gold); } }
+      .shoot-btn {
+        margin-left: auto; background: var(--gold); color: #231a00; border: none;
+        border-radius: 999px; padding: 12px 38px;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.6rem;
+        text-transform: uppercase; letter-spacing: .05em;
+        box-shadow: 0 6px 0 #b57f00, 0 10px 20px rgba(0,0,0,.25);
+      }
+      .shoot-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b57f00; }
+      .shoot-btn:disabled { opacity: .45; box-shadow: none; cursor: default; }
+      .hint { width: 100%; text-align: center; color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
+
+      /* ---------- Info sections ---------- */
+      .info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+      @media (max-width: 640px) { .info { grid-template-columns: 1fr; } }
+      .info section {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+      }
+      .info h3 {
+        font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-weight: 700;
+        font-size: 1.3rem; margin: 0 0 8px; letter-spacing: .03em;
+      }
+      .info p, .info li { color: var(--muted); font-size: .97rem; line-height: 1.45; }
+      .info ul { margin: 0; padding-left: 18px; }
+      .level-list { list-style: none; padding: 0; margin: 0; }
+      .level-list li {
+        display: flex; justify-content: space-between; gap: 10px;
+        padding: 7px 0; border-bottom: 1px dashed var(--line); color: var(--ink);
+      }
+      .level-list li:last-child { border-bottom: none; }
+      .level-list .lv-name { font-weight: 600; }
+      .level-list .lv-need { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+      .tip {
+        margin-top: 14px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; padding: 13px 18px; color: var(--muted); font-size: .97rem;
+      }
+      .tip strong { color: var(--ink); }
+
+      /* Compact overlay cards on short phone stages so both modes stay visible */
+      @media (max-width: 560px) {
+        .overlay { padding: 8px; }
+        .card { padding: 13px 14px 11px; border-radius: 12px; }
+        .card h2 { font-size: 1.45rem; }
+        .card p { font-size: .88rem; margin: 4px 0; line-height: 1.3; }
+        .card .big-score { font-size: 2rem; }
+        .mode-grid { gap: 8px; margin: 10px 0 4px; }
+        .mode-btn { padding: 10px 8px; border-radius: 10px; }
+        .mode-btn .mode-title { font-size: 1.12rem; }
+        .mode-btn .mode-desc { font-size: .78rem; line-height: 1.25; margin-top: 3px; }
+        .btn { font-size: 1.1rem; padding: 8px 18px; }
+        .btn-row { margin-top: 10px; }
+        .trophy { width: 52px; height: 52px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Scoreboard -->
+      <div class="scorebar" aria-label="Game status">
+        <div class="game-name">Penalty <span>Kick</span></div>
+        <div class="stat"><div class="k">Mode</div><div class="v" id="hud-mode">—</div></div>
+        <div class="stat"><div class="k">Level</div><div class="v" id="hud-level">—</div></div>
+        <div class="stat"><div class="k">Goals</div><div class="v" id="hud-goals">0 / 5</div></div>
+        <div class="stat"><div class="k">Score</div><div class="v" id="hud-score">0</div></div>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="Toggle sound" title="Sound on/off">
+          <svg id="sound-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          <svg id="sound-off-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-menu" type="button" aria-label="Back to mode select" title="Change mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Stage -->
+      <div class="stage">
+        <canvas id="game" width="920" height="620" aria-label="Penalty kick game field"></canvas>
+        <div class="banner" id="banner" aria-live="polite"></div>
+        <div class="overlay" id="overlay"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="kicks" id="kicks" aria-label="Kicks this level"></div>
+        <span class="need-label" id="need-label"></span>
+        <span class="wind-label" id="wind-label" aria-label="Wind"></span>
+        <button class="shoot-btn" id="btn-shoot" type="button" disabled>Shoot!</button>
+        <p class="hint">Move your finger or mouse over the goal to aim — release, tap the goal, or press Shoot to strike. Corners score bonus points, but aim too wide and you miss.</p>
+      </div>
+
+      <!-- Info -->
+      <div class="info">
+        <section>
+          <h3>How to play</h3>
+          <ul>
+            <li>Pick a mode, then aim anywhere around the goal.</li>
+            <li>Each level gives you a set of penalty kicks — <strong>5 at first, rising to 10</strong> in the late levels. Score the target number of goals to move on.</li>
+            <li>A goal is worth <strong>100 points</strong>. Bury it in a corner for a <strong>+50 bonus</strong>.</li>
+            <li>Goals in a row build a streak bonus: +25 for every goal after the first in a row.</li>
+            <li>From the middle levels on, <strong>wind</strong> pushes your shot sideways — watch the Wind arrows under the field and aim against it.</li>
+            <li>Hit the <strong>golden target</strong> in the goal for a +100 Bullseye bonus.</li>
+            <li>Late levels end with a <strong>Golden Ball</strong> kick — score with it and the points count double.</li>
+            <li>Finish all <strong>20 levels</strong> in a mode to lift the trophy. The keeper gets smarter, faster and luckier with the wind the deeper you go — the last levels are a real grind. Fail a level and you can retry it.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>The levels</h3>
+          <p style="margin-top:0"><strong style="color:var(--ink)">Kids Mode</strong> — a slower keeper who guesses less.</p>
+          <ul class="level-list" id="levels-kids"></ul>
+          <p><strong style="color:var(--ink)">Pro Mode</strong> — a keeper who reads your shots, plus a wobbling aim.</p>
+          <ul class="level-list" id="levels-pro"></ul>
+        </section>
+      </div>
+
+      <p class="tip"><strong>Tip:</strong> the keeper dives early on low shots he can read. In Pro Mode your aim wobbles — wait for the steady moment, then shoot. On windy levels the ball drifts in flight, so aim into the wind to cancel it out. Top corners are the hardest for any keeper to reach.</p>
+    </main>
+
+    <script>
+      "use strict";
+      /* ================= Config ================= */
+      var W = 920, H = 620;
+      var GOAL = { l: 170, r: 750, t: 130, b: 400 };
+      var SPOT = { x: 460, y: 548 };
+      var KICKS_PER_LEVEL = 5;
+
+      var MODES = {
+        kids: {
+          label: "Kids",
+          levels: [
+            { name: "First Kick",         kicks: 5,  need: 2, guess: 0.20, saveR: 58,  wobble: 0,  react: 0.35, wind: 0 },
+            { name: "Getting Warm",       kicks: 5,  need: 2, guess: 0.26, saveR: 62,  wobble: 2,  react: 0.34, wind: 0 },
+            { name: "Corner Hunter",      kicks: 5,  need: 3, guess: 0.33, saveR: 68,  wobble: 3,  react: 0.32, wind: 0 },
+            { name: "Breezy Day",         kicks: 5,  need: 3, guess: 0.38, saveR: 72,  wobble: 4,  react: 0.31, wind: 16 },
+            { name: "Target Practice",    kicks: 6,  need: 3, guess: 0.44, saveR: 78,  wobble: 5,  react: 0.30, wind: 20, target: true },
+            { name: "Windy Wing",         kicks: 6,  need: 4, guess: 0.49, saveR: 82,  wobble: 6,  react: 0.29, wind: 26, target: true },
+            { name: "Golden Boots",       kicks: 6,  need: 4, guess: 0.54, saveR: 86,  wobble: 6,  react: 0.28, wind: 30, target: true, golden: true },
+            { name: "Rising Star",        kicks: 6,  need: 4, guess: 0.58, saveR: 90,  wobble: 7,  react: 0.27, wind: 34, target: true, golden: true },
+            { name: "Storm Striker",      kicks: 7,  need: 5, guess: 0.62, saveR: 94,  wobble: 8,  react: 0.27, wind: 38, target: true, golden: true },
+            { name: "Little Legend",      kicks: 7,  need: 5, guess: 0.66, saveR: 98,  wobble: 8,  react: 0.26, wind: 42, target: true, golden: true },
+            { name: "Rainy Night",        kicks: 7,  need: 5, guess: 0.69, saveR: 102, wobble: 9,  react: 0.25, wind: 46, target: true, golden: true },
+            { name: "Cup Semi-Final",     kicks: 7,  need: 5, guess: 0.71, saveR: 105, wobble: 9,  react: 0.25, wind: 48, target: true, golden: true },
+            { name: "Pressure Cooker",    kicks: 8,  need: 5, guess: 0.73, saveR: 108, wobble: 10, react: 0.24, wind: 50, target: true, golden: true },
+            { name: "Thunder Boots",      kicks: 8,  need: 6, guess: 0.75, saveR: 111, wobble: 10, react: 0.24, wind: 52, target: true, golden: true },
+            { name: "Hurricane Wing",     kicks: 8,  need: 6, guess: 0.77, saveR: 114, wobble: 11, react: 0.23, wind: 55, target: true, golden: true },
+            { name: "Ice Cold Finisher",  kicks: 8,  need: 6, guess: 0.79, saveR: 117, wobble: 11, react: 0.23, wind: 58, target: true, golden: true },
+            { name: "Golden Generation",  kicks: 9,  need: 6, guess: 0.81, saveR: 120, wobble: 12, react: 0.22, wind: 60, target: true, golden: true },
+            { name: "Legend in the Making", kicks: 9, need: 7, guess: 0.83, saveR: 123, wobble: 12, react: 0.22, wind: 62, target: true, golden: true },
+            { name: "Kids Cup Final",     kicks: 10, need: 7, guess: 0.85, saveR: 126, wobble: 13, react: 0.21, wind: 65, target: true, golden: true },
+            { name: "Kids World Final",   kicks: 10, need: 7, guess: 0.87, saveR: 130, wobble: 14, react: 0.20, wind: 68, target: true, golden: true }
+          ]
+        },
+        pro: {
+          label: "Pro",
+          levels: [
+            { name: "Opening Match",      kicks: 5,  need: 3, guess: 0.40, saveR: 78,  wobble: 4,  react: 0.28, wind: 0 },
+            { name: "Derby Day",          kicks: 5,  need: 3, guess: 0.47, saveR: 83,  wobble: 6,  react: 0.27, wind: 12 },
+            { name: "Cup Quarter-Final",  kicks: 6,  need: 4, guess: 0.53, saveR: 89,  wobble: 7,  react: 0.26, wind: 20 },
+            { name: "Rain & Wind",        kicks: 6,  need: 4, guess: 0.58, saveR: 94,  wobble: 8,  react: 0.25, wind: 28, target: true },
+            { name: "Target Hunter",      kicks: 6,  need: 4, guess: 0.63, saveR: 99,  wobble: 9,  react: 0.24, wind: 34, target: true },
+            { name: "Gale Force",         kicks: 7,  need: 5, guess: 0.67, saveR: 104, wobble: 10, react: 0.23, wind: 40, target: true, golden: true },
+            { name: "Mind Games",         kicks: 7,  need: 5, guess: 0.70, saveR: 108, wobble: 11, react: 0.22, wind: 45, target: true, golden: true },
+            { name: "Hurricane Half",     kicks: 7,  need: 5, guess: 0.73, saveR: 112, wobble: 11, react: 0.21, wind: 50, target: true, golden: true },
+            { name: "Champions Night",    kicks: 8,  need: 6, guess: 0.76, saveR: 116, wobble: 12, react: 0.21, wind: 54, target: true, golden: true },
+            { name: "The Big Semi",       kicks: 8,  need: 6, guess: 0.78, saveR: 119, wobble: 12, react: 0.20, wind: 57, target: true, golden: true },
+            { name: "Elite Keeper",       kicks: 8,  need: 6, guess: 0.80, saveR: 122, wobble: 13, react: 0.20, wind: 60, target: true, golden: true },
+            { name: "Wall of Hands",      kicks: 8,  need: 6, guess: 0.82, saveR: 125, wobble: 13, react: 0.19, wind: 62, target: true, golden: true },
+            { name: "Sudden Death",       kicks: 9,  need: 6, guess: 0.83, saveR: 128, wobble: 14, react: 0.19, wind: 64, target: true, golden: true },
+            { name: "Ice Veins",          kicks: 9,  need: 7, guess: 0.85, saveR: 131, wobble: 14, react: 0.18, wind: 66, target: true, golden: true },
+            { name: "The Gauntlet",       kicks: 9,  need: 7, guess: 0.86, saveR: 134, wobble: 15, react: 0.18, wind: 68, target: true, golden: true },
+            { name: "Nightmare Keeper",   kicks: 9,  need: 7, guess: 0.87, saveR: 137, wobble: 15, react: 0.17, wind: 70, target: true, golden: true },
+            { name: "Final Boss",         kicks: 10, need: 7, guess: 0.88, saveR: 140, wobble: 16, react: 0.17, wind: 72, target: true, golden: true },
+            { name: "Last Stand",         kicks: 10, need: 7, guess: 0.89, saveR: 143, wobble: 16, react: 0.16, wind: 74, target: true, golden: true },
+            { name: "One Kick from Glory", kicks: 10, need: 8, guess: 0.90, saveR: 146, wobble: 17, react: 0.16, wind: 76, target: true, golden: true },
+            { name: "The World Final",    kicks: 10, need: 8, guess: 0.91, saveR: 150, wobble: 18, react: 0.15, wind: 78, target: true, golden: true }
+          ]
+        }
+      };
+
+      /* ================= State ================= */
+      var S = {
+        screen: "menu",          // menu | intro | aim | shooting | result | levelEnd | win
+        mode: null,
+        level: 0,
+        kick: 0,
+        results: [],             // 'goal' | 'saved' | 'miss' per kick
+        goals: 0,
+        streak: 0,
+        score: 0,
+        scoreAtLevelStart: 0,
+        aim: { x: 460, y: 265 },
+        shotTarget: null,
+        effTarget: null,
+        wind: 0,
+        targetPos: null,
+        golden: false,
+        keeperTarget: null,
+        shotStart: 0,
+        resultAt: 0,
+        lastOutcome: null
+      };
+
+      var canvas = document.getElementById("game");
+      var ctx = canvas.getContext("2d");
+      var overlay = document.getElementById("overlay");
+      var banner = document.getElementById("banner");
+      var shootBtn = document.getElementById("btn-shoot");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Keeper pose (eased every frame toward poseTarget) */
+      var keeper = { x: 460, feetY: GOAL.b, rot: 0, dive: 0, dir: 1 };
+      var keeperGoal = { x: 460, feetY: GOAL.b, rot: 0, dive: 0, dir: 1 };
+
+      var particles = [];
+      var celebrateUntil = 0;
+
+      /* Crowd dots, generated once */
+      var crowd = [];
+      (function buildCrowd() {
+        var colors = ["#e8c15a", "#d96b5f", "#7fa8d9", "#e6e6e6", "#8fd0a2", "#c99bd9", "#f0f0f0", "#5f7fd9"];
+        for (var i = 0; i < 620; i++) {
+          crowd.push({
+            x: 14 + Math.random() * (W - 28),
+            y: 16 + Math.random() * 96,
+            r: 3 + Math.random() * 2.4,
+            c: colors[(Math.random() * colors.length) | 0],
+            ph: Math.random() * Math.PI * 2
+          });
+        }
+      })();
+
+      function cfg() { return MODES[S.mode].levels[S.level]; }
+      function kicksOf() { return S.mode ? cfg().kicks : KICKS_PER_LEVEL; }
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function dist(x1, y1, x2, y2) { var dx = x2 - x1, dy = y2 - y1; return Math.sqrt(dx * dx + dy * dy); }
+
+      /* ================= Sound (tiny synth) ================= */
+      var audioCtx = null, soundOn = true;
+      function ac() {
+        if (!audioCtx) {
+          try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+      function tone(freq, dur, type, vol, slideTo) {
+        if (!soundOn) return;
+        var a = ac(); if (!a) return;
+        var o = a.createOscillator(), g = a.createGain();
+        o.type = type || "sine"; o.frequency.setValueAtTime(freq, a.currentTime);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, a.currentTime + dur);
+        g.gain.setValueAtTime(vol || 0.12, a.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + dur);
+        o.connect(g); g.connect(a.destination);
+        o.start(); o.stop(a.currentTime + dur);
+      }
+      function noiseBurst(dur, vol) {
+        if (!soundOn) return;
+        var a = ac(); if (!a) return;
+        var len = Math.floor(a.sampleRate * dur);
+        var buf = a.createBuffer(1, len, a.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var src = a.createBufferSource(); src.buffer = buf;
+        var g = a.createGain(); g.gain.value = vol;
+        var f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900;
+        src.connect(f); f.connect(g); g.connect(a.destination);
+        src.start();
+      }
+      function sndKick() { tone(120, 0.12, "sine", 0.25, 45); }
+      function sndGoal() { noiseBurst(0.7, 0.20); tone(523, 0.14, "triangle", 0.10); setTimeout(function(){ tone(659, 0.14, "triangle", 0.10); }, 110); setTimeout(function(){ tone(784, 0.22, "triangle", 0.12); }, 220); }
+      function sndSave() { tone(220, 0.25, "sawtooth", 0.06, 130); }
+      function sndMiss() { tone(330, 0.3, "sine", 0.08, 190); }
+      function sndWhistle() { tone(2350, 0.16, "square", 0.05); setTimeout(function(){ tone(2350, 0.3, "square", 0.05); }, 200); }
+
+      /* ================= HUD ================= */
+      var hudMode = document.getElementById("hud-mode");
+      var hudLevel = document.getElementById("hud-level");
+      var hudGoals = document.getElementById("hud-goals");
+      var hudScore = document.getElementById("hud-score");
+      var kicksEl = document.getElementById("kicks");
+      var needLabel = document.getElementById("need-label");
+      var windLabel = document.getElementById("wind-label");
+
+      function renderKickDots() {
+        kicksEl.innerHTML = "";
+        for (var i = 0; i < kicksOf(); i++) {
+          var d = document.createElement("span");
+          d.className = "kick-dot";
+          if (S.results[i]) d.classList.add(S.results[i] === "goal" ? "goal" : S.results[i]);
+          if (i === S.kick && (S.screen === "aim" || S.screen === "shooting")) d.classList.add("now");
+          kicksEl.appendChild(d);
+        }
+      }
+      function updateHUD() {
+        hudMode.textContent = S.mode ? MODES[S.mode].label : "—";
+        hudLevel.textContent = S.mode ? (S.level + 1) + " · " + cfg().name : "—";
+        hudGoals.textContent = S.goals + " / " + kicksOf();
+        hudScore.textContent = S.score;
+        needLabel.textContent = S.mode ? ("Score " + cfg().need + " to advance") : "";
+        if (S.mode && S.wind) {
+          var arrows = S.wind > 0 ? "→" : "←";
+          var nArr = Math.min(4, Math.ceil(Math.abs(S.wind) / 18));
+          var arrStr = "";
+          for (var wi = 0; wi < nArr; wi++) arrStr += arrows;
+          windLabel.textContent = "Wind " + arrStr;
+        } else {
+          windLabel.textContent = "";
+        }
+        shootBtn.disabled = S.screen !== "aim";
+        renderKickDots();
+      }
+
+      /* ================= Overlays ================= */
+      function showOverlay(html) { overlay.innerHTML = html; overlay.hidden = false; }
+      function hideOverlay() { overlay.hidden = true; overlay.innerHTML = ""; }
+
+      var TROPHY_SVG = '<svg class="trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28v10a14 14 0 0 1-28 0z" fill="#f5b301" stroke="#b57f00" stroke-width="2"/><path d="M18 10H8a10 10 0 0 0 12 10M46 10h10a10 10 0 0 1-12 10" fill="none" stroke="#b57f00" stroke-width="3"/><rect x="28" y="28" width="8" height="10" fill="#b57f00"/><path d="M20 46h24l3 8H17z" fill="#f5b301" stroke="#b57f00" stroke-width="2"/><rect x="14" y="54" width="36" height="5" rx="2" fill="#8a6100"/></svg>';
+
+      function showMenu() {
+        S.screen = "menu";
+        showOverlay(
+          '<div class="card">' +
+            '<h2>Penalty Kick</h2>' +
+            '<p>Twenty levels per mode, and the rounds get longer as you climb — from 5 kicks up to 10. Beat the keeper, climb them all, lift the trophy. Later rounds add wind, golden targets and a double-points Golden Ball.</p>' +
+            '<div class="mode-grid">' +
+              '<button class="mode-btn kids" type="button" data-mode="kids"><span class="mode-title">Kids Mode</span><span class="mode-desc">A friendly keeper who guesses less and dives slower. Great for warming up.</span></button>' +
+              '<button class="mode-btn pro" type="button" data-mode="pro"><span class="mode-title">Pro Mode</span><span class="mode-desc">A keeper who reads your shots — and your aim wobbles under pressure.</span></button>' +
+            '</div>' +
+            '<p>Pick a mode to step up to the spot.</p>' +
+          '</div>'
+        );
+        var btns = overlay.querySelectorAll("[data-mode]");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () { startMode(this.getAttribute("data-mode")); });
+        }
+        updateHUD();
+      }
+
+      function levelFeatures(c) {
+        var f = [];
+        if (c.wind > 0) f.push("Wind is in play — it pushes your shot sideways in flight, so aim against it.");
+        if (c.target) f.push("A golden target hides in the goal — land your shot on it for a +100 Bullseye bonus.");
+        if (c.golden) f.push("Your last kick is a Golden Ball — a goal with it counts double!");
+        return f;
+      }
+
+      function showIntro() {
+        S.screen = "intro";
+        var c = cfg();
+        var featHtml = "";
+        var feats = levelFeatures(c);
+        for (var fi = 0; fi < feats.length; fi++) featHtml += '<p>' + feats[fi] + '</p>';
+        showOverlay(
+          '<div class="card">' +
+            '<h2>Level ' + (S.level + 1) + ' — ' + c.name + '</h2>' +
+            '<p>' + MODES[S.mode].label + ' Mode · ' + c.kicks + ' kicks</p>' +
+            '<p>Score at least <strong>' + c.need + ' goals</strong> to advance.</p>' +
+            featHtml +
+            '<div class="btn-row"><button class="btn btn-primary" type="button" id="ov-start">Step Up &amp; Shoot</button></div>' +
+          '</div>'
+        );
+        document.getElementById("ov-start").addEventListener("click", beginLevel);
+        updateHUD();
+      }
+
+      function showLevelEnd(passed) {
+        var lastLevel = MODES[S.mode].levels.length - 1;
+        S.screen = passed && S.level === lastLevel ? "win" : "levelEnd";
+        if (passed && S.level === lastLevel) {
+          showOverlay(
+            '<div class="card">' + TROPHY_SVG +
+              '<h2>You Lift the Trophy!</h2>' +
+              '<p>You beat all ' + MODES[S.mode].levels.length + ' levels of ' + MODES[S.mode].label + ' Mode.</p>' +
+              '<div class="big-score">' + S.score + ' pts</div>' +
+              '<p>Final score</p>' +
+              '<div class="btn-row">' +
+                '<button class="btn btn-primary" type="button" id="ov-again">Play Again</button>' +
+                '<button class="btn btn-ghost" type="button" id="ov-mode">Change Mode</button>' +
+              '</div>' +
+            '</div>'
+          );
+          document.getElementById("ov-again").addEventListener("click", function () { startMode(S.mode); });
+          document.getElementById("ov-mode").addEventListener("click", showMenu);
+        } else if (passed) {
+          var bonus = S.goals * 20 + (S.level + 1) * 50;
+          S.score += bonus;
+          showOverlay(
+            '<div class="card">' +
+              '<h2>Level Complete!</h2>' +
+              '<p>You scored ' + S.goals + ' of ' + kicksOf() + ' — the crowd loved it.</p>' +
+              '<div class="big-score">+' + bonus + ' bonus</div>' +
+              '<p>Next up: Level ' + (S.level + 2) + ' — ' + MODES[S.mode].levels[S.level + 1].name + '</p>' +
+              '<div class="btn-row"><button class="btn btn-primary" type="button" id="ov-next">Next Level</button></div>' +
+            '</div>'
+          );
+          document.getElementById("ov-next").addEventListener("click", function () { S.level++; showIntro(); });
+        } else {
+          showOverlay(
+            '<div class="card">' +
+              '<h2>Full Time — Level Failed</h2>' +
+              '<p>You scored ' + S.goals + ', but you needed ' + cfg().need + '. The keeper wins this round.</p>' +
+              '<div class="btn-row">' +
+                '<button class="btn btn-primary" type="button" id="ov-retry">Retry Level</button>' +
+                '<button class="btn btn-ghost" type="button" id="ov-mode2">Change Mode</button>' +
+              '</div>' +
+            '</div>'
+          );
+          document.getElementById("ov-retry").addEventListener("click", function () {
+            S.score = S.scoreAtLevelStart;
+            showIntro();
+          });
+          document.getElementById("ov-mode2").addEventListener("click", showMenu);
+        }
+        updateHUD();
+      }
+
+      /* ================= Flow ================= */
+      function startMode(mode) {
+        S.mode = mode; S.level = 0; S.score = 0; S.streak = 0;
+        showIntro();
+      }
+      function beginLevel() {
+        S.kick = 0; S.results = []; S.goals = 0; S.streak = 0;
+        S.scoreAtLevelStart = S.score;
+        resetKeeper();
+        newKickSetup();
+        hideOverlay();
+        S.screen = "aim";
+        updateHUD();
+      }
+      function newKickSetup() {
+        var c = cfg();
+        S.wind = 0;
+        if (c.wind > 0) {
+          S.wind = Math.round((Math.random() * 2 - 1) * c.wind);
+          if (Math.abs(S.wind) < 5) S.wind = (S.wind < 0 ? -1 : 1) * (5 + Math.round(Math.random() * 6));
+        }
+        S.targetPos = c.target ? {
+          x: GOAL.l + 46 + Math.random() * (GOAL.r - GOAL.l - 92),
+          y: GOAL.t + 42 + Math.random() * (GOAL.b - GOAL.t - 84)
+        } : null;
+        S.golden = !!c.golden && S.kick === kicksOf() - 1;
+      }
+      function resetKeeper() {
+        keeper.x = 460; keeper.feetY = GOAL.b; keeper.rot = 0; keeper.dive = 0; keeper.dir = 1;
+        keeperGoal.x = 460; keeperGoal.feetY = GOAL.b; keeperGoal.rot = 0; keeperGoal.dive = 0; keeperGoal.dir = 1;
+      }
+
+      function renderedAim(now) {
+        var c = S.mode ? cfg() : { wobble: 0 };
+        var w = c.wobble;
+        var ox = Math.sin(now * 0.004) * w + Math.sin(now * 0.0113) * w * 0.45;
+        var oy = Math.cos(now * 0.0052) * w * 0.7;
+        return {
+          x: clamp(S.aim.x + ox, 70, W - 70),
+          y: clamp(S.aim.y + oy, 60, 445)
+        };
+      }
+
+      function shoot() {
+        if (S.screen !== "aim") return;
+        var now = performance.now();
+        S.shotTarget = renderedAim(now);
+        /* Wind drifts the ball sideways in flight; the keeper only reads the aim */
+        S.effTarget = { x: S.shotTarget.x + S.wind, y: S.shotTarget.y };
+        var c = cfg();
+        /* Keeper decision */
+        if (Math.random() < c.guess) {
+          S.keeperTarget = {
+            x: clamp(S.shotTarget.x + (Math.random() * 56 - 28), GOAL.l + 20, GOAL.r - 20),
+            y: clamp(S.shotTarget.y + (Math.random() * 44 - 22), GOAL.t + 16, GOAL.b - 10)
+          };
+        } else {
+          S.keeperTarget = {
+            x: GOAL.l + 50 + Math.random() * (GOAL.r - GOAL.l - 100),
+            y: GOAL.t + 34 + Math.random() * (GOAL.b - GOAL.t - 60)
+          };
+        }
+        /* Keeper dive pose */
+        var dirx = S.keeperTarget.x - 460;
+        keeperGoal.dir = dirx >= 0 ? 1 : -1;
+        keeperGoal.rot = clamp(dirx / 300, -1, 1) * 1.12;
+        keeperGoal.x = 460 + dirx * 0.55;
+        keeperGoal.feetY = GOAL.b - clamp(GOAL.b - S.keeperTarget.y, 0, 270) * 0.30;
+        keeperGoal.dive = 1;
+        S.shotStart = now;
+        S.screen = "shooting";
+        sndKick();
+        updateHUD();
+      }
+
+      function resolveShot() {
+        var t = S.effTarget || S.shotTarget, c = cfg();
+        var inside = t.x >= GOAL.l && t.x <= GOAL.r && t.y >= GOAL.t && t.y <= GOAL.b;
+        var outcome, text, cls, pts = 0;
+        if (!inside) {
+          var dx = t.x < GOAL.l ? GOAL.l - t.x : (t.x > GOAL.r ? t.x - GOAL.r : 0);
+          var dy = t.y < GOAL.t ? GOAL.t - t.y : 0;
+          if ((dx > 0 && dx <= 17 && t.y >= GOAL.t - 6 && t.y <= GOAL.b) ||
+              (dy > 0 && dy <= 17 && t.x >= GOAL.l && t.x <= GOAL.r)) {
+            outcome = "miss"; text = "Off the Post!"; cls = "post";
+          } else if (t.y < GOAL.t) {
+            outcome = "miss"; text = "Over the Bar!"; cls = "bad";
+          } else {
+            outcome = "miss"; text = "Wide!"; cls = "bad";
+          }
+          S.streak = 0; sndMiss();
+        } else if (dist(S.keeperTarget.x, S.keeperTarget.y, t.x, t.y) <= c.saveR) {
+          outcome = "saved"; text = "Saved!"; cls = "bad";
+          S.streak = 0; sndSave();
+        } else {
+          outcome = "goal";
+          var corner = (t.x - GOAL.l < 95 || GOAL.r - t.x < 95) && (t.y - GOAL.t < 85 || GOAL.b - t.y < 75);
+          var bullseye = !!S.targetPos && dist(t.x, t.y, S.targetPos.x, S.targetPos.y) <= 40;
+          pts = 100 + (corner ? 50 : 0) + (S.streak > 0 ? S.streak * 25 : 0) + (bullseye ? 100 : 0);
+          if (S.golden) pts *= 2;
+          S.streak++;
+          text = S.golden
+            ? (bullseye ? "Golden Bullseye! +" + pts : "Golden Goal! +" + pts)
+            : (bullseye ? "Bullseye! +" + pts : (corner ? "Top Bins! +" + pts : "Goal! +" + pts));
+          cls = "goal";
+          S.goals++;
+          S.score += pts;
+          sndGoal();
+          celebrateUntil = performance.now() + 1400;
+          if (!reducedMotion) spawnConfetti(t.x, t.y);
+        }
+        S.results[S.kick] = outcome;
+        S.lastOutcome = outcome;
+        showBanner(text, cls);
+        S.screen = "result";
+        S.resultAt = performance.now();
+        updateHUD();
+      }
+
+      function afterResult() {
+        keeperGoal.x = 460; keeperGoal.feetY = GOAL.b; keeperGoal.rot = 0; keeperGoal.dive = 0;
+        if (S.kick >= kicksOf() - 1) {
+          var passed = S.goals >= cfg().need;
+          sndWhistle();
+          showLevelEnd(passed);
+        } else {
+          S.kick++;
+          newKickSetup();
+          S.screen = "aim";
+          updateHUD();
+        }
+      }
+
+      function showBanner(text, cls) {
+        banner.textContent = text;
+        banner.className = "banner " + cls;
+        /* restart animation */
+        void banner.offsetWidth;
+        banner.classList.add("show");
+      }
+
+      function spawnConfetti(x, y) {
+        var colors = ["#7dff9a", "#f5b301", "#ffffff", "#5fc9ff", "#ff7ab0"];
+        for (var i = 0; i < 42; i++) {
+          particles.push({
+            x: x, y: y,
+            vx: (Math.random() - 0.5) * 7,
+            vy: -Math.random() * 6 - 1.5,
+            life: 1,
+            c: colors[(Math.random() * colors.length) | 0],
+            s: 3 + Math.random() * 4
+          });
+        }
+      }
+
+      /* ================= Drawing ================= */
+      function drawScene(now) {
+        /* Stands */
+        var sky = ctx.createLinearGradient(0, 0, 0, 130);
+        sky.addColorStop(0, "#0a1830"); sky.addColorStop(1, "#16294d");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 132);
+        /* Crowd */
+        var bounce = now < celebrateUntil ? 3.2 : 0.7;
+        for (var i = 0; i < crowd.length; i++) {
+          var p = crowd[i];
+          var by = Math.abs(Math.sin(now * 0.006 + p.ph)) * bounce;
+          ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x, p.y - by, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        /* Ad boards */
+        ctx.fillStyle = "#10243f"; ctx.fillRect(0, 112, W, 20);
+        ctx.fillStyle = "#f5b301";
+        ctx.font = "700 13px 'Barlow Condensed', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("B E S T   P E R F E C T   D E A L S   •   P L A Y   F R E E   G A M E S", W / 2, 127);
+
+        /* Pitch */
+        var pitch = ctx.createLinearGradient(0, 132, 0, H);
+        pitch.addColorStop(0, "#2e9e4f"); pitch.addColorStop(1, "#176b31");
+        ctx.fillStyle = pitch; ctx.fillRect(0, 132, W, H - 132);
+        /* Mowing stripes */
+        ctx.fillStyle = "rgba(255,255,255,0.055)";
+        for (var s = 0; s < 8; s += 2) ctx.fillRect(s * (W / 8), 132, W / 8, H - 132);
+        /* Penalty box lines */
+        ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 3;
+        ctx.strokeRect(96, GOAL.b, W - 192, 148);
+        ctx.beginPath(); ctx.arc(SPOT.x, 470, 42, 0.25, Math.PI - 0.25); ctx.stroke();
+        /* Penalty spot */
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.beginPath(); ctx.ellipse(SPOT.x, SPOT.y + 16, 10, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+
+        drawGoalFrame();
+        drawTarget(now);
+        drawKeeper(now);
+        drawBallAndAim(now);
+
+        /* Confetti */
+        if (particles.length) {
+          particles = particles.filter(function (pt) { return pt.life > 0; });
+          for (var j = 0; j < particles.length; j++) {
+            var q = particles[j];
+            q.x += q.vx; q.y += q.vy; q.vy += 0.16; q.life -= 0.016;
+            ctx.globalAlpha = Math.max(q.life, 0);
+            ctx.fillStyle = q.c;
+            ctx.fillRect(q.x, q.y, q.s, q.s * 0.62);
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      function drawGoalFrame() {
+        /* Net */
+        ctx.fillStyle = "rgba(210,230,255,0.13)";
+        ctx.fillRect(GOAL.l, GOAL.t, GOAL.r - GOAL.l, GOAL.b - GOAL.t);
+        ctx.strokeStyle = "rgba(220,238,255,0.35)"; ctx.lineWidth = 1;
+        var i;
+        for (i = GOAL.l + 24; i < GOAL.r; i += 24) {
+          ctx.beginPath(); ctx.moveTo(i, GOAL.t); ctx.lineTo(i - 8, GOAL.b); ctx.stroke();
+        }
+        for (i = GOAL.t + 22; i < GOAL.b; i += 22) {
+          ctx.beginPath(); ctx.moveTo(GOAL.l, i); ctx.lineTo(GOAL.r, i); ctx.stroke();
+        }
+        /* Posts & bar */
+        ctx.strokeStyle = "#f4f7fa"; ctx.lineWidth = 9; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(GOAL.l, GOAL.b); ctx.lineTo(GOAL.l, GOAL.t);
+        ctx.lineTo(GOAL.r, GOAL.t); ctx.lineTo(GOAL.r, GOAL.b);
+        ctx.stroke();
+      }
+
+      function drawTarget(now) {
+        if (!S.targetPos) return;
+        if (S.screen !== "aim" && S.screen !== "shooting" && S.screen !== "result") return;
+        var tp = S.targetPos;
+        var pr = reducedMotion ? 30 : 30 + Math.sin(now * 0.005) * 3;
+        ctx.strokeStyle = "rgba(245,179,1,0.55)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(tp.x, tp.y, pr * 0.6, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "#f5b301"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(tp.x, tp.y, pr, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(245,179,1,0.9)";
+        ctx.beginPath(); ctx.arc(tp.x, tp.y, 6, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function drawKeeper(now) {
+        /* Ease pose toward goal pose; dive follows shot timing via react delay */
+        var ease = S.screen === "shooting" ? 0.30 : 0.16;
+        keeper.x = lerp(keeper.x, keeperGoal.x, ease);
+        keeper.feetY = lerp(keeper.feetY, keeperGoal.feetY, ease);
+        keeper.rot = lerp(keeper.rot, keeperGoal.rot, ease);
+        keeper.dive = lerp(keeper.dive, keeperGoal.dive, ease);
+        keeper.dir = keeperGoal.dir;
+
+        var idleSway = S.screen === "aim" || S.screen === "menu" || S.screen === "intro" ? Math.sin(now * 0.003) * 7 : 0;
+        var x = keeper.x + (keeper.dive < 0.05 ? idleSway : 0);
+        var y = keeper.feetY;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(keeper.rot);
+        /* Shadow */
+        ctx.fillStyle = "rgba(0,0,0,0.25)";
+        ctx.beginPath(); ctx.ellipse(0, 4, 44, 8, 0, 0, Math.PI * 2); ctx.fill();
+        /* Legs */
+        ctx.strokeStyle = "#1b2436"; ctx.lineWidth = 11; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-4, -74); ctx.lineTo(-17, -2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(5, -74); ctx.lineTo(16, -2); ctx.stroke();
+        /* Boots */
+        ctx.fillStyle = "#10131c";
+        ctx.fillRect(-26, -7, 17, 7); ctx.fillRect(9, -7, 17, 7);
+        /* Shorts */
+        ctx.fillStyle = "#232c42";
+        ctx.fillRect(-19, -92, 38, 22);
+        /* Torso (jersey) */
+        ctx.fillStyle = "#ff7a1a";
+        roundRect(-25, -140, 50, 52, 10); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.35)";
+        ctx.fillRect(-25, -118, 50, 7);
+        /* Arms + gloves */
+        var d = keeper.dive, dir = keeper.dir;
+        var sway = Math.sin(now * 0.004) * 4 * (1 - d);
+        var gl = { x: lerp(-46, dir * 92, d), y: lerp(-94 + sway, -138, d) };
+        var gr = { x: lerp(46, dir * 74, d), y: lerp(-94 - sway, -116, d) };
+        ctx.strokeStyle = "#ff7a1a"; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(-22, -130); ctx.lineTo(gl.x, gl.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(22, -130); ctx.lineTo(gr.x, gr.y); ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(gl.x, gl.y, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(gr.x, gr.y, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#c8cfd8"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(gl.x, gl.y, 10, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(gr.x, gr.y, 10, 0, Math.PI * 2); ctx.stroke();
+        /* Head */
+        ctx.fillStyle = "#f2c29b";
+        ctx.beginPath(); ctx.arc(0, -156, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#2b1c10";
+        ctx.beginPath(); ctx.arc(0, -161, 15, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+        ctx.restore();
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawBallAndAim(now) {
+        var bx, by, br;
+        if (S.screen === "shooting" || S.screen === "result") {
+          var T = S.effTarget || S.shotTarget;
+          var p = S.screen === "result" ? 1 : clamp((now - S.shotStart) / 430, 0, 1);
+          var e = 1 - Math.pow(1 - p, 2);
+          bx = lerp(SPOT.x, T.x, e);
+          by = lerp(SPOT.y, T.y, e) - Math.sin(p * Math.PI) * 12;
+          br = lerp(27, 13, e);
+          /* ground shadow */
+          ctx.fillStyle = "rgba(0,0,0,0.28)";
+          ctx.beginPath();
+          ctx.ellipse(bx, lerp(SPOT.y + 20, GOAL.b + 4, e), br * 1.15, br * 0.32, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          bx = SPOT.x; by = SPOT.y; br = 27;
+          ctx.fillStyle = "rgba(0,0,0,0.28)";
+          ctx.beginPath(); ctx.ellipse(bx, by + 20, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        /* Ball (golden on a Golden Ball kick) */
+        ctx.fillStyle = S.golden ? "#f7c948" : "#ffffff";
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#9aa3ad"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#23272e";
+        ctx.beginPath(); ctx.arc(bx, by, br * 0.30, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx - br * 0.58, by - br * 0.42, br * 0.17, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx + br * 0.60, by - br * 0.30, br * 0.17, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx + br * 0.28, by + br * 0.58, br * 0.17, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx - br * 0.42, by + br * 0.55, br * 0.17, 0, Math.PI * 2); ctx.fill();
+
+        /* Aim crosshair */
+        if (S.screen === "aim") {
+          var a = renderedAim(now);
+          var pulse = 15 + Math.sin(now * 0.006) * 2.2;
+          ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 3.4;
+          ctx.beginPath(); ctx.arc(a.x, a.y, pulse, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(a.x - pulse - 8, a.y); ctx.lineTo(a.x - pulse + 3, a.y);
+          ctx.moveTo(a.x + pulse - 3, a.y); ctx.lineTo(a.x + pulse + 8, a.y);
+          ctx.moveTo(a.x, a.y - pulse - 8); ctx.lineTo(a.x, a.y - pulse + 3);
+          ctx.moveTo(a.x, a.y + pulse - 3); ctx.lineTo(a.x, a.y + pulse + 8);
+          ctx.stroke();
+          ctx.fillStyle = "#ffd23f";
+          ctx.beginPath(); ctx.arc(a.x, a.y, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      /* ================= Main loop ================= */
+      function frame(now) {
+        drawScene(now);
+        if (S.screen === "shooting" && now - S.shotStart >= 430) resolveShot();
+        if (S.screen === "result" && now - S.resultAt >= 1350) afterResult();
+        requestAnimationFrame(frame);
+      }
+
+      /* ================= Input ================= */
+      function canvasPos(e) {
+        var r = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - r.left) * W / r.width,
+          y: (e.clientY - r.top) * H / r.height
+        };
+      }
+      canvas.addEventListener("pointermove", function (e) {
+        if (S.screen !== "aim") return;
+        var p = canvasPos(e);
+        S.aim.x = clamp(p.x, 70, W - 70);
+        S.aim.y = clamp(p.y, 60, 445);
+      });
+      canvas.addEventListener("pointerdown", function (e) {
+        ac();
+        if (S.screen !== "aim") return;
+        var p = canvasPos(e);
+        S.aim.x = clamp(p.x, 70, W - 70);
+        S.aim.y = clamp(p.y, 60, 445);
+      });
+      canvas.addEventListener("pointerup", function (e) {
+        if (S.screen !== "aim") return;
+        /* Only shoot on release if the pointer actually went down on the canvas */
+        if (e.target === canvas) shoot();
+      });
+      shootBtn.addEventListener("click", function () { ac(); shoot(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "Space" && S.screen === "aim") { e.preventDefault(); ac(); shoot(); }
+      });
+      document.getElementById("btn-menu").addEventListener("click", function () {
+        S.mode = null; S.score = 0; S.results = []; S.goals = 0; S.kick = 0;
+        resetKeeper(); showMenu();
+      });
+      document.getElementById("btn-sound").addEventListener("click", function () {
+        soundOn = !soundOn;
+        document.getElementById("sound-on-icon").style.display = soundOn ? "" : "none";
+        document.getElementById("sound-off-icon").style.display = soundOn ? "none" : "";
+        if (soundOn) ac();
+      });
+
+      /* Level lists in the info section */
+      function fillLevels(id, mode) {
+        var ul = document.getElementById(id);
+        MODES[mode].levels.forEach(function (lv, i) {
+          var li = document.createElement("li");
+          li.innerHTML = '<span class="lv-name">Level ' + (i + 1) + ' · ' + lv.name + '</span><span class="lv-need">Score ' + lv.need + ' of ' + lv.kicks + '</span>';
+          ul.appendChild(li);
+        });
+      }
+      fillLevels("levels-kids", "kids");
+      fillLevels("levels-pro", "pro");
+
+      showMenu();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
