@@ -90,6 +90,9 @@ h1{margin:0 0 4px;font-size:clamp(34px,7vw,56px);letter-spacing:1px;color:#ffd94
 .suitName{font-size:13px;display:block;font-weight:800}
 .redSuit{color:#ff8fa3}.blackSuit{color:#fff}
 #bidHist{font-size:12px;opacity:.92;line-height:1.3}
+#voidBtn{position:absolute;left:10px;bottom:196px;z-index:15;display:none;background:linear-gradient(#fff,#ffe9a8);color:#3a2400;font-size:15px;padding:11px 16px;border-radius:999px;box-shadow:0 4px 0 #9a6d00}
+.voidBadge{display:block;margin-top:2px;background:#ffd94d;color:#3a2400;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:900}
+@media(max-width:560px){#voidBtn{bottom:168px;left:6px;font-size:13px;padding:9px 12px}}
 #banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.8);z-index:20;background:rgba(4,32,19,.96);border:3px solid #ffd94d;color:#fff;border-radius:20px;padding:18px 34px;font-size:clamp(20px,4.5vw,32px);font-weight:900;text-align:center;opacity:0;pointer-events:none;transition:all .3s;max-width:92%}
 #banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #banner small{display:block;font-size:16px;color:#ffd94d;margin-top:6px;font-weight:700}
@@ -134,6 +137,7 @@ h1{margin:0 0 4px;font-size:clamp(34px,7vw,56px);letter-spacing:1px;color:#ffd94
 <div class="bubble" id="bub2"></div><div class="bubble" id="bub3"></div>
 <div id="trickZone"></div>
 <div id="tipBar"></div>
+<button id="voidBtn">📣 Announce Void</button>
 <div id="actionBar"></div>
 <div id="banner"></div>
 <div id="handWrap" style="display:none">
@@ -146,6 +150,11 @@ h1{margin:0 0 4px;font-size:clamp(34px,7vw,56px);letter-spacing:1px;color:#ffd94
  <div class="modeRow">
   <button class="modeBtn sel" id="modeKids">🧒 Kids</button>
   <button class="modeBtn" id="modePro">👑 Pro</button>
+ </div>
+ <div style="font-weight:800;color:#ffd94d">Talking rule — choose before the match:</div>
+ <div class="modeRow">
+  <button class="modeBtn" id="talkBlack">🖤 Black<br><small style="font-size:12px">No talking / no help</small></button>
+  <button class="modeBtn sel" id="talkOpen">💬 Open<br><small style="font-size:12px">Announce voids</small></button>
  </div>
  <div id="levelInfo" style="font-weight:700;color:#d9f2e2"></div>
  <div id="levelGrid"></div>
@@ -160,8 +169,9 @@ h1{margin:0 0 4px;font-size:clamp(34px,7vw,56px);letter-spacing:1px;color:#ffd94
  <h1 style="font-size:34px">📖 How to Play</h1>
  <div class="how">
  <p><b>Teams:</b> You and your partner (across the table) play against the two rivals. Everyone gets <b>13 cards</b>.</p>
- <p><b>Bidding:</b> Every call is stated <b>with its suit from the start</b> — for example <b>7 ♦ Diamonds</b> or <b>8 ♥ Hearts</b> — never just a number. In turn, bid how many <b>tricks</b> (7 to 13) your team will win <b>in that suit</b>, or pass. To outbid, you must call a <b>higher number</b> (any suit you like). The winning bid's suit automatically becomes the <b>trump (the Tarneeb)</b> — there is no choosing trump at the end — and the winner leads the first trick.</p>
+ <p><b>Bidding:</b> Every call is stated <b>with its suit from the start</b> — for example <b>7 ♦ Diamonds</b> — never just a number. Suit order: <b>♣ Clubs &lt; ♦ Diamonds &lt; ♥ Hearts &lt; ♠ Spades</b>. To overcall, your bid must be higher: a <b>higher number</b>, or the <b>same number in a higher suit</b> — after 7 ♣ Clubs you may call 7 ♥ Hearts, 7 ♠ Spades, or 8 ♣ Clubs. The winning bid's suit automatically becomes the <b>trump (the Tarneeb)</b> — no choosing trump at the end — and the winner leads the first trick.</p>
  <p><b>Dakik:</b> Hand points count <b>Ace = 4, King = 3, Queen = 2, Jack = 1</b>. If any player holds <b>less than 4 points</b>, that player is announced as <b>“Dakik!”</b> for everyone to know, the hand is not played, and the cards are <b>redealt</b> with no score change.</p>
+ <p><b>Black or Open (choose before the match):</b> 🖤 <b>Black</b> = no talking, no help — nobody may announce anything. 💬 <b>Open</b> = if you have <b>no cards of a suit</b> (you are void in it), you may announce it, e.g. <b>“Void in ♥ Hearts!”</b>, so your partner knows and can lead that suit for you to trump. AI players announce their voids too. The Dakik rule applies in both.</p>
  <p><b>Playing:</b> You must <b>follow the led suit</b> if you have it. Highest trump wins the trick; if no trump was played, the highest card of the led suit wins. Trick winner leads next. There are 13 tricks in a hand.</p>
  <p><b>Scoring (points only, no money):</b> If the bidding team wins at least their bid, they score <b>the tricks they took</b>. If they fall short, they are <b>set</b>: they <b>lose the bid amount</b>. The other team always scores the tricks they took.</p>
  <p><b>Match:</b> Hands repeat until a team reaches <b>31 points</b> with the higher score. Beat opponent pairs level by level — 20 levels in Kids, 20 in Pro. Your stars and progress are saved.</p>
@@ -178,15 +188,19 @@ const $=id=>document.getElementById(id);
 const SUITS=["S","H","D","C"],SYM={S:"♠",H:"♥",D:"♦",C:"♣"},RED={H:1,D:1};
 const SUITNAME={S:"Spades",H:"Hearts",D:"Diamonds",C:"Clubs"};
 const bidLabel=(n,suit)=>n+" "+SYM[suit]+" "+SUITNAME[suit];
+const SUITRANK={C:0,D:1,H:2,S:3}; // Clubs < Diamonds < Hearts < Spades
+const bidValue=(n,suit)=>n*4+SUITRANK[suit];
+const legalBid=(n,suit)=>!G.bid||bidValue(n,suit)>bidValue(G.bid,G.bidSuit);
 const bidHTML=(n,suit)=>`<b>${n} <span class="${RED[suit]?"redSuit":"blackSuit"}">${SYM[suit]}</span> ${SUITNAME[suit]}</b>`;
 const RLAB={11:"J",12:"Q",13:"K",14:"A"};
 const rl=r=>RLAB[r]||r;
-const PARTNERS=["Emma","Liam","Olivia","Noah","Ava","Mason","Sophia","Lucas","Mia","Ethan","Isabella","James","Charlotte","Benjamin","Amelia","Henry","Harper","Jack","Ella","Grace"];
-const PAIRS=[["Ryan","Chloe"],["Tyler","Madison"],["Brandon","Kayla"],["Austin","Brittany"],["Dylan","Haley"],["Logan","Brooke"],["Caleb","Paige"],["Nathan","Morgan"],["Adam","Taylor"],["Luke","Hannah"],["Owen","Abigail"],["Carter","Natalie"],["Wyatt","Victoria"],["Hunter","Samantha"],["Colton","Allison"],["Gavin","Kaitlyn"],["Blake","Lauren"],["Tristan","Megan"],["The Card King","The Card Queen"],["King of Cards","Queen of Cards"]];
+const PLAYER_NAMES=["Player 1","Player 2","Player 3","Player 4"];
 const SKIN=["#f2c79b","#c98a5a","#8a5a3b","#f7d7b5","#a06a42","#e8b088"];
 const HAIR=["#1c1c22","#4a2c14","#888","#0d0d0d","#6b3d17","#2e2e3a"];
 const SHIRT=["#c8102e","#1450a0","#7a2ea0","#e07b00","#0e7a6d","#d6336c"];
-let mode="kids",level=1,tutorial=false,soundOn=true;
+let mode="kids",level=1,tutorial=false,soundOn=true,talkMode="open";
+try{talkMode=localStorage.getItem("tarneeb-talk")||"open";}catch(e){}
+const _talkQ=new URLSearchParams(location.search).get("talk");if(_talkQ==="black"||_talkQ==="open")talkMode=_talkQ;
 let save={kids:{unlocked:1,stars:{}},pro:{unlocked:1,stars:{}}};
 try{const s=JSON.parse(localStorage.getItem("tarneeb-save"));if(s&&s.kids)save=s;}catch(e){}
 function persist(){try{localStorage.setItem("tarneeb-save",JSON.stringify(save));}catch(e){}}
@@ -201,18 +215,18 @@ const sfx={
  trump(){beep(880,.14,"triangle",.12);}
 };
 /* ---------- game state ---------- */
-const G={hands:[[],[],[],[]],names:["You","Ryan","Emma","Chloe"],moods:["ok","ok","ok","ok"],
+const G={hands:[[],[],[],[]],names:PLAYER_NAMES.slice(),moods:["ok","ok","ok","ok"],
  scores:[0,0],tricksWon:[0,0],dealer:3,bid:0,bidSuit:null,bidder:-1,trump:null,trick:[],leader:0,turn:-1,
- phase:"menu",playedCards:[],round:0,passes:0,bidTurn:-1,history:[],bidHistory:[],matchNo:0,busy:false};
+ phase:"menu",playedCards:[],round:0,passes:0,bidTurn:-1,history:[],bidHistory:[],matchNo:0,voids:{0:[],1:[],2:[],3:[]},busy:false};
 const teamOf=p=>p%2;
 function avatarSVG(p){
- const seed=[...G.names[p]].reduce((a,ch)=>a+ch.charCodeAt(0),0);
+ const seed=level*7+p*13;
  const skin=SKIN[(seed+p)%6],hair=HAIR[(seed*2+p)%6],shirt=p===2?"#0e7a6d":SHIRT[(seed+p*2)%6];
  const mood=G.moods[p];
  const mouth=mood==="happy"?"M35 58 Q50 72 65 58":mood==="annoyed"?"M37 66 Q50 56 63 66":mood==="think"?"M40 64 L60 64":"M38 60 Q50 68 62 60";
  const brows=mood==="annoyed"?"M28 38 L42 43 M72 38 L58 43":"M28 40 Q35 36 42 40 M58 40 Q65 36 72 40";
- const crown=(level===20&&p!==2)?'<path d="M28 16 L36 4 L46 14 L54 2 L62 14 L72 4 L74 18 L26 18 Z" fill="#ffd94d" stroke="#c9973f"/>':"";
- const female=/Emma|Olivia|Ava|Sophia|Mia|Isabella|Charlotte|Amelia|Harper|Ella|Grace|Chloe|Madison|Kayla|Brittany|Haley|Brooke|Paige|Morgan|Taylor|Hannah|Abigail|Natalie|Victoria|Samantha|Allison|Kaitlyn|Lauren|Megan|Queen/.test(G.names[p]);
+ const crown=(level===20&&p%2===1)?'<path d="M28 16 L36 4 L46 14 L54 2 L62 14 L72 4 L74 18 L26 18 Z" fill="#ffd94d" stroke="#c9973f"/>':"";
+ const female=((level+p)%2===0);
  const hairShape=female?`<path d="M22 52 Q16 8 50 8 Q84 8 78 52 L84 78 L68 78 Q74 40 50 34 Q26 40 32 78 L16 78 Z" fill="${hair}"/>`
    :`<path d="M24 44 Q24 12 50 12 Q76 12 76 44 Q64 30 50 30 Q36 30 24 44Z" fill="${hair}"/>`;
  return `<svg class="ava" viewBox="0 0 100 100">${crown}
@@ -256,16 +270,16 @@ function renderSeats(){
   const backs=Math.min(G.hands[p].length,6);
   el.innerHTML=avatarSVG(p)+`<div><span class="nm">${p===2?"🤝 ":""}${G.names[p]}</span></div>
    <div class="miniCards">${"<i></i>".repeat(backs)}</div>
-   <span class="cnt">🃏 ${G.hands[p].length} cards</span>`;
+   <span class="cnt">🃏 ${G.hands[p].length} cards</span>${talkMode==="open"&&G.voids[p].length?`<span class="voidBadge">🚫 ${G.voids[p].map(x=>SYM[x]).join(" ")} void</span>`:""}`;
  });
  $("youTag").className=G.turn===0||G.bidTurn===0?"turn":"";
  $("youTag").id="youTag";
- $("youTag").textContent=(G.turn===0||G.bidTurn===0)?"⭐ Your turn!":"⭐ You + "+G.names[2];
+ $("youTag").textContent=((G.turn===0||G.bidTurn===0)?"⭐ Your turn, Player 1!":"⭐ Player 1 (You) + Player 3")+(talkMode==="open"&&G.voids[0].length?" • 🚫 "+G.voids[0].map(x=>SYM[x]).join(" ")+" void":"");
 }
 function renderScore(){
  const bidTxt=G.bid?`Bid: ${bidHTML(G.bid,G.bidSuit)} by ${G.names[G.bidder]} • Trump <b style="font-size:19px">${SYM[G.bidSuit]}</b>`:"Bidding — call a number + suit!";
  $("scoreBox").innerHTML=`🏆 Level ${level} ${mode==="kids"?"🧒":"👑"} • Round ${Math.max(G.round,1)}<br>
- <b>You+${G.names[2]} ${G.scores[0]}</b> — <b>${G.scores[1]} Rivals</b> <span style="opacity:.8">(first to 31)</span><br>
+ <b>Player 1+3 ${G.scores[0]}</b> — <b>${G.scores[1]} Rivals</b> <span style="opacity:.8">(first to 31)</span><br>
  ${bidTxt}${G.bidHistory.length?`<br><span id="bidHist">${G.bidHistory.slice(-4).join(" → ")}</span>`:""}<br>Tricks: <b>${G.tricksWon[0]}</b> — <b>${G.tricksWon[1]}</b>`;
 }
 function legalCards(p){
@@ -295,7 +309,7 @@ function renderTrick(winP){
  $("trickZone").innerHTML=G.trick.map(t=>
   `<div class="played p${t.p}${winP===t.p?" win":""}">${cardHTML(t.card)}</div>`).join("");
 }
-function renderAll(winP){renderSeats();renderScore();renderHand();renderTrick(winP);}
+function renderAll(winP){renderSeats();renderScore();renderHand();renderTrick(winP);if(typeof updateVoidBtn==="function")updateVoidBtn();}
 
 /* ---------- AI brains ---------- */
 function suitStats(hand){
@@ -324,13 +338,30 @@ function aiSkill(){ // 0..1
 }
 const handPoints=hand=>hand.reduce((a,c)=>a+(c.r===14?4:c.r===13?3:c.r===12?2:c.r===11?1:0),0);
 function dakikPlayers(){return [0,1,2,3].filter(p=>handPoints(G.hands[p])<4);}
+const voidSuits=p=>SUITS.filter(x=>!G.hands[p].some(c=>c.s===x));
+function announceVoid(p,suit){
+ if(talkMode!=="open"||G.voids[p].includes(suit))return;
+ G.voids[p].push(suit);
+ bubble(p,`📣 Void in ${SYM[suit]} ${SUITNAME[suit]}!`,2400);
+ sfx.bid();renderAll();updateVoidBtn();
+}
+function updateVoidBtn(){
+ const btn=$("voidBtn");if(!btn)return;
+ const show=talkMode==="open"&&G.phase==="play"&&voidSuits(0).some(x=>!G.voids[0].includes(x));
+ btn.style.display=show?"block":"none";
+}
 function aiBid(p){
  const est=estimate(G.hands[p]);
  const partnerBid=G.bidder===(p+2)%4;
  let want=Math.floor(est.tricks+(partnerBid?0.4:0)+(Math.random()<aiSkill()*0.35?0.6:0));
  if(mode==="kids"&&Math.random()>(0.45+aiSkill()*0.5))want-=1;
  if(want>13)want=13;
- return want>G.bid&&want>=7?{n:Math.min(13,Math.max(want,G.bid+1)),suit:est.suit}:null;
+ if(want<7)return null;
+ want=Math.min(13,want);
+ if(legalBid(want,est.suit))return{n:want,suit:est.suit};
+ // same number but suit not higher: raise number in own suit only if hand nearly supports it
+ if(want<13&&est.tricks>=want+0.55&&legalBid(want+1,est.suit))return{n:want+1,suit:est.suit};
+ return null;
 }
 function trickWinner(trick,trump){
  let win=trick[0];
@@ -352,6 +383,12 @@ function aiChoose(p,forHint){
  const low=a=>a.slice().sort((x,y)=>x.r-y.r)[0];
  const high=a=>a.slice().sort((x,y)=>y.r-x.r)[0];
  if(!G.trick.length){ // leading
+  if(talkMode==="open"&&p!==0){
+   const mate=(p+2)%4;
+   const mateVoids=G.voids[mate].filter(x=>x!==G.trump&&legal.some(c=>c.s===x));
+   if(mateVoids.length&&Math.random()<0.75)
+    return legal.filter(c=>c.s===mateVoids[0]).sort((a,b)=>a.r-b.r)[0];
+  }
   const masters=legal.filter(c=>c.s!==G.trump&&isMaster(c)&&c.r>=13);
   if(masters.length&&Math.random()<skill+0.2)return high(masters);
   const trumps=legal.filter(c=>c.s===G.trump);
@@ -403,19 +440,17 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- match flow ---------- */
 function show(id){["menuScr","howScr","roundScr","matchScr"].forEach(s=>$(s).classList.toggle("on",s===id));}
 function startMatch(){
- const pair=PAIRS[level-1];
  G.matchNo++;
- const partner=PARTNERS[(level-1+G.matchNo-1)%PARTNERS.length];
- G.names=["You",pair[0],partner,pair[1]];
+ G.names=PLAYER_NAMES.slice();
  G.scores=[0,0];G.round=0;G.dealer=3;G.history=[];
  show(null);
  $("hud").style.display="flex";$("handWrap").style.display="block";
- banner(`⚔️ Level ${level}<small>You + ${partner} vs ${pair[0]} & ${pair[1]} — first to 31!</small>`,2200);
+ banner(`⚔️ Level ${level} ${talkMode==="black"?"🖤 Black":"💬 Open"}<small>Player 1 (You) + Player 3 vs Player 2 & Player 4 — first to 31!</small>`,2200);
  setTimeout(newRound,1400);
 }
 function newRound(){
  G.round++;G.dealer=(G.dealer+1)%4;
- G.tricksWon=[0,0];G.bid=0;G.bidSuit=null;G.bidder=-1;G.trump=null;G.trick=[];G.playedCards=[];G.passes=0;G.bidHistory=[];
+ G.tricksWon=[0,0];G.bid=0;G.bidSuit=null;G.bidder=-1;G.trump=null;G.trick=[];G.playedCards=[];G.passes=0;G.bidHistory=[];G.voids={0:[],1:[],2:[],3:[]};updateVoidBtn();
  G.phase="bidding";G.turn=-1;
  const deck=[];
  SUITS.forEach(s=>{for(let r=2;r<=14;r++)deck.push({s,r});});
@@ -429,7 +464,7 @@ function newRound(){
  renderAll();
  const dakik=dakikPlayers();
  if(dakik.length){
-  const names=dakik.map(p=>p===0?"You are":G.names[p]+" is").join(" • ");
+  const names=dakik.map(p=>G.names[p]+" is").join(" • ");
   dakik.forEach(p=>{G.moods[p]="annoyed";bubble(p,"😖 Dakik!",2600);});
   renderSeats();
   banner(`😖 ${names} Dakik!<small>Less than 4 points (A=4, K=3, Q=2, J=1) — hand not played, redealing…</small>`,2800);
@@ -467,34 +502,38 @@ function humanBidUI(){
  renderAll();
  const est=estimate(G.hands[0]);
  const suggest=Math.max(0,Math.floor(est.tricks));
- const minBid=Math.max(7,G.bid+1);
- let selSuit=est.suit, selNum=(suggest>=minBid?Math.min(13,suggest):minBid);
+ let selSuit=est.suit;
+ const minLegalFor=suit=>{for(let n=7;n<=13;n++)if(legalBid(n,suit))return n;return 14;};
+ let selNum=Math.min(13,Math.max(minLegalFor(selSuit),Math.min(13,Math.max(7,suggest))));
  const bar=$("actionBar");
  function draw(){
   let html=`<div class="ttl">✋ Your call — number + suit together!${G.bid?` (beat: ${bidLabel(G.bid,G.bidSuit)} by ${G.names[G.bidder]})`:""}</div>`;
+  html+=`<div style="width:100%;font-weight:700;font-size:13px">Suit order: ♣ Clubs &lt; ♦ Diamonds &lt; ♥ Hearts &lt; ♠ Spades — same number + higher suit overcalls!</div>`;
   html+=`<div style="width:100%;font-weight:800">1) Pick your suit:</div>`;
   html+=SUITS.map(x=>`<button class="suitBtn${RED[x]?" red":""}${x===selSuit?" sel":""}" data-suit="${x}">${SYM[x]}<span class="suitName">${SUITNAME[x]}</span></button>`).join("");
   html+=`<div style="width:100%;font-weight:800">2) Pick your number:</div>`;
-  for(let b=minBid;b<=13;b++)html+=`<button class="bidBtn${b===selNum?" sel":""}" data-bid="${b}">${b}</button>`;
+  for(let b=7;b<=13;b++){const ok=legalBid(b,selSuit);
+   html+=`<button class="bidBtn${b===selNum?" sel":""}" data-bid="${b}" ${ok?"":"disabled style=\"opacity:.32;filter:grayscale(1)\""}>${b}</button>`;}
   html+=`<button id="confirmBidBtn">✋ Bid ${bidLabel(selNum,selSuit)}</button>`;
   html+=`<button class="bidBtn pass" data-bid="0">Pass</button>`;
   bar.innerHTML=html;bar.classList.add("on");
-  bar.querySelectorAll("[data-suit]").forEach(btn=>btn.onclick=()=>{selSuit=btn.dataset.suit;sfx.bid();draw();});
+  bar.querySelectorAll("[data-suit]").forEach(btn=>btn.onclick=()=>{selSuit=btn.dataset.suit;
+   if(!legalBid(selNum,selSuit))selNum=Math.min(13,minLegalFor(selSuit));sfx.bid();draw();});
   bar.querySelectorAll("[data-bid]").forEach(btn=>btn.onclick=()=>{
    const b=+btn.dataset.bid;
    if(b===0){bar.classList.remove("on");tip("");
-    G.passes++;G.bidHistory.push("You: Pass");bubble(0,"Pass…",1300);
+    G.passes++;G.bidHistory.push("Player 1: Pass");bubble(0,"Pass…",1300);
     G.bidTurn=1;renderAll();setTimeout(bidStep,700);return;}
    selNum=b;draw();});
   $("confirmBidBtn").onclick=()=>{
    bar.classList.remove("on");tip("");
    G.bid=selNum;G.bidSuit=selSuit;G.bidder=0;G.passes=0;sfx.bid();
-   G.bidHistory.push("You: "+bidLabel(selNum,selSuit));
+   G.bidHistory.push("Player 1: "+bidLabel(selNum,selSuit));
    bubble(0,`✋ I bid ${bidLabel(selNum,selSuit)}!`,2100);
    G.bidTurn=1;renderAll();setTimeout(bidStep,700);};
  }
  draw();
- tip(mode==="kids"||tutorial?(suggest>=7?`Hint: your hand looks like ${bidLabel(Math.max(suggest,minBid),est.suit)}.`:"Your hand looks weak — passing is smart."):"");
+ tip(mode==="kids"||tutorial?(suggest>=7?`Hint: your hand looks like ${bidLabel(Math.min(13,Math.max(suggest,minLegalFor(est.suit))),est.suit)}.`:"Your hand looks weak — passing is smart."):"");
 }
 function startPlay(){
  G.bidTurn=-1;
@@ -506,6 +545,11 @@ function startPlay(){
  G.phase="play";G.leader=G.bidder;G.turn=G.bidder;G.trick=[];
  renderAll();
  tip(tutorial?"Follow the led suit if you can. Highest trump wins the trick!":"");
+ updateVoidBtn();
+ if(talkMode==="open"){
+  [1,2,3].forEach((p,i)=>voidSuits(p).forEach((suit,j)=>
+   setTimeout(()=>announceVoid(p,suit),900+i*650+j*650)));
+ }
  setTimeout(playStep,1700);
 }
 function playStep(){
@@ -585,7 +629,7 @@ function endRound(){
  ${made?`Bidding team scores their ${G.tricksWon[bt]} tricks.`:`Bidding team loses ${G.bid} points!`}
  Other team scores ${G.tricksWon[ot]}.</div>
  <div class="bigScore">${G.scores[0]} — ${G.scores[1]}</div>
- <div class="sub">You + ${G.names[2]} &nbsp;vs&nbsp; ${G.names[1]} & ${G.names[3]} (first to 31)</div>
+ <div class="sub">Player 1 + Player 3 &nbsp;vs&nbsp; ${G.names[1]} & ${G.names[3]} (first to 31)</div>
  <table class="scoreTable"><tr><th>Rd</th><th>Bid</th><th>Tricks</th><th>Points</th><th>Total</th></tr>${rows}</table>
  <button class="btn" id="nextRoundBtn">${matchOver?"🏆 See Match Result":"▶ Next Round"}</button>`;
  show("roundScr");
@@ -606,8 +650,8 @@ function endMatch(){
  <h1 style="font-size:38px">${won?"🏆 YOU WIN!":"💪 Rivals Win"}</h1>
  <div class="stars">${won?"★".repeat(stars)+"☆".repeat(3-stars):""}</div>
  <div class="bigScore">${G.scores[0]} — ${G.scores[1]}</div>
- <div class="sub">${won?`You and ${G.names[2]} beat ${G.names[1]} & ${G.names[3]} at Level ${level}! ${level<20?"Level "+(level+1)+" unlocked!":"You beat the Card Kings! 👑"}`
-  :`${G.names[1]} & ${G.names[3]} reached 31 first. Shuffle up and take revenge!`}</div>
+ <div class="sub">${won?`Player 1 & Player 3 beat Player 2 & Player 4 at Level ${level}! ${level<20?"Level "+(level+1)+" unlocked!":"You beat the Card Kings! 👑"}`
+  :`Player 2 & Player 4 reached 31 first. Shuffle up and take revenge!`}</div>
  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
   ${won&&level<20?`<button class="btn" id="nextLvlBtn">▶ Level ${level+1}</button>`:""}
   <button class="btn" id="rematchBtn">🔁 Rematch</button>
@@ -622,10 +666,12 @@ function endMatch(){
 function buildMenu(){
  $("modeKids").classList.toggle("sel",mode==="kids");
  $("modePro").classList.toggle("sel",mode==="pro");
+ $("talkBlack").classList.toggle("sel",talkMode==="black");
+ $("talkOpen").classList.toggle("sel",talkMode==="open");
  const sv=save[mode];
  if(level>sv.unlocked)level=sv.unlocked;
  $("levelInfo").textContent=(mode==="kids"?"🧒 Kids Mode — hints on, friendly rivals":"👑 Pro Mode — sharp rivals, no hints")+
-  ` • Level ${level}: You + ${PARTNERS[(level-1+G.matchNo)%PARTNERS.length]} vs ${PAIRS[level-1][0]} & ${PAIRS[level-1][1]}`;
+  ` • Level ${level}: Player 1 (You) + Player 3 vs Player 2 & Player 4`;
  $("levelGrid").innerHTML=Array.from({length:20},(_,i)=>{
   const n=i+1,locked=n>sv.unlocked,st=sv.stars[n]||0;
   return `<button class="lvl${n===level?" sel":""}${locked?" lock":""}" data-lvl="${n}">${locked?"🔒":n}<small>${"★".repeat(st)}</small></button>`;
@@ -637,6 +683,21 @@ function buildMenu(){
  $("menuSoundBtn").textContent=soundOn?"🔊 Sound On":"🔇 Sound Off";
  $("soundBtn").textContent=soundOn?"🔊":"🔇";
 }
+$("voidBtn").onclick=()=>{
+ if(talkMode!=="open"||G.phase!=="play")return;
+ const voids=voidSuits(0).filter(x=>!G.voids[0].includes(x));
+ if(!voids.length){updateVoidBtn();return;}
+ const bar=$("actionBar");
+ bar.innerHTML=`<div class="ttl">📣 Announce you are void in:</div>`+
+  voids.map(x=>`<button class="suitBtn${RED[x]?" red":""}" data-void="${x}">🚫 ${SYM[x]}<span class="suitName">Void in ${SUITNAME[x]}</span></button>`).join("")+
+  `<button class="bidBtn pass" id="voidCancel">Cancel</button>`;
+ bar.classList.add("on");
+ bar.querySelectorAll("[data-void]").forEach(b=>b.onclick=()=>{bar.classList.remove("on");announceVoid(0,b.dataset.void);});
+ $("voidCancel").onclick=()=>bar.classList.remove("on");
+};
+function setTalk(m){talkMode=m;try{localStorage.setItem("tarneeb-talk",m);}catch(e){}buildMenu();updateVoidBtn();}
+$("talkBlack").onclick=()=>setTalk("black");
+$("talkOpen").onclick=()=>setTalk("open");
 $("modeKids").onclick=()=>{mode="kids";buildMenu();};
 $("modePro").onclick=()=>{mode="pro";buildMenu();};
 $("playBtn").onclick=()=>{tutorial=false;startMatch();};
@@ -647,7 +708,7 @@ $("helpBtn").onclick=()=>show("howScr");
 $("howBackBtn").onclick=()=>show(G.phase==="menu"?"menuScr":null);
 $("menuBtn").onclick=()=>{G.phase="menu";G.turn=-1;G.bidTurn=-1;
  $("hud").style.display="none";$("handWrap").style.display="none";
- $("actionBar").classList.remove("on");tip("");buildMenu();show("menuScr");};
+ $("actionBar").classList.remove("on");$("voidBtn").style.display="none";tip("");buildMenu();show("menuScr");};
 function toggleSound(){soundOn=!soundOn;buildMenu();}
 $("soundBtn").onclick=toggleSound;
 $("menuSoundBtn").onclick=toggleSound;
@@ -683,7 +744,7 @@ if(new URLSearchParams(location.search).has("test")){
    let passes=0,turn=h%4,guard=0;
    while(passes<3&&guard++<40){
     const b=aiBid(turn);
-    if(b){if(!b.suit||b.n<=G.bid)throw new Error("bid without suit / not higher");
+    if(b){if(!b.suit||!legalBid(b.n,b.suit))throw new Error("bid without suit / not higher");
      G.bid=b.n;G.bidSuit=b.suit;G.bidder=turn;passes=0;}else passes++;
     turn=(turn+1)%4;
    }
@@ -709,11 +770,27 @@ if(new URLSearchParams(location.search).has("test")){
  }
  ok("simulated hands complete",handsDone>=45&&errors===0);
  ok("bid label has number+suit",bidLabel(7,"D")==="7 ♦ Diamonds"&&bidLabel(8,"H")==="8 ♥ Hearts");
- ok("american names pool",PARTNERS.includes("Emma")&&PARTNERS.includes("Liam"));
- ok("partners rotate",new Set(PARTNERS).size===20);
+ ok("player labels",JSON.stringify(PLAYER_NAMES)===JSON.stringify(["Player 1","Player 2","Player 3","Player 4"]));
+ G.bid=7;G.bidSuit="C";
+ ok("7C -> 7H legal",legalBid(7,"H")===true);
+ ok("7C -> 7S legal",legalBid(7,"S")===true);
+ ok("7C -> 8C legal",legalBid(8,"C")===true);
+ G.bid=7;G.bidSuit="H";
+ ok("7H -> 7D illegal",legalBid(7,"D")===false);
+ ok("7H -> 7H illegal",legalBid(7,"H")===false);
+ G.bid=7;G.bidSuit="S";
+ ok("7S -> 8C legal",legalBid(8,"C")===true);
+ ok("7S -> 7H illegal",legalBid(7,"H")===false);
+ G.bid=0;G.bidSuit=null;
  ok("dakik points A4 K3 Q2 J1",handPoints([{s:"S",r:14},{s:"H",r:13},{s:"D",r:12},{s:"C",r:11},{s:"S",r:9}])===10);
  G.hands=[[{s:"S",r:2},{s:"H",r:5}],[{s:"S",r:14}],[{s:"S",r:13},{s:"H",r:3}],[{s:"S",r:12},{s:"H",r:11},{s:"D",r:10}]];
  ok("dakik under 4 detected",JSON.stringify(dakikPlayers())==="[0,2,3]");
+ G.hands[0]=[{s:"S",r:5},{s:"H",r:9}];
+ ok("void suits detected",JSON.stringify(voidSuits(0))===JSON.stringify(["D","C"]));
+ talkMode="black";G.voids={0:[],1:[],2:[],3:[]};announceVoid(0,"D");
+ ok("black mode no announcements",G.voids[0].length===0);
+ talkMode="open";announceVoid(0,"D");
+ ok("open mode announce void",G.voids[0].includes("D"));
  out.push("INFO hands="+handsDone+" bidsMade="+bidsMade+" bidsSet="+bidsSet+" allPass="+allPass);
  const pre=document.createElement("pre");pre.id="testResults";
  pre.style.cssText="position:fixed;inset:0;z-index:99;background:#06281a;color:#b6ffc9;padding:20px;font-size:16px;white-space:pre-wrap";
