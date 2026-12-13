@@ -14,22 +14,7 @@
     var bar = document.createElement("div");
     bar.id = "bpd-ticker";
     bar.setAttribute("aria-label", "Featured Christmas deals");
-    bar.innerHTML = '<div class="bpd-ticker-track">' + half + half + "</div>" +
-      '<button type="button" id="bpd-ticker-speed" aria-label="Ticker speed"></button>';
-    var track = bar.querySelector(".bpd-ticker-track");
-    var btn = bar.querySelector("#bpd-ticker-speed");
-    var speeds = [["Slow", 1], ["Normal", 0.55], ["Fast", 0.3]];
-    var idx = 0;
-    try { idx = Math.min(2, Math.max(0, parseInt(localStorage.getItem("bpd-ticker-speed") || "0", 10) || 0)); } catch (e) {}
-    function applySpeed() {
-      var base = window.innerWidth <= 640 ? 520 : 300;
-      track.style.animationDuration = Math.round(base * speeds[idx][1]) + "s";
-      btn.textContent = "\u23E9 " + speeds[idx][0];
-      try { localStorage.setItem("bpd-ticker-speed", String(idx)); } catch (e) {}
-    }
-    btn.addEventListener("click", function () { idx = (idx + 1) % speeds.length; applySpeed(); });
-    window.addEventListener("resize", applySpeed);
-    applySpeed();
+    bar.innerHTML = '<div class="bpd-ticker-track">' + half + half + "</div>";
     document.body.insertBefore(bar, document.body.firstChild);
     /* pause on touch so a tap can land; resume after a few seconds */
     var timer = null;
