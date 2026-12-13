@@ -1516,5 +1516,35 @@
   hud();
 })();
 </script>
+
+<!-- BPD fullscreen-fill v1 -->
+<style>
+html,body{height:100dvh!important;width:100%!important}
+body{margin:0!important;overflow:hidden!important}
+.bpd-root{max-width:none!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:6px!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+.bpd-root>*{flex-shrink:0}
+.bpd-root>section,.bpd-root>div{max-width:1180px}
+.bpd-stage{margin:auto!important}
+#app{max-width:none!important;width:100vw!important;height:100dvh!important}
+canvas{max-width:100%!important}
+/* compact chrome on short screens */
+@media(max-height:500px){.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}.bpd-root{padding:2px!important}}
+</style>
+<script>
+(function(){function fit(){var vw=window.innerWidth,vh=window.innerHeight;
+var root=document.querySelector('#app,#wrap,.wrap,main');if(!root)return;root.classList.add('bpd-root');
+var cv=root.querySelector('canvas');
+if(cv&&cv.width&&cv.height){var stage=cv.parentElement;stage.classList.add('bpd-stage');
+var top=stage;while(top.parentElement&&top.parentElement!==root)top=top.parentElement;
+var chrome=0;[].forEach.call(root.children,function(el){
+ if(el===top)return; if(el.compareDocumentPosition(top)&4){var cs=getComputedStyle(el);
+  if(cs.position!=='absolute'&&cs.position!=='fixed'&&cs.display!=='none')chrome+=el.getBoundingClientRect().height;}});
+chrome=Math.min(chrome,vh<500?84:150);
+var availH=Math.max(200,vh-chrome-16),availW=Math.max(200,vw-12),asp=cv.width/cv.height;
+var w=Math.min(availW,availH*asp);stage.style.width=w+'px';stage.style.maxWidth='100%';}}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,80);});
+document.addEventListener('fullscreenchange',function(){setTimeout(fit,60);});
+fit();setTimeout(fit,120);setTimeout(fit,600);setInterval(fit,900);})();
+</script>
 </body>
 </html>
