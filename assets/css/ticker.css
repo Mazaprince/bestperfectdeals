@@ -8,3 +8,4 @@
 #bpd-ticker .bpd-ticker-sep{color:#f5b301;padding:2px 2px}
 #bpd-ticker .bpd-ticker-dept{color:#ffd94d;font-weight:700}
 @media (prefers-reduced-motion:reduce){#bpd-ticker .bpd-ticker-track{animation:none;overflow-x:auto;max-width:100%}}
+@media (max-width:640px){#bpd-ticker{font-size:12.5px}#bpd-ticker .bpd-ticker-track{animation-duration:520s;padding:6px 0}}
