@@ -372,7 +372,7 @@
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://bestperfectdeals.com/designs/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bestperfectdeals.com/designs/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://bestperfectdeals.com/flights/</loc>
     <lastmod>2026-12-08</lastmod>
