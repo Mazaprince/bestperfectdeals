@@ -49,3 +49,14 @@
     else nav.appendChild(a);
   } catch (e) { /* nav is decorative here; never break the page */ }
 })();
+
+/* Policy footer links + reserved AdSense slots (hidden until ads fill) */
+(function(){try{
+ if(!document.querySelector('script[src*="adsbygoogle"]')){var s=document.createElement("script");s.async=true;s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201";s.crossOrigin="anonymous";document.head.appendChild(s);}
+ var f=document.querySelector("footer .footer-inner")||document.querySelector("footer");
+ if(f&&!f.querySelector('a[href="/privacy/"]')){var n=document.createElement("nav");n.setAttribute("aria-label","Site policies");n.style.margin="12px 0";n.innerHTML='<a href="/about/">About Us</a> · <a href="/contact/">Contact Us</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/disclaimer/">Disclaimer &amp; Affiliate Disclosure</a>';f.appendChild(n);}
+ var m=document.querySelector("main")||document.body;
+ ["top","bottom"].forEach(function(pos){var d=document.createElement("div");d.className="bpd-ad-slot";d.setAttribute("data-ad-place",pos);d.style.cssText="display:none;max-width:970px;margin:16px auto;text-align:center";if(pos==="top"&&m.firstChild)m.insertBefore(d,m.firstChild);else m.appendChild(d);});
+}catch(e){}})();
+/* Nav: every category fully visible, wraps instead of cutting */
+(function(){try{var st=document.createElement("style");st.textContent="#catNav{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center}.bpd-ad-slot{display:none}";document.head.appendChild(st);}catch(e){}})();
