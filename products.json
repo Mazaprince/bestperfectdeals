@@ -1,5 +1,55 @@
 [
  {
+  "name": "BISSELL Little Green 1400B Portable Carpet & Upholstery Cleaner",
+  "brand": "BISSELL",
+  "cat": "home-kitchen",
+  "catName": "Home & Kitchen",
+  "branch": "Vacuums",
+  "asin": "B0016HF5GK",
+  "img": "sp/51/1",
+  "why": "From our Top 5 Problem Solvers video: it sprays, scrubs and suctions stains out of sofas, carpets and car seats — wait till you see the dirty-water tank."
+ },
+ {
+  "name": "J-B Weld SteelStik Epoxy Putty",
+  "brand": "J-B Weld",
+  "cat": "tools",
+  "catName": "Tools & Home Improvement",
+  "branch": "Hand Tools",
+  "asin": "B00RN7CT2U",
+  "img": "sp/50/1",
+  "why": "From our Top 5 Problem Solvers video: the steel-reinforced putty that fills holes and seals leaking pipes — knead it, stick it on, and it sets like steel."
+ },
+ {
+  "name": "Meguiar's Ultimate Compound — Color & Clarity Restorer",
+  "brand": "Meguiar's",
+  "cat": "tools",
+  "catName": "Tools & Home Improvement",
+  "branch": "Hand Tools",
+  "asin": "B001O7PNNM",
+  "img": "sp/49/1",
+  "why": "From our Top 5 Problem Solvers video: buffs light scratches, swirls and oxidation out of car paint, by hand or with a polisher — the shine comes back."
+ },
+ {
+  "name": "Rid-O-Rust Liquid Rust Stain Remover",
+  "brand": "Rid-O-Rust",
+  "cat": "home-kitchen",
+  "catName": "Home & Kitchen",
+  "branch": "Kitchen Appliances",
+  "asin": "B00E1N07WI",
+  "img": "sp/48/1",
+  "why": "From our Top 5 Problem Solvers video: spray it on the orange rust stains sprinklers leave on doors and siding, and watch them disappear — no scrubbing."
+ },
+ {
+  "name": "Grout Pen White Tile Paint Marker — 2-Pack",
+  "brand": "Grout Pen",
+  "cat": "home-kitchen",
+  "catName": "Home & Kitchen",
+  "branch": "Kitchen Appliances",
+  "asin": "B09GBKD5Q4",
+  "img": "sp/47/1",
+  "why": "From our Top 5 Problem Solvers video: draw it over dull, grey grout lines and they look bright white and new again — no re-grouting, no mess."
+ },
+ {
   "name": "ACTIVE Mold Stain Remover Gel Cleaner",
   "brand": "ACTIVE",
   "cat": "home-kitchen",
