@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Tablets — Computers &amp; Accessories Deals | BestPerfectDeals.com</title>
     <meta name="description" content="Best Tablets deals on Amazon in the USA — hand-picked every day. Check Price on Amazon." />
-    <meta name="keywords" content="Amazon deals, best Amazon deals, Christmas deals, Amazon deals USA, laptop deals, phone deals, camera deals, PlayStation deals, home and kitchen deals, headphones deals, daily deals, online shopping deals USA" />
+    <meta name="keywords" content="Amazon deals, best Amazon deals, New Year deals, Amazon deals USA, laptop deals, phone deals, camera deals, PlayStation deals, home and kitchen deals, headphones deals, daily deals, online shopping deals USA" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="BestPerfectDeals.com" />
     <meta name="language" content="English" />
@@ -35,7 +35,7 @@
       "@context": "https://schema.org",
       "@graph": [
         { "@type": "WebSite", "@id": "https://bestperfectdeals.com/#website", "url": "https://bestperfectdeals.com/", "name": "BestPerfectDeals.com", "alternateName": "Best Perfect Deals",
-          "description": "Best Amazon deals every day in the USA — Christmas deals up to 70% off, laptops, phones, cameras, PlayStation, home and more. Check Price on Amazon.",
+          "description": "Best Amazon deals every day in the USA — New Year deals up to 70% off, laptops, phones, cameras, PlayStation, home and more. Check Price on Amazon.",
           "inLanguage": "en-US",
           "potentialAction": { "@type": "SearchAction", "target": { "@type": "EntryPoint", "urlTemplate": "https://bestperfectdeals.com/search/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
         { "@type": "Organization", "@id": "https://bestperfectdeals.com/#organization", "name": "BestPerfectDeals.com", "url": "https://bestperfectdeals.com/",
@@ -273,10 +273,10 @@
 
       main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
 
-      /* ---------- Christmas strip (always visible, above header) ---------- */
-      .xmas-strip {
+      /* ---------- New Year strip (always visible, above header) ---------- */
+      .ny-strip {
         display: block;
-        background: #0B6B3A;
+        background: linear-gradient(90deg, #060B28 0%, #18265E 50%, #060B28 100%);
         border-bottom: 2px solid #ffd814;
         color: #ffffff;
         text-decoration: none;
@@ -286,25 +286,25 @@
         font-weight: 700;
         letter-spacing: 0.01em;
       }
-      .xmas-strip strong { color: var(--yellow); text-transform: uppercase; }
-      .xmas-strip .xmas-strip-cta { color: var(--yellow); text-decoration: underline; white-space: nowrap; }
-      .xmas-strip:hover { background: #085430; }
+      .ny-strip strong { color: var(--yellow); text-transform: uppercase; }
+      .ny-strip .ny-strip-cta { color: var(--yellow); text-decoration: underline; white-space: nowrap; }
+      .ny-strip:hover { background: #1D2C66; }
 
-      .cat-nav a.xmas-nav {
-        background: #C1272D;
-        color: #ffffff;
+      .cat-nav a.ny-nav {
+        background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
+        color: #171106;
         font-weight: 800;
         border-radius: 4px;
         margin: 4px 4px 4px 0;
         padding: 6px 12px;
         min-height: 2.25rem;
       }
-      .cat-nav a.xmas-nav:hover { color: #ffffff; }
-      .cat-nav a.xmas-nav.active { color: #ffd814; border-bottom-color: var(--deal-red); }
+      .cat-nav a.ny-nav:hover { color: #171106; }
+      .cat-nav a.ny-nav.active { color: #171106; border-bottom-color: var(--deal-red); }
 
-      /* ---------- Christmas banner (home + dedicated page) ---------- */
-      .xmas-banner {
-        background: linear-gradient(135deg, #C1272D 0%, #9E1B22 55%, #7F141A 100%);
+      /* ---------- New Year banner (home + dedicated page) ---------- */
+      .ny-banner {
+        background: radial-gradient(circle at 85% 12%, rgba(255,216,20,0.30) 0, rgba(255,216,20,0) 42%), radial-gradient(circle at 10% 88%, rgba(212,175,55,0.22) 0, rgba(212,175,55,0) 45%), linear-gradient(135deg, #060B28 0%, #101B47 55%, #1D2C66 100%);
         border: 2px solid #ffd814;
         color: #ffffff;
         border-radius: var(--radius);
@@ -315,11 +315,11 @@
         gap: 26px;
         overflow: hidden;
       }
-      .xmas-banner .xmas-copy { flex: 1 1 auto; min-width: 0; }
-      .xmas-banner .xmas-eyebrow {
+      .ny-banner .ny-copy { flex: 1 1 auto; min-width: 0; }
+      .ny-banner .ny-eyebrow {
         display: inline-block;
-        background: #0B6B3A;
-        color: #ffffff;
+        background: #D4AF37;
+        color: #171106;
         font-size: 0.78rem;
         font-weight: 800;
         letter-spacing: 0.08em;
@@ -328,16 +328,16 @@
         border-radius: 3px;
         margin-bottom: 12px;
       }
-      .xmas-banner h1, .xmas-banner h2 {
+      .ny-banner h1, .ny-banner h2 {
         margin: 0 0 8px;
         font-size: 2.3rem;
         line-height: 1.05;
         letter-spacing: -0.01em;
         text-transform: uppercase;
       }
-      .xmas-banner h1 .accent, .xmas-banner h2 .accent { color: var(--yellow); }
-      .xmas-banner p { margin: 0 0 18px; color: #e8eaea; max-width: 56ch; font-size: 1.02rem; }
-      .xmas-banner .xmas-cta {
+      .ny-banner h1 .accent, .ny-banner h2 .accent { color: var(--yellow); }
+      .ny-banner p { margin: 0 0 18px; color: #e8eaea; max-width: 56ch; font-size: 1.02rem; }
+      .ny-banner .ny-cta {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -351,9 +351,9 @@
         border-radius: 999px;
         border: 1px solid #d5a900;
       }
-      .xmas-banner .xmas-cta:hover { background: var(--yellow-hover); }
-      .xmas-banner .xmas-ends { display: block; margin-top: 10px; font-size: 0.85rem; color: #f0c9c9; }
-      .xmas-tag {
+      .ny-banner .ny-cta:hover { background: var(--yellow-hover); }
+      .ny-banner .ny-ends { display: block; margin-top: 10px; font-size: 0.85rem; color: #C7D0F2; }
+      .ny-tag {
         flex: 0 0 auto;
         background: var(--yellow);
         color: #0f1111;
@@ -364,23 +364,23 @@
         box-shadow: 0 6px 18px rgba(0,0,0,0.35);
         min-width: 168px;
       }
-      .xmas-tag .xmas-tag-top { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
-      .xmas-tag .xmas-tag-num { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--deal-red); }
-      .xmas-tag .xmas-tag-off { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.14em; }
+      .ny-tag .ny-tag-top { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
+      .ny-tag .ny-tag-num { font-size: 3rem; font-weight: 900; line-height: 1; color: #101B47; }
+      .ny-tag .ny-tag-off { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.14em; }
 
-      /* ---------- Christmas deals section ---------- */
-      .xmas-section {
+      /* ---------- New Year deals section ---------- */
+      .ny-section {
         background: var(--surface);
-        border: 2px solid #0B6B3A;
+        border: 2px solid #C9A227;
         border-radius: var(--radius);
         padding: 20px 22px 22px;
         margin-bottom: 22px;
       }
-      [data-theme="dark"] .xmas-section { border-color: var(--yellow); }
-      .xmas-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 6px; }
-      .xmas-section-head h2 { margin: 0; font-size: 1.45rem; }
-      .xmas-section-head h2 .accent { color: var(--deal-red); }
-      .xmas-section-head .xmas-upto {
+      [data-theme="dark"] .ny-section { border-color: var(--yellow); }
+      .ny-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 6px; }
+      .ny-section-head h2 { margin: 0; font-size: 1.45rem; }
+      .ny-section-head h2 .accent { color: var(--deal-red); }
+      .ny-section-head .ny-upto {
         background: var(--yellow);
         color: #0f1111;
         font-weight: 800;
@@ -389,9 +389,9 @@
         border-radius: 999px;
         white-space: nowrap;
       }
-      .xmas-section > p.xmas-intro { margin: 0 0 16px; color: var(--ink-soft); max-width: 68ch; }
-      .xmas-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 18px; }
-      .xmas-highlight {
+      .ny-section > p.ny-intro { margin: 0 0 16px; color: var(--ink-soft); max-width: 68ch; }
+      .ny-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 18px; }
+      .ny-highlight {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -402,13 +402,13 @@
         color: var(--ink);
         background: var(--surface);
       }
-      .xmas-highlight:hover { border-color: var(--orange); }
-      .xmas-highlight .xmas-hl-main { flex: 1 1 auto; min-width: 0; }
-      .xmas-highlight .xmas-hl-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
-      .xmas-highlight .xmas-hl-deal { margin-top: 3px; font-size: 0.9rem; color: var(--ink-soft); }
-      .xmas-highlight .xmas-hl-deal strong { color: var(--deal-red); font-size: 1.02rem; }
-      .xmas-highlight .xmas-hl-deal s { color: var(--muted); }
-      .xmas-highlight .xmas-hl-save {
+      .ny-highlight:hover { border-color: var(--orange); }
+      .ny-highlight .ny-hl-main { flex: 1 1 auto; min-width: 0; }
+      .ny-highlight .ny-hl-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+      .ny-highlight .ny-hl-deal { margin-top: 3px; font-size: 0.9rem; color: var(--ink-soft); }
+      .ny-highlight .ny-hl-deal strong { color: var(--deal-red); font-size: 1.02rem; }
+      .ny-highlight .ny-hl-deal s { color: var(--muted); }
+      .ny-highlight .ny-hl-save {
         flex: 0 0 auto;
         background: var(--deal-red);
         color: #ffffff;
@@ -419,9 +419,9 @@
         text-align: center;
         white-space: nowrap;
       }
-      .xmas-highlight .xmas-hl-arrow { flex: 0 0 auto; color: var(--link); font-weight: 800; }
-      .xmas-verified-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 18px; }
-      .xmas-more-link { display: inline-block; margin-top: 14px; font-weight: 700; }
+      .ny-highlight .ny-hl-arrow { flex: 0 0 auto; color: var(--link); font-weight: 800; }
+      .ny-verified-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 18px; }
+      .ny-more-link { display: inline-block; margin-top: 14px; font-weight: 700; }
 
       /* ---------- Hero ---------- */
       .hero {
@@ -779,17 +779,17 @@
 
         main { padding: 14px 12px 36px; }
 
-        /* Christmas on phones: banner stacks, tag sits under the copy */
-        .xmas-strip { font-size: 0.84rem; padding: 8px 10px; }
-        .xmas-banner { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 16px; border-radius: 10px; margin-bottom: 18px; }
-        .xmas-banner h1, .xmas-banner h2 { font-size: 1.75rem; }
-        .xmas-banner p { font-size: 0.95rem; margin-bottom: 14px; }
-        .xmas-banner .xmas-cta { width: 100%; }
-        .xmas-tag { transform: rotate(2deg); min-width: 148px; padding: 12px 16px 10px; align-self: center; }
-        .xmas-tag .xmas-tag-num { font-size: 2.4rem; }
-        .xmas-section { padding: 16px; border-radius: 10px; margin-bottom: 18px; }
-        .xmas-section-head h2 { font-size: 1.22rem; }
-        .xmas-highlights { grid-template-columns: 1fr; }
+        /* New Year on phones: banner stacks, tag sits under the copy */
+        .ny-strip { font-size: 0.84rem; padding: 8px 10px; }
+        .ny-banner { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 16px; border-radius: 10px; margin-bottom: 18px; }
+        .ny-banner h1, .ny-banner h2 { font-size: 1.75rem; }
+        .ny-banner p { font-size: 0.95rem; margin-bottom: 14px; }
+        .ny-banner .ny-cta { width: 100%; }
+        .ny-tag { transform: rotate(2deg); min-width: 148px; padding: 12px 16px 10px; align-self: center; }
+        .ny-tag .ny-tag-num { font-size: 2.4rem; }
+        .ny-section { padding: 16px; border-radius: 10px; margin-bottom: 18px; }
+        .ny-section-head h2 { font-size: 1.22rem; }
+        .ny-highlights { grid-template-columns: 1fr; }
 
         /* Hero: compact card, no wasted vertical space */
         .hero { padding: 18px 16px; margin-bottom: 18px; border-radius: 10px; }
@@ -949,7 +949,7 @@
       <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">(function(){var script=document.createElement("script");script.async=1;script.setAttribute("data-cmp-ab","2");script.src='https://tpembars.com/NjE0MDQ5.js?t=614049';document.head.appendChild(script);})();</script>
   </head>
   <body>
-<a class="xmas-strip" href="/christmas/"><strong>Christmas Deals</strong> — Up to 70% off on Amazon · <span class="xmas-strip-cta">Shop the deals →</span></a>
+<a class="ny-strip" href="/new-year/"><strong>New Year Deals</strong> — Up to 70% off on Amazon · <span class="ny-strip-cta">Shop the deals →</span></a>
     <header class="site-header">
       <div class="header-inner">
         <a class="logo" href="/">Best<span class="accent">Perfect</span>Deals<span class="tld">.com</span></a>
@@ -964,12 +964,12 @@
         </button>
       </div>
       <nav class="cat-nav" aria-label="Categories">
-        <div class="cat-nav-inner" id="catNav"><a href="/" >All Deals</a><a href="/christmas/" class="xmas-nav">Christmas Deals</a><a href="/electronics/">Electronics</a><a href="/computers/" class="active">Computers &amp; Accessories</a><a href="/cell-phones/">Cell Phones &amp; Accessories</a><a href="/camera/">Camera &amp; Photo</a><a href="/video-games/">Video Games</a><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a><a href="/home-kitchen/">Home &amp; Kitchen</a><a href="/beauty/">Beauty &amp; Personal Care</a><a href="/toys/">Toys &amp; Games</a><a href="/baby/">Baby Products</a><a href="/sports/">Sports &amp; Outdoors</a><a href="/books/">Books</a><a href="/tools/">Tools &amp; Home Improvement</a><a href="/flights/">Flights</a></div>
+        <div class="cat-nav-inner" id="catNav"><a href="/" >All Deals</a><a href="/new-year/" class="ny-nav">New Year Deals</a><a href="/electronics/">Electronics</a><a href="/computers/" class="active">Computers &amp; Accessories</a><a href="/cell-phones/">Cell Phones &amp; Accessories</a><a href="/camera/">Camera &amp; Photo</a><a href="/video-games/">Video Games</a><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a><a href="/home-kitchen/">Home &amp; Kitchen</a><a href="/beauty/">Beauty &amp; Personal Care</a><a href="/toys/">Toys &amp; Games</a><a href="/baby/">Baby Products</a><a href="/sports/">Sports &amp; Outdoors</a><a href="/books/">Books</a><a href="/tools/">Tools &amp; Home Improvement</a><a href="/flights/">Flights</a></div>
         <button type="button" class="strip-arrow strip-prev off" id="catNavPrev" aria-label="Scroll departments back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="strip-arrow strip-next off" id="catNavNext" aria-label="Scroll departments forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       </nav>
     </header>
-    <main id="app" tabindex="-1"><div class="layout"><aside class="sidebar"><h3>All Categories</h3><ul><li><a href="/electronics/">Electronics</a></li><li><a href="/computers/">Computers &amp; Accessories</a><ul class="branch-list"><li><a href="/computers/laptops/">Laptops (20)</a></li><li><a href="/computers/tablets/" class="active">Tablets (20)</a></li><li><a href="/computers/keyboards-and-mice/">Keyboards &amp; Mice (20)</a></li><li><a href="/computers/monitors-and-storage/">Monitors &amp; Storage (20)</a></li></ul></li><li><a href="/cell-phones/">Cell Phones &amp; Accessories</a></li><li><a href="/camera/">Camera &amp; Photo</a></li><li><a href="/video-games/">Video Games</a></li><li><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a></li><li><a href="/home-kitchen/">Home &amp; Kitchen</a></li><li><a href="/beauty/">Beauty &amp; Personal Care</a></li><li><a href="/toys/">Toys &amp; Games</a></li><li><a href="/baby/">Baby Products</a></li><li><a href="/sports/">Sports &amp; Outdoors</a></li><li><a href="/books/">Books</a></li><li><a href="/tools/">Tools &amp; Home Improvement</a></li></ul><p class="side-note">Prices live on Amazon only — tap any product to see today's price there.</p></aside><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/computers/">Computers &amp; Accessories</a><span class="sep">›</span><span class="current">Tablets</span></nav><div class="page-head"><h1>Tablets</h1><p>Picked deals in Computers &amp; Accessories › Tablets.</p></div><div class="chips-wrap"><div class="chips"><a href="/computers/">All in Computers &amp; Accessories<span class="n">80</span></a><a href="/computers/laptops/">Laptops<span class="n">19</span></a><a href="/computers/tablets/" class="active">Tablets<span class="n">20</span></a><a href="/computers/keyboards-and-mice/">Keyboards &amp; Mice<span class="n">20</span></a><a href="/computers/monitors-and-storage/">Monitors &amp; Storage<span class="n">20</span></a></div><button type="button" class="strip-arrow strip-prev off" data-strip-prev aria-label="Scroll branches back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="strip-arrow strip-next off" data-strip-next aria-label="Scroll branches forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="toolbar"><span class="result-count">20 deals</span></div><div class="grid" id="prodGrid"><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Kindle Scribe — 10.2-inch E-Reader with Premium Pen" style="background-image:url(/assets/sprites/s29.jpg);background-position:75% 66.6667%"></div><span class="badge">🎄 Gift Pick</span></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Kindle Scribe — 10.2-inch E-Reader with Premium Pen</h3><p class="why">Read and write in the margins: the Kindle that doubles as a paper notebook.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Kindle%20Scribe&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Kindle Colorsoft Signature Edition — 7-inch Color E-Reader" style="background-image:url(/assets/sprites/s30.jpg);background-position:0% 100.0000%"></div><span class="badge">🎄 Gift Pick</span></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Kindle Colorsoft Signature Edition — 7-inch Color E-Reader</h3><p class="why">Kindle finally in color: covers, comics and highlights that pop, still weeks of battery.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Kindle%20Colorsoft%20Signature%20Edition&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab Tablet — Large Display, Long Battery" style="background-image:url(/assets/sprites/s02.jpg);background-position:75% 66.6667%"></div><span class="badge">🎄 Gift Pick</span></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab Tablet — Large Display, Long Battery</h3><p class="why">Samsung's Android tablet for video, reading and kids' homework, with expandable storage and a bright, roomy screen.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire HD 10 Tablet — 10.1-inch Full HD, 32GB" style="background-image:url(/assets/sprites/s07.jpg);background-position:50% 0.0000%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire HD 10 Tablet — 10.1-inch Full HD, 32GB</h3><p class="why">A big, bright tablet for reading, video and kids' apps at a fraction of iPad money.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%20HD%2010%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire HD 8 Tablet (2024) — 8-inch, 32GB" style="background-image:url(/assets/sprites/s29.jpg);background-position:50% 33.3333%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire HD 8 Tablet (2024) — 8-inch, 32GB</h3><p class="why">Streaming, reading and Alexa in a hand-friendly size — the take-anywhere Fire.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%20HD%208%20Tablet%20(2024)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire HD 10 Kids Tablet — 10.1-inch, Kid-Proof Case" style="background-image:url(/assets/sprites/s29.jpg);background-position:75% 33.3333%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire HD 10 Kids Tablet — 10.1-inch, Kid-Proof Case</h3><p class="why">A real tablet in a bounce-proof case, with a year of Amazon Kids+ and a 2-year worry-free guarantee.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%20HD%2010%20Kids%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire 7 Kids Tablet — 7-inch, Ages 3-7, Blue Case" style="background-image:url(/assets/sprites/s29.jpg);background-position:100% 33.3333%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire 7 Kids Tablet — 7-inch, Ages 3-7, Blue Case</h3><p class="why">The first-tablet pick: parental controls, a rugged case and thousands of kid-safe shows and books.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%207%20Kids%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Google Pixel Tablet — 11-inch, 128GB, Hazel" style="background-image:url(/assets/sprites/s29.jpg);background-position:25% 66.6667%"></div></div><div class="body"><div class="brand">Google</div><h3>Google Pixel Tablet — 11-inch, 128GB, Hazel</h3><p class="why">The tablet that becomes a smart display — with the cleanest Android experience there is.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Google%20Pixel%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad Air 11-inch (M2) — 128GB, Wi-Fi, Space Gray" style="background-image:url(/assets/sprites/s01.jpg);background-position:100% 66.6667%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad Air 11-inch (M2) — 128GB, Wi-Fi, Space Gray</h3><p class="why">M2 power, a Liquid Retina display and Apple Pencil Pro support — the sweet spot between the basic iPad and the Pro.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/dp/B0D3J617D7?tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad (10th Generation) 10.9-inch — 64GB, Wi-Fi" style="background-image:url(/assets/sprites/s07.jpg);background-position:0% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad (10th Generation) 10.9-inch — 64GB, Wi-Fi</h3><p class="why">The all-screen iPad with the A14 chip and USB-C — for notes, drawing, video and games.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20(10th%20Generation)%2010.9-inch&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad Pro 11-inch (M4) — Ultra Retina XDR, 256GB" style="background-image:url(/assets/sprites/s07.jpg);background-position:25% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad Pro 11-inch (M4) — Ultra Retina XDR, 256GB</h3><p class="why">The thinnest Apple product ever, with the M4 chip and a stunning tandem OLED display.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20Pro%2011-inch%20(M4)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad mini (A17 Pro) — 8.3-inch, 128GB, Wi-Fi" style="background-image:url(/assets/sprites/s29.jpg);background-position:50% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad mini (A17 Pro) — 8.3-inch, 128GB, Wi-Fi</h3><p class="why">The pocketable iPad with Apple Intelligence and Apple Pencil Pro support — reading and notes, everywhere.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20mini%20(A17%20Pro)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad Air 13-inch (M2) — 128GB, Wi-Fi, Starlight" style="background-image:url(/assets/sprites/s29.jpg);background-position:75% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad Air 13-inch (M2) — 128GB, Wi-Fi, Starlight</h3><p class="why">Laptop-size screen, M2 speed — the big iPad without the Pro price tag.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20Air%2013-inch%20(M2)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab A9+ — 11-inch 90Hz, 64GB" style="background-image:url(/assets/sprites/s29.jpg);background-position:100% 0.0000%"></div></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab A9+ — 11-inch 90Hz, 64GB</h3><p class="why">A big, smooth screen and quad speakers at a family-friendly price.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20A9%2B&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab S10+ — 12.4-inch AMOLED, S Pen Included" style="background-image:url(/assets/sprites/s29.jpg);background-position:0% 33.3333%"></div></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab S10+ — 12.4-inch AMOLED, S Pen Included</h3><p class="why">A giant AMOLED screen and an S Pen in the box — the Android tablet for drawing and streaming.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20S10%2B&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab S9 FE — 10.9-inch, S Pen, IP68" style="background-image:url(/assets/sprites/s29.jpg);background-position:25% 33.3333%"></div></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab S9 FE — 10.9-inch, S Pen, IP68</h3><p class="why">Water-resistant with an S Pen in the box — the student tablet sweet spot.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20S9%20FE&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Lenovo Tab M11 — 11-inch 90Hz, 128GB, Pen Included" style="background-image:url(/assets/sprites/s29.jpg);background-position:0% 66.6667%"></div></div><div class="body"><div class="brand">Lenovo</div><h3>Lenovo Tab M11 — 11-inch 90Hz, 128GB, Pen Included</h3><p class="why">A smooth 90Hz screen and a stylus in the box — notes and Netflix in one.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Lenovo%20Tab%20M11&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="OnePlus Pad 2 — 12.1-inch 3K 144Hz, Snapdragon 8 Gen 3" style="background-image:url(/assets/sprites/s29.jpg);background-position:50% 66.6667%"></div></div><div class="body"><div class="brand">OnePlus</div><h3>OnePlus Pad 2 — 12.1-inch 3K 144Hz, Snapdragon 8 Gen 3</h3><p class="why">Flagship speed and a buttery 144Hz screen — the Android tablet gamers pick.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=OnePlus%20Pad%202&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad (9th Generation) — 10.2-inch, 64GB (Renewed)" style="background-image:url(/assets/sprites/s29.jpg);background-position:100% 66.6667%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad (9th Generation) — 10.2-inch, 64GB (Renewed)</h3><p class="why">The classic home-button iPad, renewed — the cheapest seat in the Apple ecosystem.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20(9th%20Generation)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Microsoft Surface Pro 11 — 13-inch Touchscreen, Snapdragon X Plus" style="background-image:url(/assets/sprites/s29.jpg);background-position:0% 100.0000%"></div></div><div class="body"><div class="brand">Microsoft</div><h3>Microsoft Surface Pro 11 — 13-inch Touchscreen, Snapdragon X Plus</h3><p class="why">A tablet that's really a laptop: Copilot+ AI features and all-day battery.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Microsoft%20Surface%20Pro%2011&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article></div></div></div>
+    <main id="app" tabindex="-1"><div class="layout"><aside class="sidebar"><h3>All Categories</h3><ul><li><a href="/electronics/">Electronics</a></li><li><a href="/computers/">Computers &amp; Accessories</a><ul class="branch-list"><li><a href="/computers/laptops/">Laptops (20)</a></li><li><a href="/computers/tablets/" class="active">Tablets (20)</a></li><li><a href="/computers/keyboards-and-mice/">Keyboards &amp; Mice (20)</a></li><li><a href="/computers/monitors-and-storage/">Monitors &amp; Storage (20)</a></li></ul></li><li><a href="/cell-phones/">Cell Phones &amp; Accessories</a></li><li><a href="/camera/">Camera &amp; Photo</a></li><li><a href="/video-games/">Video Games</a></li><li><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a></li><li><a href="/home-kitchen/">Home &amp; Kitchen</a></li><li><a href="/beauty/">Beauty &amp; Personal Care</a></li><li><a href="/toys/">Toys &amp; Games</a></li><li><a href="/baby/">Baby Products</a></li><li><a href="/sports/">Sports &amp; Outdoors</a></li><li><a href="/books/">Books</a></li><li><a href="/tools/">Tools &amp; Home Improvement</a></li></ul><p class="side-note">Prices live on Amazon only — tap any product to see today's price there.</p></aside><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/computers/">Computers &amp; Accessories</a><span class="sep">›</span><span class="current">Tablets</span></nav><div class="page-head"><h1>Tablets</h1><p>Picked deals in Computers &amp; Accessories › Tablets.</p></div><div class="chips-wrap"><div class="chips"><a href="/computers/">All in Computers &amp; Accessories<span class="n">80</span></a><a href="/computers/laptops/">Laptops<span class="n">19</span></a><a href="/computers/tablets/" class="active">Tablets<span class="n">20</span></a><a href="/computers/keyboards-and-mice/">Keyboards &amp; Mice<span class="n">20</span></a><a href="/computers/monitors-and-storage/">Monitors &amp; Storage<span class="n">20</span></a></div><button type="button" class="strip-arrow strip-prev off" data-strip-prev aria-label="Scroll branches back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="strip-arrow strip-next off" data-strip-next aria-label="Scroll branches forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="toolbar"><span class="result-count">20 deals</span></div><div class="grid" id="prodGrid"><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Kindle Scribe — 10.2-inch E-Reader with Premium Pen" style="background-image:url(/assets/sprites/s29.jpg);background-position:75% 66.6667%"></div><span class="badge">🎉 Gift Pick</span></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Kindle Scribe — 10.2-inch E-Reader with Premium Pen</h3><p class="why">Read and write in the margins: the Kindle that doubles as a paper notebook.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Kindle%20Scribe&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Kindle Colorsoft Signature Edition — 7-inch Color E-Reader" style="background-image:url(/assets/sprites/s30.jpg);background-position:0% 100.0000%"></div><span class="badge">🎉 Gift Pick</span></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Kindle Colorsoft Signature Edition — 7-inch Color E-Reader</h3><p class="why">Kindle finally in color: covers, comics and highlights that pop, still weeks of battery.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Kindle%20Colorsoft%20Signature%20Edition&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab Tablet — Large Display, Long Battery" style="background-image:url(/assets/sprites/s02.jpg);background-position:75% 66.6667%"></div><span class="badge">🎉 Gift Pick</span></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab Tablet — Large Display, Long Battery</h3><p class="why">Samsung's Android tablet for video, reading and kids' homework, with expandable storage and a bright, roomy screen.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire HD 10 Tablet — 10.1-inch Full HD, 32GB" style="background-image:url(/assets/sprites/s07.jpg);background-position:50% 0.0000%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire HD 10 Tablet — 10.1-inch Full HD, 32GB</h3><p class="why">A big, bright tablet for reading, video and kids' apps at a fraction of iPad money.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%20HD%2010%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire HD 8 Tablet (2024) — 8-inch, 32GB" style="background-image:url(/assets/sprites/s29.jpg);background-position:50% 33.3333%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire HD 8 Tablet (2024) — 8-inch, 32GB</h3><p class="why">Streaming, reading and Alexa in a hand-friendly size — the take-anywhere Fire.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%20HD%208%20Tablet%20(2024)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire HD 10 Kids Tablet — 10.1-inch, Kid-Proof Case" style="background-image:url(/assets/sprites/s29.jpg);background-position:75% 33.3333%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire HD 10 Kids Tablet — 10.1-inch, Kid-Proof Case</h3><p class="why">A real tablet in a bounce-proof case, with a year of Amazon Kids+ and a 2-year worry-free guarantee.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%20HD%2010%20Kids%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Amazon Fire 7 Kids Tablet — 7-inch, Ages 3-7, Blue Case" style="background-image:url(/assets/sprites/s29.jpg);background-position:100% 33.3333%"></div></div><div class="body"><div class="brand">Amazon</div><h3>Amazon Fire 7 Kids Tablet — 7-inch, Ages 3-7, Blue Case</h3><p class="why">The first-tablet pick: parental controls, a rugged case and thousands of kid-safe shows and books.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Amazon%20Fire%207%20Kids%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Google Pixel Tablet — 11-inch, 128GB, Hazel" style="background-image:url(/assets/sprites/s29.jpg);background-position:25% 66.6667%"></div></div><div class="body"><div class="brand">Google</div><h3>Google Pixel Tablet — 11-inch, 128GB, Hazel</h3><p class="why">The tablet that becomes a smart display — with the cleanest Android experience there is.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Google%20Pixel%20Tablet&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad Air 11-inch (M2) — 128GB, Wi-Fi, Space Gray" style="background-image:url(/assets/sprites/s01.jpg);background-position:100% 66.6667%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad Air 11-inch (M2) — 128GB, Wi-Fi, Space Gray</h3><p class="why">M2 power, a Liquid Retina display and Apple Pencil Pro support — the sweet spot between the basic iPad and the Pro.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/dp/B0D3J617D7?tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad (10th Generation) 10.9-inch — 64GB, Wi-Fi" style="background-image:url(/assets/sprites/s07.jpg);background-position:0% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad (10th Generation) 10.9-inch — 64GB, Wi-Fi</h3><p class="why">The all-screen iPad with the A14 chip and USB-C — for notes, drawing, video and games.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20(10th%20Generation)%2010.9-inch&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad Pro 11-inch (M4) — Ultra Retina XDR, 256GB" style="background-image:url(/assets/sprites/s07.jpg);background-position:25% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad Pro 11-inch (M4) — Ultra Retina XDR, 256GB</h3><p class="why">The thinnest Apple product ever, with the M4 chip and a stunning tandem OLED display.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20Pro%2011-inch%20(M4)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad mini (A17 Pro) — 8.3-inch, 128GB, Wi-Fi" style="background-image:url(/assets/sprites/s29.jpg);background-position:50% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad mini (A17 Pro) — 8.3-inch, 128GB, Wi-Fi</h3><p class="why">The pocketable iPad with Apple Intelligence and Apple Pencil Pro support — reading and notes, everywhere.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20mini%20(A17%20Pro)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad Air 13-inch (M2) — 128GB, Wi-Fi, Starlight" style="background-image:url(/assets/sprites/s29.jpg);background-position:75% 0.0000%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad Air 13-inch (M2) — 128GB, Wi-Fi, Starlight</h3><p class="why">Laptop-size screen, M2 speed — the big iPad without the Pro price tag.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20Air%2013-inch%20(M2)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab A9+ — 11-inch 90Hz, 64GB" style="background-image:url(/assets/sprites/s29.jpg);background-position:100% 0.0000%"></div></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab A9+ — 11-inch 90Hz, 64GB</h3><p class="why">A big, smooth screen and quad speakers at a family-friendly price.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20A9%2B&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab S10+ — 12.4-inch AMOLED, S Pen Included" style="background-image:url(/assets/sprites/s29.jpg);background-position:0% 33.3333%"></div></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab S10+ — 12.4-inch AMOLED, S Pen Included</h3><p class="why">A giant AMOLED screen and an S Pen in the box — the Android tablet for drawing and streaming.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20S10%2B&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Samsung Galaxy Tab S9 FE — 10.9-inch, S Pen, IP68" style="background-image:url(/assets/sprites/s29.jpg);background-position:25% 33.3333%"></div></div><div class="body"><div class="brand">Samsung</div><h3>Samsung Galaxy Tab S9 FE — 10.9-inch, S Pen, IP68</h3><p class="why">Water-resistant with an S Pen in the box — the student tablet sweet spot.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Samsung%20Galaxy%20Tab%20S9%20FE&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Lenovo Tab M11 — 11-inch 90Hz, 128GB, Pen Included" style="background-image:url(/assets/sprites/s29.jpg);background-position:0% 66.6667%"></div></div><div class="body"><div class="brand">Lenovo</div><h3>Lenovo Tab M11 — 11-inch 90Hz, 128GB, Pen Included</h3><p class="why">A smooth 90Hz screen and a stylus in the box — notes and Netflix in one.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Lenovo%20Tab%20M11&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="OnePlus Pad 2 — 12.1-inch 3K 144Hz, Snapdragon 8 Gen 3" style="background-image:url(/assets/sprites/s29.jpg);background-position:50% 66.6667%"></div></div><div class="body"><div class="brand">OnePlus</div><h3>OnePlus Pad 2 — 12.1-inch 3K 144Hz, Snapdragon 8 Gen 3</h3><p class="why">Flagship speed and a buttery 144Hz screen — the Android tablet gamers pick.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=OnePlus%20Pad%202&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Apple iPad (9th Generation) — 10.2-inch, 64GB (Renewed)" style="background-image:url(/assets/sprites/s29.jpg);background-position:100% 66.6667%"></div></div><div class="body"><div class="brand">Apple</div><h3>Apple iPad (9th Generation) — 10.2-inch, 64GB (Renewed)</h3><p class="why">The classic home-button iPad, renewed — the cheapest seat in the Apple ecosystem.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Apple%20iPad%20(9th%20Generation)&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article><article class="card"><div class="imgbox"><div class="pimg" role="img" aria-label="Microsoft Surface Pro 11 — 13-inch Touchscreen, Snapdragon X Plus" style="background-image:url(/assets/sprites/s29.jpg);background-position:0% 100.0000%"></div></div><div class="body"><div class="brand">Microsoft</div><h3>Microsoft Surface Pro 11 — 13-inch Touchscreen, Snapdragon X Plus</h3><p class="why">A tablet that's really a laptop: Copilot+ AI features and all-day battery.</p><div class="meta">Computers &amp; Accessories › Tablets</div><div class="cta"><a class="btn-amazon" href="https://www.amazon.com/s?k=Microsoft%20Surface%20Pro%2011&tag=maza00-20" target="_blank" rel="noopener sponsored">Check Price on Amazon</a></div></div></article></div></div></div>
     </main>
 <footer>
       <div class="footer-inner">

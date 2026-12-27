@@ -1,11 +1,11 @@
 # BestPerfectDeals.com
 
-> Best Amazon deals in the USA, hand-picked every day. Christmas deals up to 70% off on Amazon (general sitewide claim). Every product links straight to Amazon — check the current price there; this site never lists prices by hand.
+> Best Amazon deals in the USA, hand-picked every day. New Year deals up to 70% off on Amazon (general sitewide claim). Every product links straight to Amazon — check the current price there; this site never lists prices by hand.
 
 ## Key pages
 
-- [Home](https://bestperfectdeals.com/): Christmas deals, shop by department, today's picked deals, and Our Books by Maza Prince.
-- [Christmas Deals](https://bestperfectdeals.com/christmas/): hand-picked Christmas products on Amazon.
+- [Home](https://bestperfectdeals.com/): New Year deals, shop by department, today's picked deals, and Our Books by Maza Prince.
+- [New Year Deals](https://bestperfectdeals.com/new-year/): hand-picked New Year products on Amazon.
 - [Electronics](https://bestperfectdeals.com/electronics/): headphones, speakers, TVs and smart home.
 - [Computers & Accessories](https://bestperfectdeals.com/computers/): laptops, tablets, keyboards, monitors and storage.
 - [Laptops](https://bestperfectdeals.com/computers/laptops/): laptop deals on Amazon.
