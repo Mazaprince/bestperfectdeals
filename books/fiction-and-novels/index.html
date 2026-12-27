@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Fiction &amp; Novels — Books Deals | BestPerfectDeals.com</title>
     <meta name="description" content="Best Fiction &amp; Novels deals on Amazon in the USA — hand-picked every day. Check Price on Amazon." />
-    <meta name="keywords" content="Amazon deals, best Amazon deals, Christmas deals, Amazon deals USA, laptop deals, phone deals, camera deals, PlayStation deals, home and kitchen deals, headphones deals, daily deals, online shopping deals USA" />
+    <meta name="keywords" content="Amazon deals, best Amazon deals, New Year deals, Amazon deals USA, laptop deals, phone deals, camera deals, PlayStation deals, home and kitchen deals, headphones deals, daily deals, online shopping deals USA" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="BestPerfectDeals.com" />
     <meta name="language" content="English" />
@@ -35,7 +35,7 @@
       "@context": "https://schema.org",
       "@graph": [
         { "@type": "WebSite", "@id": "https://bestperfectdeals.com/#website", "url": "https://bestperfectdeals.com/", "name": "BestPerfectDeals.com", "alternateName": "Best Perfect Deals",
-          "description": "Best Amazon deals every day in the USA — Christmas deals up to 70% off, laptops, phones, cameras, PlayStation, home and more. Check Price on Amazon.",
+          "description": "Best Amazon deals every day in the USA — New Year deals up to 70% off, laptops, phones, cameras, PlayStation, home and more. Check Price on Amazon.",
           "inLanguage": "en-US",
           "potentialAction": { "@type": "SearchAction", "target": { "@type": "EntryPoint", "urlTemplate": "https://bestperfectdeals.com/search/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
         { "@type": "Organization", "@id": "https://bestperfectdeals.com/#organization", "name": "BestPerfectDeals.com", "url": "https://bestperfectdeals.com/",
@@ -273,10 +273,10 @@
 
       main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
 
-      /* ---------- Christmas strip (always visible, above header) ---------- */
-      .xmas-strip {
+      /* ---------- New Year strip (always visible, above header) ---------- */
+      .ny-strip {
         display: block;
-        background: #0B6B3A;
+        background: linear-gradient(90deg, #060B28 0%, #18265E 50%, #060B28 100%);
         border-bottom: 2px solid #ffd814;
         color: #ffffff;
         text-decoration: none;
@@ -286,25 +286,25 @@
         font-weight: 700;
         letter-spacing: 0.01em;
       }
-      .xmas-strip strong { color: var(--yellow); text-transform: uppercase; }
-      .xmas-strip .xmas-strip-cta { color: var(--yellow); text-decoration: underline; white-space: nowrap; }
-      .xmas-strip:hover { background: #085430; }
+      .ny-strip strong { color: var(--yellow); text-transform: uppercase; }
+      .ny-strip .ny-strip-cta { color: var(--yellow); text-decoration: underline; white-space: nowrap; }
+      .ny-strip:hover { background: #1D2C66; }
 
-      .cat-nav a.xmas-nav {
-        background: #C1272D;
-        color: #ffffff;
+      .cat-nav a.ny-nav {
+        background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
+        color: #171106;
         font-weight: 800;
         border-radius: 4px;
         margin: 4px 4px 4px 0;
         padding: 6px 12px;
         min-height: 2.25rem;
       }
-      .cat-nav a.xmas-nav:hover { color: #ffffff; }
-      .cat-nav a.xmas-nav.active { color: #ffd814; border-bottom-color: var(--deal-red); }
+      .cat-nav a.ny-nav:hover { color: #171106; }
+      .cat-nav a.ny-nav.active { color: #171106; border-bottom-color: var(--deal-red); }
 
-      /* ---------- Christmas banner (home + dedicated page) ---------- */
-      .xmas-banner {
-        background: linear-gradient(135deg, #C1272D 0%, #9E1B22 55%, #7F141A 100%);
+      /* ---------- New Year banner (home + dedicated page) ---------- */
+      .ny-banner {
+        background: radial-gradient(circle at 85% 12%, rgba(255,216,20,0.30) 0, rgba(255,216,20,0) 42%), radial-gradient(circle at 10% 88%, rgba(212,175,55,0.22) 0, rgba(212,175,55,0) 45%), linear-gradient(135deg, #060B28 0%, #101B47 55%, #1D2C66 100%);
         border: 2px solid #ffd814;
         color: #ffffff;
         border-radius: var(--radius);
@@ -315,11 +315,11 @@
         gap: 26px;
         overflow: hidden;
       }
-      .xmas-banner .xmas-copy { flex: 1 1 auto; min-width: 0; }
-      .xmas-banner .xmas-eyebrow {
+      .ny-banner .ny-copy { flex: 1 1 auto; min-width: 0; }
+      .ny-banner .ny-eyebrow {
         display: inline-block;
-        background: #0B6B3A;
-        color: #ffffff;
+        background: #D4AF37;
+        color: #171106;
         font-size: 0.78rem;
         font-weight: 800;
         letter-spacing: 0.08em;
@@ -328,16 +328,16 @@
         border-radius: 3px;
         margin-bottom: 12px;
       }
-      .xmas-banner h1, .xmas-banner h2 {
+      .ny-banner h1, .ny-banner h2 {
         margin: 0 0 8px;
         font-size: 2.3rem;
         line-height: 1.05;
         letter-spacing: -0.01em;
         text-transform: uppercase;
       }
-      .xmas-banner h1 .accent, .xmas-banner h2 .accent { color: var(--yellow); }
-      .xmas-banner p { margin: 0 0 18px; color: #e8eaea; max-width: 56ch; font-size: 1.02rem; }
-      .xmas-banner .xmas-cta {
+      .ny-banner h1 .accent, .ny-banner h2 .accent { color: var(--yellow); }
+      .ny-banner p { margin: 0 0 18px; color: #e8eaea; max-width: 56ch; font-size: 1.02rem; }
+      .ny-banner .ny-cta {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -351,9 +351,9 @@
         border-radius: 999px;
         border: 1px solid #d5a900;
       }
-      .xmas-banner .xmas-cta:hover { background: var(--yellow-hover); }
-      .xmas-banner .xmas-ends { display: block; margin-top: 10px; font-size: 0.85rem; color: #f0c9c9; }
-      .xmas-tag {
+      .ny-banner .ny-cta:hover { background: var(--yellow-hover); }
+      .ny-banner .ny-ends { display: block; margin-top: 10px; font-size: 0.85rem; color: #C7D0F2; }
+      .ny-tag {
         flex: 0 0 auto;
         background: var(--yellow);
         color: #0f1111;
@@ -364,23 +364,23 @@
         box-shadow: 0 6px 18px rgba(0,0,0,0.35);
         min-width: 168px;
       }
-      .xmas-tag .xmas-tag-top { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
-      .xmas-tag .xmas-tag-num { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--deal-red); }
-      .xmas-tag .xmas-tag-off { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.14em; }
+      .ny-tag .ny-tag-top { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
+      .ny-tag .ny-tag-num { font-size: 3rem; font-weight: 900; line-height: 1; color: #101B47; }
+      .ny-tag .ny-tag-off { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.14em; }
 
-      /* ---------- Christmas deals section ---------- */
-      .xmas-section {
+      /* ---------- New Year deals section ---------- */
+      .ny-section {
         background: var(--surface);
-        border: 2px solid #0B6B3A;
+        border: 2px solid #C9A227;
         border-radius: var(--radius);
         padding: 20px 22px 22px;
         margin-bottom: 22px;
       }
-      [data-theme="dark"] .xmas-section { border-color: var(--yellow); }
-      .xmas-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 6px; }
-      .xmas-section-head h2 { margin: 0; font-size: 1.45rem; }
-      .xmas-section-head h2 .accent { color: var(--deal-red); }
-      .xmas-section-head .xmas-upto {
+      [data-theme="dark"] .ny-section { border-color: var(--yellow); }
+      .ny-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 6px; }
+      .ny-section-head h2 { margin: 0; font-size: 1.45rem; }
+      .ny-section-head h2 .accent { color: var(--deal-red); }
+      .ny-section-head .ny-upto {
         background: var(--yellow);
         color: #0f1111;
         font-weight: 800;
@@ -389,9 +389,9 @@
         border-radius: 999px;
         white-space: nowrap;
       }
-      .xmas-section > p.xmas-intro { margin: 0 0 16px; color: var(--ink-soft); max-width: 68ch; }
-      .xmas-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 18px; }
-      .xmas-highlight {
+      .ny-section > p.ny-intro { margin: 0 0 16px; color: var(--ink-soft); max-width: 68ch; }
+      .ny-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 18px; }
+      .ny-highlight {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -402,13 +402,13 @@
         color: var(--ink);
         background: var(--surface);
       }
-      .xmas-highlight:hover { border-color: var(--orange); }
-      .xmas-highlight .xmas-hl-main { flex: 1 1 auto; min-width: 0; }
-      .xmas-highlight .xmas-hl-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
-      .xmas-highlight .xmas-hl-deal { margin-top: 3px; font-size: 0.9rem; color: var(--ink-soft); }
-      .xmas-highlight .xmas-hl-deal strong { color: var(--deal-red); font-size: 1.02rem; }
-      .xmas-highlight .xmas-hl-deal s { color: var(--muted); }
-      .xmas-highlight .xmas-hl-save {
+      .ny-highlight:hover { border-color: var(--orange); }
+      .ny-highlight .ny-hl-main { flex: 1 1 auto; min-width: 0; }
+      .ny-highlight .ny-hl-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+      .ny-highlight .ny-hl-deal { margin-top: 3px; font-size: 0.9rem; color: var(--ink-soft); }
+      .ny-highlight .ny-hl-deal strong { color: var(--deal-red); font-size: 1.02rem; }
+      .ny-highlight .ny-hl-deal s { color: var(--muted); }
+      .ny-highlight .ny-hl-save {
         flex: 0 0 auto;
         background: var(--deal-red);
         color: #ffffff;
@@ -419,9 +419,9 @@
         text-align: center;
         white-space: nowrap;
       }
-      .xmas-highlight .xmas-hl-arrow { flex: 0 0 auto; color: var(--link); font-weight: 800; }
-      .xmas-verified-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 18px; }
-      .xmas-more-link { display: inline-block; margin-top: 14px; font-weight: 700; }
+      .ny-highlight .ny-hl-arrow { flex: 0 0 auto; color: var(--link); font-weight: 800; }
+      .ny-verified-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 18px; }
+      .ny-more-link { display: inline-block; margin-top: 14px; font-weight: 700; }
 
       /* ---------- Hero ---------- */
       .hero {
@@ -779,17 +779,17 @@
 
         main { padding: 14px 12px 36px; }
 
-        /* Christmas on phones: banner stacks, tag sits under the copy */
-        .xmas-strip { font-size: 0.84rem; padding: 8px 10px; }
-        .xmas-banner { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 16px; border-radius: 10px; margin-bottom: 18px; }
-        .xmas-banner h1, .xmas-banner h2 { font-size: 1.75rem; }
-        .xmas-banner p { font-size: 0.95rem; margin-bottom: 14px; }
-        .xmas-banner .xmas-cta { width: 100%; }
-        .xmas-tag { transform: rotate(2deg); min-width: 148px; padding: 12px 16px 10px; align-self: center; }
-        .xmas-tag .xmas-tag-num { font-size: 2.4rem; }
-        .xmas-section { padding: 16px; border-radius: 10px; margin-bottom: 18px; }
-        .xmas-section-head h2 { font-size: 1.22rem; }
-        .xmas-highlights { grid-template-columns: 1fr; }
+        /* New Year on phones: banner stacks, tag sits under the copy */
+        .ny-strip { font-size: 0.84rem; padding: 8px 10px; }
+        .ny-banner { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 16px; border-radius: 10px; margin-bottom: 18px; }
+        .ny-banner h1, .ny-banner h2 { font-size: 1.75rem; }
+        .ny-banner p { font-size: 0.95rem; margin-bottom: 14px; }
+        .ny-banner .ny-cta { width: 100%; }
+        .ny-tag { transform: rotate(2deg); min-width: 148px; padding: 12px 16px 10px; align-self: center; }
+        .ny-tag .ny-tag-num { font-size: 2.4rem; }
+        .ny-section { padding: 16px; border-radius: 10px; margin-bottom: 18px; }
+        .ny-section-head h2 { font-size: 1.22rem; }
+        .ny-highlights { grid-template-columns: 1fr; }
 
         /* Hero: compact card, no wasted vertical space */
         .hero { padding: 18px 16px; margin-bottom: 18px; border-radius: 10px; }
@@ -949,7 +949,7 @@
       <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">(function(){var script=document.createElement("script");script.async=1;script.setAttribute("data-cmp-ab","2");script.src='https://tpembars.com/NjE0MDQ5.js?t=614049';document.head.appendChild(script);})();</script>
   </head>
   <body>
-<a class="xmas-strip" href="/christmas/"><strong>Christmas Deals</strong> — Up to 70% off on Amazon · <span class="xmas-strip-cta">Shop the deals →</span></a>
+<a class="ny-strip" href="/new-year/"><strong>New Year Deals</strong> — Up to 70% off on Amazon · <span class="ny-strip-cta">Shop the deals →</span></a>
     <header class="site-header">
       <div class="header-inner">
         <a class="logo" href="/">Best<span class="accent">Perfect</span>Deals<span class="tld">.com</span></a>
@@ -964,7 +964,7 @@
         </button>
       </div>
       <nav class="cat-nav" aria-label="Categories">
-        <div class="cat-nav-inner" id="catNav"><a href="/" >All Deals</a><a href="/christmas/" class="xmas-nav">Christmas Deals</a><a href="/electronics/">Electronics</a><a href="/computers/">Computers &amp; Accessories</a><a href="/cell-phones/">Cell Phones &amp; Accessories</a><a href="/camera/">Camera &amp; Photo</a><a href="/video-games/">Video Games</a><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a><a href="/home-kitchen/">Home &amp; Kitchen</a><a href="/beauty/">Beauty &amp; Personal Care</a><a href="/toys/">Toys &amp; Games</a><a href="/baby/">Baby Products</a><a href="/sports/">Sports &amp; Outdoors</a><a href="/books/" class="active">Books</a><a href="/tools/">Tools &amp; Home Improvement</a><a href="/flights/">Flights</a></div>
+        <div class="cat-nav-inner" id="catNav"><a href="/" >All Deals</a><a href="/new-year/" class="ny-nav">New Year Deals</a><a href="/electronics/">Electronics</a><a href="/computers/">Computers &amp; Accessories</a><a href="/cell-phones/">Cell Phones &amp; Accessories</a><a href="/camera/">Camera &amp; Photo</a><a href="/video-games/">Video Games</a><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a><a href="/home-kitchen/">Home &amp; Kitchen</a><a href="/beauty/">Beauty &amp; Personal Care</a><a href="/toys/">Toys &amp; Games</a><a href="/baby/">Baby Products</a><a href="/sports/">Sports &amp; Outdoors</a><a href="/books/" class="active">Books</a><a href="/tools/">Tools &amp; Home Improvement</a><a href="/flights/">Flights</a></div>
         <button type="button" class="strip-arrow strip-prev off" id="catNavPrev" aria-label="Scroll departments back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="strip-arrow strip-next off" id="catNavNext" aria-label="Scroll departments forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       </nav>

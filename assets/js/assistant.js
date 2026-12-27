@@ -167,7 +167,7 @@
   function greet() {
     if (greeted) return; greeted = true;
     addMsg("Hi! 👋 Tell me a product you are looking for and I will find it on our site — or tap the mic and just say it.", "bot");
-    var chips = ["Wireless headphones", "Air fryer", "Christmas gifts", "Flight tickets"];
+    var chips = ["Wireless headphones", "Air fryer", "New Year gifts", "Flight tickets"];
     addHtml('<div class="bpd-chips">' + chips.map(function (c) {
       return '<button type="button" class="bpd-chip">' + esc(c) + "</button>"; }).join("") + "</div>");
     msgs.querySelectorAll(".bpd-chip").forEach(function (ch) {

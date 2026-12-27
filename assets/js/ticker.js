@@ -13,7 +13,7 @@
     }).join("");
     var bar = document.createElement("div");
     bar.id = "bpd-ticker";
-    bar.setAttribute("aria-label", "Featured Christmas deals");
+    bar.setAttribute("aria-label", "Featured New Year deals");
     bar.innerHTML = '<div class="bpd-ticker-track">' + half + half + "</div>";
     document.body.insertBefore(bar, document.body.firstChild);
     /* pause on touch so a tap can land; resume after a few seconds */
