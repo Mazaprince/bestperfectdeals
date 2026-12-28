@@ -8,55 +8,115 @@
 <title>Home Run Hero — Baseball Game</title>
 <style>
 :root{--bg:#eaf2e6;--panel:#fff;--ink:#14231a;--muted:#5a6d60;--line:#d5e0d2;--green:#1d9e4b;--green-d:#14703a;--gold:#f5b301;--red:#e0483e;--navy:#0d1b2e;--edge:#0a2417}
-@media(prefers-color-scheme:dark){:root{--bg:#0a120d;--panel:#12211a;--ink:#e8f2e9;--muted:#9db3a4;--line:#24402f;--green:#2fbf63;--green-d:#1d9e4b;--edge:#05130b}}
-*{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
+@media(prefers-color-scheme:dark) {
+:root{--bg:#0a120d;--panel:#12211a;--ink:#e8f2e9;--muted:#9db3a4;--line:#24402f;--green:#2fbf63;--green-d:#1d9e4b;--edge:#05130b}
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+
 button{font-family:inherit;cursor:pointer;min-height:2.75rem}
+
 .wrap{max-width:980px;margin:0 auto;padding:14px 14px 28px}
+
 .scorebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+
 .game-name{font-weight:800;font-size:1.35rem;letter-spacing:.03em;text-transform:uppercase;margin-right:auto;line-height:1}
+
 .game-name span{color:var(--gold)}
-.stat{text-align:center;min-width:62px}.stat .k{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;color:#9fb6cc}
+
+.stat{text-align:center;min-width:62px}
+.stat .k{font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;color:#9fb6cc}
+
 .stat .v{font-size:1.22rem;font-weight:800;line-height:1.1}
+
 .icon-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;min-width:2.75rem;padding:0 10px;font-size:1.05rem}
+
 .stage{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--edge);box-shadow:0 14px 34px rgba(6,30,16,.28);background:#79b7e8}
+
 canvas{display:block;width:100%;height:auto;touch-action:none}
+
 .banner{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);font-weight:900;text-transform:uppercase;font-size:clamp(1.7rem,7.5vw,3.8rem);letter-spacing:.02em;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 26px rgba(0,0,0,.5);opacity:0;pointer-events:none;white-space:nowrap;z-index:4;text-align:center}
-.banner.show{animation:pop 1.5s ease forwards}.banner.good{color:#7dff9a}.banner.bad{color:#ff9d94}.banner.gold{color:var(--gold)}
+
+.banner.show{animation:pop 1.5s ease forwards}
+.banner.good{color:#7dff9a}
+.banner.bad{color:#ff9d94}
+.banner.gold{color:var(--gold)}
+
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}24%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1)}}
+
 .overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(5,18,10,.62);padding:14px}
+
 .overlay[hidden]{display:none}
+
 .card{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;max-width:560px;width:100%;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.4);max-height:100%;overflow-y:auto}
+
 .card h2{font-size:1.9rem;margin:0 0 4px;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+
 .card p{margin:6px 0;color:var(--muted);font-size:.98rem;line-height:1.45}
+
 .big{font-size:2.4rem;font-weight:900;color:var(--green-d);line-height:1.1;margin:6px 0}
+
 .stars{font-size:2.2rem;letter-spacing:.15em;color:var(--gold);line-height:1}
+
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
+
 .mode-btn{border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:14px 10px;color:var(--ink)}
+
 .mode-btn.sel{border-color:var(--green);box-shadow:0 0 0 3px rgba(29,158,75,.25)}
+
 .mode-btn .t{font-size:1.3rem;font-weight:800;text-transform:uppercase;display:block}
+
 .mode-btn .d{display:block;font-size:.86rem;color:var(--muted);margin-top:4px;line-height:1.35}
+
 .lvl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+
 .lvl-btn{border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;padding:6px 2px;line-height:1.15}
+
 .lvl-btn small{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.1em}
+
 .lvl-btn:disabled{opacity:.38;cursor:not-allowed}
+
 .lvl-btn.sel{border-color:var(--green);box-shadow:0 0 0 3px rgba(29,158,75,.25)}
+
 .btn{display:inline-block;border:0;border-radius:12px;padding:13px 26px;font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;background:var(--green);color:#fff;margin:6px 4px}
-.btn:hover{background:var(--green-d)}.btn.alt{background:var(--navy)}.btn.gold{background:var(--gold);color:#3a2a00}
+
+.btn:hover{background:var(--green-d)}
+.btn.alt{background:var(--navy)}
+.btn.gold{background:var(--gold);color:#3a2a00}
+
 .how{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.92rem;line-height:1.5}
+
 .controls{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+
 .swing{flex:1;border:0;border-radius:16px;background:linear-gradient(180deg,#ffb81e,#f08c00);color:#fff;font-size:1.7rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:16px;box-shadow:0 6px 0 #b96a00;touch-action:none;user-select:none;-webkit-user-select:none}
+
 .swing:active{transform:translateY(4px);box-shadow:0 2px 0 #b96a00}
+
 .aimbox{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:4px}
+
 .aimbox button{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font-size:1.05rem;min-height:44px;padding:0}
+
 .aimbox .sp{visibility:hidden}
+
 .hint{text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px;line-height:1.45}
+
 .powerbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
 .powerbar button{flex:1;min-width:120px;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;font-weight:700;padding:8px}
+
 .powerbar button:disabled{opacity:.4}
-@media(max-width:480px){.stat{min-width:50px}.game-name{font-size:1.05rem;width:100%}.card{padding:14px}.card h2{font-size:1.45rem}.aimbox{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}.swing{font-size:1.35rem}}
-</style>
-</head>
+@media(max-width:480px) {
+.stat{min-width:50px}
+.game-name{font-size:1.05rem;width:100%}
+.card{padding:14px}
+.card h2{font-size:1.45rem}
+.aimbox{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}
+.swing{font-size:1.35rem}
+}</style>
+<link rel="stylesheet" href="/assets/css/season.css"><script src="/assets/js/season.js" defer></script></head>
 <body>
 <div class="wrap">
   <div class="scorebar">
@@ -838,16 +898,24 @@ if(qs.get('test')){
 <!-- BPD fullscreen-fill v1 -->
 <style>
 html,body{height:100dvh!important;width:100%!important}
+
 body{margin:0!important;overflow:hidden!important}
+
 .bpd-root{max-width:none!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:6px!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+
 .bpd-root>*{flex-shrink:0}
+
 .bpd-root>section,.bpd-root>div{max-width:1180px}
+
 .bpd-stage{margin:auto!important}
+
 #app{max-width:none!important;width:100vw!important;height:100dvh!important}
+
 canvas{max-width:100%!important}
-/* compact chrome on short screens */
-@media(max-height:500px){.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}.bpd-root{padding:2px!important}}
-</style>
+@media(max-height:500px) {
+.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}
+.bpd-root{padding:2px!important}
+}</style>
 <script>
 (function(){function fit(){var vw=window.innerWidth,vh=window.innerHeight;
 var root=document.querySelector('#app,#wrap,.wrap,main');if(!root)return;root.classList.add('bpd-root');
@@ -864,5 +932,6 @@ window.addEventListener('resize',fit);window.addEventListener('orientationchange
 document.addEventListener('fullscreenchange',function(){setTimeout(fit,60);});
 fit();setTimeout(fit,120);setTimeout(fit,600);setInterval(fit,900);})();
 </script>
+<!-- bpd-assistant --><link rel="stylesheet" href="/assets/css/assistant.css"><script src="/assets/js/assistant.js" defer></script><!-- /bpd-assistant --><!-- bpd-ticker --><link rel="stylesheet" href="/assets/css/ticker.css"><script src="/assets/js/ticker.js" defer></script><!-- /bpd-ticker -->
 </body>
 </html>

@@ -11,8 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    </style>
+
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }</style>
     <style>
       :root {
         --page-bg: #dceeff;
@@ -26,7 +26,8 @@
         --good: #00b894;
         --shadow: 0 10px 30px rgba(60, 70, 160, .18);
       }
-      @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
+
         :root {
           --page-bg: #141a33;
           --page-bg2: #241a3d;
@@ -36,16 +37,21 @@
           --panel-edge: #39447a;
           --shadow: 0 10px 30px rgba(0, 0, 0, .45);
         }
-      }
+}
+
       * { box-sizing: border-box; }
+
       html, body { margin: 0; padding: 0; }
+
       body {
         font-family: "Nunito", system-ui, sans-serif;
         color: var(--ink);
         background: linear-gradient(160deg, var(--page-bg), var(--page-bg2));
         min-height: 100vh;
       }
+
       .wrap { max-width: 520px; margin: 0 auto; padding: 14px 12px 28px; }
+
 
       /* ---------- HUD ---------- */
       .hud {
@@ -54,6 +60,7 @@
         gap: 8px;
         margin-bottom: 10px;
       }
+
       .hud .cell {
         background: var(--panel);
         border: 2px solid var(--panel-edge);
@@ -62,12 +69,18 @@
         text-align: center;
         box-shadow: var(--shadow);
       }
+
       .hud .lbl { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+
       .hud .val { font-family: "Baloo 2", sans-serif; font-size: 22px; font-weight: 800; line-height: 1.05; }
+
       .hud .val.small { font-size: 15px; padding-top: 4px; }
 
+
       .progress { height: 12px; border-radius: 99px; background: var(--panel); border: 2px solid var(--panel-edge); overflow: hidden; margin-bottom: 10px; }
+
       .progress > div { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #00b894, #00cec9); transition: width .35s ease; }
+
 
       /* ---------- Stage ---------- */
       .stage {
@@ -81,7 +94,9 @@
         user-select: none;
         -webkit-user-select: none;
       }
+
       canvas { display: block; width: 100%; height: auto; }
+
 
       .overlay {
         position: absolute; inset: 0;
@@ -90,13 +105,20 @@
         background: rgba(16, 20, 44, .8);
         color: #fff;
       }
+
       .overlay[hidden] { display: none; }
+
       .overlay h2 { font-family: "Baloo 2", sans-serif; font-size: clamp(26px, 7vw, 36px); margin: 0 0 6px; line-height: 1.1; }
+
       .overlay p { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #dfe6ff; max-width: 34ch; }
+
       .overlay .stars { font-size: 30px; letter-spacing: 6px; margin-bottom: 8px; min-height: 36px; }
+
       .overlay .final-score { font-family: "Baloo 2", sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 14px; color: #ffe66d; }
 
+
       .mode-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+
       .btn {
         font-family: "Baloo 2", sans-serif;
         font-weight: 800; font-size: 17px;
@@ -108,41 +130,58 @@
         box-shadow: 0 6px 16px rgba(255, 93, 143, .4);
         transition: transform .08s ease, filter .15s ease;
       }
+
       .btn:active { transform: scale(.96); }
+
       .btn.blue { background: linear-gradient(135deg, #0984e3, var(--accent2)); box-shadow: 0 6px 16px rgba(108, 92, 231, .4); }
+
       .btn.green { background: linear-gradient(135deg, #00b894, #00cec9); box-shadow: 0 6px 16px rgba(0, 184, 148, .4); }
+
       .btn.ghost { background: rgba(255,255,255,.14); box-shadow: none; border: 2px solid rgba(255,255,255,.5); }
+
       .btn.selected { outline: 3px solid #ffe66d; outline-offset: 2px; }
 
+
       .level-dots { display: flex; gap: 5px; justify-content: center; margin: 2px 0 14px; flex-wrap: wrap; }
+
       .level-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.3); }
+
       .level-dots span.done { background: #00e0b0; }
+
       .level-dots span.now { background: #ffe66d; box-shadow: 0 0 0 3px rgba(255,230,109,.35); }
+
 
       /* ---------- Controls ---------- */
       .controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
       .controls .btn { flex: 1 1 auto; font-size: 15px; padding: 10px 12px; min-height: 46px; }
+
       .controls .btn.neutral { background: var(--panel); color: var(--ink); border: 2px solid var(--panel-edge); box-shadow: var(--shadow); }
+
 
       .howto {
         margin-top: 14px; background: var(--panel); border: 2px solid var(--panel-edge);
         border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow);
         font-size: 14px; font-weight: 600; color: var(--ink-soft); line-height: 1.55;
       }
+
       .howto strong { color: var(--ink); }
+
       .howto .chip { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin: 0 2px; }
+
       .toast {
         position: absolute; left: 50%; top: 12px; transform: translateX(-50%) translateY(-8px);
         background: rgba(16,20,44,.88); color: #ffe66d; font-family: "Baloo 2", sans-serif; font-weight: 800;
         font-size: 15px; padding: 7px 16px; border-radius: 99px; opacity: 0; pointer-events: none;
         transition: opacity .25s ease, transform .25s ease; white-space: nowrap; z-index: 5;
       }
+
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-      @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+
         .progress > div, .btn, .toast { transition: none; }
-      }
-    </style>
-  </head>
+}</style>
+  <link rel="stylesheet" href="/assets/css/season.css"><script src="/assets/js/season.js" defer></script></head>
   <body>
     <div class="wrap">
       <div class="hud" aria-label="Game status">
@@ -975,16 +1014,24 @@ draw();
 <!-- BPD fullscreen-fill v1 -->
 <style>
 html,body{height:100dvh!important;width:100%!important}
+
 body{margin:0!important;overflow:hidden!important}
+
 .bpd-root{max-width:none!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:6px!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+
 .bpd-root>*{flex-shrink:0}
+
 .bpd-root>section,.bpd-root>div{max-width:1180px}
+
 .bpd-stage{margin:auto!important}
+
 #app{max-width:none!important;width:100vw!important;height:100dvh!important}
+
 canvas{max-width:100%!important}
-/* compact chrome on short screens */
-@media(max-height:500px){.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}.bpd-root{padding:2px!important}}
-</style>
+@media(max-height:500px) {
+.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}
+.bpd-root{padding:2px!important}
+}</style>
 <script>
 (function(){function fit(){var vw=window.innerWidth,vh=window.innerHeight;
 var root=document.querySelector('#app,#wrap,.wrap,main');if(!root)return;root.classList.add('bpd-root');
@@ -1001,5 +1048,6 @@ window.addEventListener('resize',fit);window.addEventListener('orientationchange
 document.addEventListener('fullscreenchange',function(){setTimeout(fit,60);});
 fit();setTimeout(fit,120);setTimeout(fit,600);setInterval(fit,900);})();
 </script>
+<!-- bpd-assistant --><link rel="stylesheet" href="/assets/css/assistant.css"><script src="/assets/js/assistant.js" defer></script><!-- /bpd-assistant --><!-- bpd-ticker --><link rel="stylesheet" href="/assets/css/ticker.css"><script src="/assets/js/ticker.js" defer></script><!-- /bpd-ticker -->
 </body>
 </html>
