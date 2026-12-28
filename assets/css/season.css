@@ -94,6 +94,19 @@
 .ny-tag .ny-tag-top { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
 .ny-tag .ny-tag-num { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--season-navy3); }
 .ny-tag .ny-tag-off { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.14em; }
+/* Banner artwork — active only when SEASON.bannerImage is set (season.js adds .has-art).
+   Artwork fills the banner; copy + tag stack on the clean left side over a navy scrim. */
+.ny-banner.has-art {
+        background-image: linear-gradient(90deg, rgba(6,11,40,0.62) 0%, rgba(6,11,40,0.28) 46%, rgba(6,11,40,0) 68%), var(--season-banner-img);
+        background-size: cover;
+        background-position: center right;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: 400px;
+      }
+.ny-banner.has-art .ny-copy { max-width: 600px; text-shadow: 0 1px 10px rgba(3,6,24,0.6); }
+.ny-banner.has-art .ny-tag { align-self: flex-start; }
 /* ---------- New Year deals section ---------- */
       .ny-section {
         background: var(--surface);
@@ -155,7 +168,10 @@
 .ny-banner h1, .ny-banner h2 { font-size: 1.75rem; }
 .ny-banner p { font-size: 0.95rem; margin-bottom: 14px; }
 .ny-banner .ny-cta { width: 100%; }
+.ny-banner.has-art { min-height: 340px; background-position: 78% center; }
+.ny-banner.has-art .ny-copy { max-width: 100%; }
 .ny-tag { transform: rotate(2deg); min-width: 148px; padding: 12px 16px 10px; align-self: center; }
+.ny-banner.has-art .ny-tag { align-self: flex-start; }
 .ny-tag .ny-tag-num { font-size: 2.4rem; }
 .ny-section { padding: 16px; border-radius: 10px; margin-bottom: 18px; }
 .ny-section-head h2 { font-size: 1.22rem; }

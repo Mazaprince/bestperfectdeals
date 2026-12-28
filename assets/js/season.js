@@ -18,6 +18,7 @@ const SEASON = {
   bannerCopy: "Amazon's New Year deals are live. We gathered the New Year deals worth your click — tap one, check today's real price on Amazon, and grab it before it's gone.",
   bannerCtaText: "Shop New Year Deals",
   bannerEnds: "New Year deals on Amazon change fast — check the price on Amazon before you buy.",
+  bannerImage: "/assets/season-banner.svg", // banner artwork (text-SVG with embedded JPEG); set to "" for the plain gradient banner
   tagTop: "UP TO",
   tagNum: "70%",
   tagOff: "OFF",
@@ -70,6 +71,10 @@ const SEASON = {
 
   // Banner (homepage + seasonal page)
   document.querySelectorAll("[data-season-banner]").forEach(function (b) {
+    if (SEASON.bannerImage) {
+      b.classList.add("has-art");
+      b.style.setProperty("--season-banner-img", "url('" + SEASON.bannerImage + "')");
+    }
     var ey = b.querySelector(".ny-eyebrow");
     if (ey) ey.textContent = SEASON.bannerEyebrow;
     var h = b.querySelector("h1, h2");
