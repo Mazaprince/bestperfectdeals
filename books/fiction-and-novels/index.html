@@ -73,6 +73,7 @@
         --shadow: rgba(15, 17, 17, 0.08);
         --imgbox-bg: #ffffff;   /* product photos stay on white in both themes */
       }
+
       /* ---------- Dark mode (only when the visitor taps the toggle) ---------- */
       [data-theme="dark"] {
         color-scheme: dark;
@@ -92,7 +93,9 @@
         --disclosure-line: #6b5d2a;
         --shadow: rgba(0, 0, 0, 0.45);
       }
+
       * { box-sizing: border-box; }
+
       html {
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
@@ -101,12 +104,15 @@
            Only the nav / chips rows scroll, inside their own boxes. */
         overflow-x: hidden;
       }
+
       body { overflow-x: hidden; }
+
       @supports (overflow-x: clip) {
         /* clip, unlike hidden, does not create a scroll container,
            so the sticky header keeps working. */
         html, body { overflow-x: clip; }
       }
+
       body {
         margin: 0;
         background: var(--bg);
@@ -115,11 +121,16 @@
         font-size: 16px;
         line-height: 1.45;
       }
+
       img { max-width: 100%; }
+
       a { color: var(--link); }
+
       button, select, input { font: inherit; }
+
       /* Phone tap targets: at least 36px tall. */
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
 
       /* ---------- Header (white, Amazon-style) ---------- */
       .site-header {
@@ -130,6 +141,7 @@
         border-bottom: 1px solid var(--line);
         box-shadow: 0 1px 4px var(--shadow);
       }
+
       .header-inner {
         max-width: 1240px;
         margin: 0 auto;
@@ -139,6 +151,7 @@
         gap: 14px;
         flex-wrap: wrap;
       }
+
       .logo {
         font-size: 1.35rem;
         font-weight: 800;
@@ -148,13 +161,17 @@
         white-space: nowrap;
         padding: 6px 0;
       }
+
       .logo .accent { color: var(--orange-dark); }
+
       .logo .tld { color: var(--muted); font-weight: 600; }
+
       .searchbar {
         flex: 1 1 260px;
         display: flex;
         min-width: 0;
       }
+
       .searchbar input {
         flex: 1;
         min-width: 0;
@@ -165,7 +182,9 @@
         background: var(--input-bg);
         color: var(--ink);
       }
+
       .searchbar input:focus { outline: 3px solid var(--orange); outline-offset: -1px; }
+
       .searchbar button {
         border: 2px solid var(--ink);
         border-left: none;
@@ -176,7 +195,9 @@
         padding: 8px 18px;
         cursor: pointer;
       }
+
       .searchbar button:hover { background: var(--orange-dark); }
+
       .theme-toggle {
         flex: 0 0 auto;
         display: inline-flex;
@@ -193,11 +214,17 @@
         cursor: pointer;
         white-space: nowrap;
       }
+
       .theme-toggle:hover { border-color: var(--orange); color: var(--orange-dark); }
+
       .theme-toggle svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
       .theme-toggle .icon-sun { display: none; }
+
       [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
       [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
 
       /* ---------- Category nav: ONE horizontal row ---------- */
       .cat-nav {
@@ -205,6 +232,7 @@
         border-top: 1px solid var(--line);
         background: var(--surface);
       }
+
       .cat-nav-inner {
         max-width: 1240px;
         margin: 0 auto;
@@ -221,6 +249,7 @@
         overscroll-behavior-x: contain;
         scrollbar-width: thin;
       }
+
       .cat-nav a {
         flex: 0 0 auto;
         display: flex;
@@ -234,11 +263,14 @@
         white-space: nowrap;
         border-bottom: 3px solid transparent;
       }
+
       .cat-nav a:hover { color: var(--orange-dark); }
+
       .cat-nav a.active {
         color: var(--ink);
         border-bottom-color: var(--orange);
       }
+
 
       /* ---------- Strip scroll arrows (phones) ----------
          The department strip and the branch-chips strip run past the
@@ -261,167 +293,28 @@
         justify-content: center;
         z-index: 6;
       }
+
       .strip-arrow svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
       .strip-arrow.off { display: none !important; }
+
       .strip-prev { left: 0; justify-content: flex-start; padding-left: 2px; }
+
       .strip-next { right: 0; justify-content: flex-end; padding-right: 2px; }
+
       .cat-nav .strip-prev { background: linear-gradient(to left, transparent, var(--surface) 55%); }
+
       .cat-nav .strip-next { background: linear-gradient(to right, transparent, var(--surface) 55%); }
+
       .chips-wrap { position: relative; }
+
       .chips-wrap .strip-prev { background: linear-gradient(to left, transparent, var(--bg) 55%); }
+
       .chips-wrap .strip-next { background: linear-gradient(to right, transparent, var(--bg) 55%); }
+
 
       main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
 
-      /* ---------- New Year strip (always visible, above header) ---------- */
-      .ny-strip {
-        display: block;
-        background: linear-gradient(90deg, #060B28 0%, #18265E 50%, #060B28 100%);
-        border-bottom: 2px solid #ffd814;
-        color: #ffffff;
-        text-decoration: none;
-        text-align: center;
-        padding: 9px 14px;
-        font-size: 0.92rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-      }
-      .ny-strip strong { color: var(--yellow); text-transform: uppercase; }
-      .ny-strip .ny-strip-cta { color: var(--yellow); text-decoration: underline; white-space: nowrap; }
-      .ny-strip:hover { background: #1D2C66; }
-
-      .cat-nav a.ny-nav {
-        background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
-        color: #171106;
-        font-weight: 800;
-        border-radius: 4px;
-        margin: 4px 4px 4px 0;
-        padding: 6px 12px;
-        min-height: 2.25rem;
-      }
-      .cat-nav a.ny-nav:hover { color: #171106; }
-      .cat-nav a.ny-nav.active { color: #171106; border-bottom-color: var(--deal-red); }
-
-      /* ---------- New Year banner (home + dedicated page) ---------- */
-      .ny-banner {
-        background: radial-gradient(circle at 85% 12%, rgba(255,216,20,0.30) 0, rgba(255,216,20,0) 42%), radial-gradient(circle at 10% 88%, rgba(212,175,55,0.22) 0, rgba(212,175,55,0) 45%), linear-gradient(135deg, #060B28 0%, #101B47 55%, #1D2C66 100%);
-        border: 2px solid #ffd814;
-        color: #ffffff;
-        border-radius: var(--radius);
-        padding: 30px 28px;
-        margin-bottom: 22px;
-        display: flex;
-        align-items: center;
-        gap: 26px;
-        overflow: hidden;
-      }
-      .ny-banner .ny-copy { flex: 1 1 auto; min-width: 0; }
-      .ny-banner .ny-eyebrow {
-        display: inline-block;
-        background: #D4AF37;
-        color: #171106;
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        padding: 4px 10px;
-        border-radius: 3px;
-        margin-bottom: 12px;
-      }
-      .ny-banner h1, .ny-banner h2 {
-        margin: 0 0 8px;
-        font-size: 2.3rem;
-        line-height: 1.05;
-        letter-spacing: -0.01em;
-        text-transform: uppercase;
-      }
-      .ny-banner h1 .accent, .ny-banner h2 .accent { color: var(--yellow); }
-      .ny-banner p { margin: 0 0 18px; color: #e8eaea; max-width: 56ch; font-size: 1.02rem; }
-      .ny-banner .ny-cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--yellow);
-        color: #0f1111;
-        font-weight: 800;
-        font-size: 1rem;
-        text-decoration: none;
-        padding: 12px 26px;
-        min-height: 2.9rem;
-        border-radius: 999px;
-        border: 1px solid #d5a900;
-      }
-      .ny-banner .ny-cta:hover { background: var(--yellow-hover); }
-      .ny-banner .ny-ends { display: block; margin-top: 10px; font-size: 0.85rem; color: #C7D0F2; }
-      .ny-tag {
-        flex: 0 0 auto;
-        background: var(--yellow);
-        color: #0f1111;
-        border-radius: 10px;
-        padding: 18px 20px 14px;
-        text-align: center;
-        transform: rotate(3deg);
-        box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-        min-width: 168px;
-      }
-      .ny-tag .ny-tag-top { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
-      .ny-tag .ny-tag-num { font-size: 3rem; font-weight: 900; line-height: 1; color: #101B47; }
-      .ny-tag .ny-tag-off { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.14em; }
-
-      /* ---------- New Year deals section ---------- */
-      .ny-section {
-        background: var(--surface);
-        border: 2px solid #C9A227;
-        border-radius: var(--radius);
-        padding: 20px 22px 22px;
-        margin-bottom: 22px;
-      }
-      [data-theme="dark"] .ny-section { border-color: var(--yellow); }
-      .ny-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 6px; }
-      .ny-section-head h2 { margin: 0; font-size: 1.45rem; }
-      .ny-section-head h2 .accent { color: var(--deal-red); }
-      .ny-section-head .ny-upto {
-        background: var(--yellow);
-        color: #0f1111;
-        font-weight: 800;
-        font-size: 0.82rem;
-        padding: 3px 10px;
-        border-radius: 999px;
-        white-space: nowrap;
-      }
-      .ny-section > p.ny-intro { margin: 0 0 16px; color: var(--ink-soft); max-width: 68ch; }
-      .ny-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 18px; }
-      .ny-highlight {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 12px 14px;
-        text-decoration: none;
-        color: var(--ink);
-        background: var(--surface);
-      }
-      .ny-highlight:hover { border-color: var(--orange); }
-      .ny-highlight .ny-hl-main { flex: 1 1 auto; min-width: 0; }
-      .ny-highlight .ny-hl-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
-      .ny-highlight .ny-hl-deal { margin-top: 3px; font-size: 0.9rem; color: var(--ink-soft); }
-      .ny-highlight .ny-hl-deal strong { color: var(--deal-red); font-size: 1.02rem; }
-      .ny-highlight .ny-hl-deal s { color: var(--muted); }
-      .ny-highlight .ny-hl-save {
-        flex: 0 0 auto;
-        background: var(--deal-red);
-        color: #ffffff;
-        font-weight: 800;
-        font-size: 0.78rem;
-        padding: 5px 9px;
-        border-radius: 4px;
-        text-align: center;
-        white-space: nowrap;
-      }
-      .ny-highlight .ny-hl-arrow { flex: 0 0 auto; color: var(--link); font-weight: 800; }
-      .ny-verified-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 18px; }
-      .ny-more-link { display: inline-block; margin-top: 14px; font-weight: 700; }
 
       /* ---------- Hero ---------- */
       .hero {
@@ -431,13 +324,20 @@
         padding: 26px 24px;
         margin-bottom: 22px;
       }
+
       .hero h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.2; letter-spacing: -0.01em; }
+
       .hero h1 .accent { color: var(--orange-dark); }
+
       .hero p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+
       .hero .note { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
 
+
       h2.section-title { font-size: 1.3rem; margin: 26px 0 12px; }
+
       h2.section-title:first-child { margin-top: 0; }
+
 
       /* ---------- Category cards ---------- */
       .cat-grid {
@@ -445,6 +345,7 @@
         grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
         gap: 14px;
       }
+
       .cat-card {
         background: var(--surface);
         border: 1px solid var(--line);
@@ -455,7 +356,9 @@
         display: flex;
         flex-direction: column;
       }
+
       .cat-card:hover { border-color: var(--orange); }
+
       .cat-card .thumb {
         height: 140px;
         background: var(--imgbox-bg);
@@ -465,15 +368,23 @@
         padding: 12px;
         border-bottom: 1px solid var(--line);
       }
+
       .cat-card .thumb img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
       .cat-card .body { padding: 12px 14px 14px; }
+
       .cat-card h3 { margin: 0 0 4px; font-size: 1.02rem; }
+
       .cat-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
       .cat-card .count { margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--orange-dark); }
+
 
       /* ---------- Layout: sidebar + content ---------- */
       .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+
       .layout > * { min-width: 0; }
+
       .sidebar {
         background: var(--surface);
         border: 1px solid var(--line);
@@ -482,8 +393,11 @@
         position: sticky;
         top: 118px;
       }
+
       .sidebar h3 { margin: 0 0 8px; font-size: 0.95rem; }
+
       .sidebar ul { list-style: none; margin: 0 0 14px; padding: 0; }
+
       .sidebar li a {
         display: block;
         padding: 7px 8px;
@@ -493,23 +407,37 @@
         font-size: 0.92rem;
         border-radius: 4px;
       }
+
       .sidebar li a:hover { background: var(--hover-bg); }
+
       .sidebar li a.active { font-weight: 700; color: var(--orange-dark); background: var(--active-bg); }
+
       .sidebar .branch-list { margin: 2px 0 10px 14px; }
+
       .sidebar .branch-list a { font-size: 0.88rem; color: var(--ink-soft); }
+
       .sidebar .side-note { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
 
+
       .breadcrumb { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
+
       .breadcrumb a { text-decoration: none; }
+
       .breadcrumb a:hover { text-decoration: underline; }
+
       .breadcrumb .sep { margin: 0 6px; color: var(--muted); }
+
       .breadcrumb .current { color: var(--ink); font-weight: 600; }
 
+
       .page-head h1 { margin: 0 0 4px; font-size: 1.55rem; overflow-wrap: break-word; }
+
       .page-head p { margin: 0 0 14px; color: var(--muted); }
+
 
       /* ---------- Branch chips ---------- */
       .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+
       .chips a {
         display: inline-flex;
         align-items: center;
@@ -523,10 +451,15 @@
         font-size: 0.9rem;
         font-weight: 600;
       }
+
       .chips a .n { color: var(--muted); font-weight: 400; margin-left: 6px; }
+
       .chips a.active { background: var(--orange); color: #0f1111; border-color: var(--orange-dark); }
+
       .chips a.active .n { color: #3d2e00; }
+
       .chips a.empty { color: var(--muted); }
+
 
       /* ---------- Toolbar ---------- */
       .toolbar {
@@ -536,7 +469,9 @@
         align-items: center;
         margin-bottom: 14px;
       }
+
       .toolbar label { font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; }
+
       .toolbar select {
         border: 1px solid var(--line);
         border-radius: 6px;
@@ -544,7 +479,9 @@
         padding: 6px 10px;
         color: var(--ink);
       }
+
       .toolbar .result-count { margin-left: auto; font-size: 0.9rem; color: var(--muted); }
+
 
       /* ---------- Product cards ---------- */
       .grid {
@@ -552,10 +489,12 @@
         grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
         gap: 14px;
       }
+
       /* Grid items must be allowed to shrink below their content size,
          otherwise one long title or button forces the whole grid wider
          than the phone screen. */
       .card, .cat-card, .book-card, .card .body, .book-card .body { min-width: 0; }
+
       .card {
         background: var(--surface);
         border: 1px solid var(--line);
@@ -564,6 +503,7 @@
         display: flex;
         flex-direction: column;
       }
+
       .card .imgbox {
         height: 210px;
         background: var(--imgbox-bg);
@@ -574,11 +514,13 @@
         position: relative;
         border-bottom: 1px solid var(--line);
       }
+
       .card .imgbox img {
         max-height: 100%;
         max-width: 100%;
         object-fit: contain;
       }
+
       /* Product photos are shown from combined sprite sheets (see
          imgTag in the script): 20 photos share one file, so the whole
          catalog is 43 image files instead of 858. The box is square,
@@ -591,6 +533,7 @@
         background-repeat: no-repeat;
         background-size: 500% 400%;
       }
+
       /* "Show more" pagination button (long lists render 24 at a time) */
       .btn-more {
         display: block;
@@ -604,8 +547,11 @@
         font-weight: 700;
         cursor: pointer;
       }
+
       .btn-more:hover { border-color: var(--orange); color: var(--orange-dark); }
+
       .btn-more span { color: var(--muted); font-weight: 600; }
+
       .badge {
         position: absolute;
         top: 10px;
@@ -618,15 +564,25 @@
         border-radius: 3px;
         letter-spacing: 0.02em;
       }
+
       .badge.deal { background: var(--deal-red); }
+
       .card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
       .card .brand { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+
       .card h3 { margin: 0; font-size: 0.98rem; line-height: 1.35; font-weight: 600; }
+
       .card .why { margin: 0; font-size: 0.87rem; color: var(--ink-soft); }
+
       .card .stars { color: var(--star); font-size: 0.9rem; letter-spacing: 0.08em; }
+
       .card .stars .rcount { color: var(--link); letter-spacing: 0; font-size: 0.85rem; margin-left: 6px; }
+
       .card .meta { font-size: 0.82rem; color: var(--muted); }
+
       .card .cta { margin-top: auto; padding-top: 8px; }
+
       .btn-amazon {
         display: block;
         text-align: center;
@@ -640,7 +596,9 @@
         border-radius: 999px;
         font-size: 0.93rem;
       }
+
       .btn-amazon:hover { background: var(--yellow-hover); }
+
       .btn-soon {
         display: block;
         text-align: center;
@@ -654,6 +612,7 @@
         font-size: 0.93rem;
       }
 
+
       .empty-state {
         background: var(--surface);
         border: 1px dashed var(--line);
@@ -662,7 +621,9 @@
         text-align: center;
         color: var(--ink-soft);
       }
+
       .empty-state strong { color: var(--ink); }
+
 
       /* ---------- Books spotlight ---------- */
       .books-spotlight {
@@ -672,9 +633,13 @@
         padding: 20px 22px;
         margin-top: 26px;
       }
+
       .books-spotlight h2 { margin: 0 0 4px; font-size: 1.25rem; }
+
       .books-spotlight > p { margin: 0 0 16px; color: var(--ink-soft); }
+
       .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: 14px; }
+
       .book-card .kind {
         align-self: flex-start;
         font-size: 0.72rem;
@@ -686,13 +651,21 @@
         border-radius: 999px;
         padding: 2px 9px;
       }
+
       .book-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; background: var(--surface); }
+
       .book-card .coverbox { height: 230px; background: var(--imgbox-bg); display: flex; align-items: center; justify-content: center; padding: 12px; border-bottom: 1px solid var(--line); }
+
       .book-card .coverbox img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
       .book-card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+
       .book-card h3 { margin: 0; font-size: 0.92rem; line-height: 1.35; }
+
       .book-card .author { font-size: 0.82rem; color: var(--muted); }
+
       .book-card .cta { margin-top: auto; padding-top: 6px; }
+
 
       /* ---------- Footer ---------- */
       footer {
@@ -700,7 +673,9 @@
         border-top: 1px solid var(--line);
         margin-top: 10px;
       }
+
       .footer-inner { max-width: 1240px; margin: 0 auto; padding: 22px 16px 30px; }
+
       .disclosure {
         background: var(--disclosure-bg);
         border: 1px solid var(--disclosure-line);
@@ -710,19 +685,16 @@
         color: var(--ink-soft);
         margin-bottom: 16px;
       }
-      .disclosure strong { color: var(--ink); }
-      footer .fine { font-size: 0.85rem; color: var(--muted); margin: 0; }
 
-      /* ---------- Responsive: phones & tablets (mobile-first polish) ----------
-         Most visitors arrive on a phone, so below 860px the page switches to an
-         app-style layout like the Amazon / Walmart mobile apps: a compact
-         two-row header (logo + icon-only theme button, then a full-width
-         search bar), one scrollable row each for departments and branches,
-         and tidy two-column product cards with clamped text so the grid
-         scans fast. Desktop above 860px is untouched. */
-      @media (max-width: 860px) {
+      .disclosure strong { color: var(--ink); }
+
+      footer .fine { font-size: 0.85rem; color: var(--muted); margin: 0; }
+@media (max-width: 860px) {
+
         .layout { grid-template-columns: 1fr; }
-        .sidebar { display: none; } /* mobile: branches live in the chips row above products */
+
+        .sidebar { display: none; }
+ /* mobile: branches live in the chips row above products */
 
         /* Header: logo + theme icon on row 1, full-width search on row 2 */
         .header-inner {
@@ -733,20 +705,25 @@
           gap: 6px 10px;
           padding: 8px 12px 10px;
         }
+
         .logo { grid-area: logo; font-size: 1.18rem; padding: 2px 0; }
+
         .searchbar { grid-area: search; flex: none; width: 100%; }
+
         .searchbar input {
           height: 2.75rem;
           font-size: 16px; /* 16px stops iOS Safari zooming in on focus */
           border-radius: 8px 0 0 8px;
           padding: 8px 12px;
         }
+
         .searchbar button {
           height: 2.75rem;
           border-radius: 0 8px 8px 0;
           padding: 8px 16px;
           font-size: 0.95rem;
         }
+
         .theme-toggle {
           grid-area: toggle;
           min-height: 2.75rem;
@@ -755,8 +732,11 @@
           justify-content: center;
           border-radius: 50%;
         }
-        .theme-toggle #themeToggleLabel { display: none; } /* icon only on phones */
+
+        .theme-toggle #themeToggleLabel { display: none; }
+ /* icon only on phones */
         .theme-toggle svg { width: 20px; height: 20px; }
+
 
         /* Department nav: one swipeable row, scrollbar hidden, fade at
            the edge. No scroll-snap: snap points on the links made short
@@ -769,35 +749,33 @@
           -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
           mask-image: linear-gradient(to right, #000 92%, transparent);
         }
+
         .cat-nav-inner::-webkit-scrollbar { display: none; }
+
         .cat-nav a {
           min-height: 2.75rem;
           padding: 10px 11px;
           font-size: 0.9rem;
         }
+
         .strip-arrow { display: flex; }
+
 
         main { padding: 14px 12px 36px; }
 
-        /* New Year on phones: banner stacks, tag sits under the copy */
-        .ny-strip { font-size: 0.84rem; padding: 8px 10px; }
-        .ny-banner { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 16px; border-radius: 10px; margin-bottom: 18px; }
-        .ny-banner h1, .ny-banner h2 { font-size: 1.75rem; }
-        .ny-banner p { font-size: 0.95rem; margin-bottom: 14px; }
-        .ny-banner .ny-cta { width: 100%; }
-        .ny-tag { transform: rotate(2deg); min-width: 148px; padding: 12px 16px 10px; align-self: center; }
-        .ny-tag .ny-tag-num { font-size: 2.4rem; }
-        .ny-section { padding: 16px; border-radius: 10px; margin-bottom: 18px; }
-        .ny-section-head h2 { font-size: 1.22rem; }
-        .ny-highlights { grid-template-columns: 1fr; }
 
         /* Hero: compact card, no wasted vertical space */
         .hero { padding: 18px 16px; margin-bottom: 18px; border-radius: 10px; }
+
         .hero h1 { font-size: 1.38rem; margin-bottom: 6px; }
+
         .hero p { font-size: 0.94rem; }
+
         .hero .note { margin-top: 8px; font-size: 0.84rem; }
 
+
         h2.section-title { font-size: 1.16rem; margin: 22px 0 10px; }
+
 
         /* Page head + breadcrumb stay on one tight line */
         .breadcrumb {
@@ -807,14 +785,18 @@
           overflow: hidden;
           text-overflow: ellipsis;
         }
+
         .page-head h1 { font-size: 1.32rem; }
+
         .page-head p { font-size: 0.9rem; margin-bottom: 12px; }
+
 
         /* Branch chips: ONE horizontal scrolling row (was wrapping into
            several rows and pushing the products far down the page).
            The full-bleed margins live on the wrapper so the scroll
            arrows can sit on the row's true edges. */
         .chips-wrap { margin: 0 -12px 16px; }
+
         .chips {
           flex-wrap: nowrap;
           overflow-x: auto;
@@ -825,7 +807,9 @@
           margin: 0;
           padding: 2px 2.8rem 6px 12px;
         }
+
         .chips::-webkit-scrollbar { display: none; }
+
         .chips a {
           flex: 0 0 auto;
           min-height: 2.5rem;
@@ -833,20 +817,29 @@
           font-size: 0.88rem;
         }
 
+
         /* Toolbar: sort + count share one row, wrapping instead of
            overflowing when the phone's font size is turned up */
         .toolbar { flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
         .toolbar select { min-height: 2.5rem; }
+
         .toolbar .result-count { margin-left: auto; width: auto; white-space: nowrap; font-size: 0.86rem; }
+
 
         /* Product grid: 3 columns on tablets, 2 on phones (see 560px rule).
            minmax(0, 1fr), not 1fr: a column must never grow past its share
            of the screen because of one wide card inside it. */
         .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
         .card { border-radius: 10px; box-shadow: 0 1px 3px var(--shadow); }
+
         .card .imgbox { height: 160px; padding: 12px; }
+
         .card .body { padding: 10px 11px 12px; gap: 5px; }
+
         .card .brand { font-size: 0.72rem; }
+
         .card h3 {
           font-size: 0.93rem;
           display: -webkit-box;
@@ -854,6 +847,7 @@
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
+
         .card .why {
           font-size: 0.84rem;
           display: -webkit-box;
@@ -861,15 +855,20 @@
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
+
         .card .stars { font-size: 0.82rem; }
+
         .card .stars .rcount { font-size: 0.78rem; margin-left: 4px; }
+
         .card .meta {
           font-size: 0.76rem;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
+
         .card .cta { padding-top: 6px; }
+
         .btn-amazon, .btn-soon {
           min-height: 2.75rem; /* full 44px thumb target */
           display: flex;
@@ -879,14 +878,21 @@
           padding: 9px 8px;
           line-height: 1.25;
         }
+
         .badge { font-size: 0.66rem; padding: 2px 6px; top: 8px; left: 8px; }
+
 
         /* Department cards */
         .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
         .cat-card { border-radius: 10px; }
+
         .cat-card .thumb { height: 104px; padding: 10px; }
+
         .cat-card .body { padding: 10px 12px 12px; }
+
         .cat-card h3 { font-size: 0.96rem; }
+
         .cat-card p {
           font-size: 0.8rem;
           display: -webkit-box;
@@ -894,15 +900,23 @@
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
+
         .cat-card .count { font-size: 0.8rem; margin-top: 6px; }
+
 
         /* Books */
         .books-spotlight { padding: 16px; border-radius: 10px; }
+
         .books-spotlight h2 { font-size: 1.14rem; }
+
         .book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
         .book-card { border-radius: 10px; }
+
         .book-card .coverbox { height: 180px; padding: 10px; }
+
         .book-card .body { padding: 9px 11px 11px; }
+
         .book-card h3 {
           font-size: 0.88rem;
           display: -webkit-box;
@@ -910,6 +924,7 @@
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
+
         .book-card .why {
           display: -webkit-box;
           -webkit-line-clamp: 4;
@@ -917,39 +932,51 @@
           overflow: hidden;
         }
 
+
         .empty-state { padding: 22px 16px; }
+
         .footer-inner { padding: 18px 14px calc(26px + env(safe-area-inset-bottom)); }
+
         .disclosure { font-size: 0.86rem; padding: 12px 14px; }
-      }
+}
+@media (max-width: 560px) {
 
-      /* ---------- Phones: two-column app-style shopping grid ---------- */
-      @media (max-width: 560px) {
         .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .card .imgbox { height: 148px; }
-        .cat-card .thumb { height: 96px; }
-        .book-card .coverbox { height: 176px; }
-      }
 
-      /* ---------- Small phones: tighten, never scroll sideways ---------- */
-      @media (max-width: 380px) {
+        .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        .card .imgbox { height: 148px; }
+
+        .cat-card .thumb { height: 96px; }
+
+        .book-card .coverbox { height: 176px; }
+}
+@media (max-width: 380px) {
+
         .logo { font-size: 1.05rem; }
+
         main { padding: 12px 10px 32px; }
+
         .grid, .cat-grid, .book-grid { gap: 8px; }
+
         .card .imgbox { height: 132px; padding: 10px; }
+
         .card h3 { font-size: 0.89rem; }
+
         .btn-amazon, .btn-soon { font-size: 0.83rem; }
+
         .hero h1 { font-size: 1.26rem; }
+
         .chips-wrap { margin-left: -10px; margin-right: -10px; }
+
         .chips { padding-left: 10px; padding-right: 2.8rem; }
-      }
-    
-    </style>
+}</style>
       <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">(function(){var script=document.createElement("script");script.async=1;script.setAttribute("data-cmp-ab","2");script.src='https://tpembars.com/NjE0MDQ5.js?t=614049';document.head.appendChild(script);})();</script>
-  </head>
+  <link rel="stylesheet" href="/assets/css/season.css"><script src="/assets/js/season.js" defer></script></head>
   <body>
-<a class="ny-strip" href="/new-year/"><strong>New Year Deals</strong> — Up to 70% off on Amazon · <span class="ny-strip-cta">Shop the deals →</span></a>
+<a class="ny-strip" href="/new-year/" data-season-strip><strong>New Year Deals</strong> — Up to 70% off on Amazon · <span class="ny-strip-cta">Shop the deals →</span></a>
     <header class="site-header">
       <div class="header-inner">
         <a class="logo" href="/">Best<span class="accent">Perfect</span>Deals<span class="tld">.com</span></a>
@@ -964,7 +991,7 @@
         </button>
       </div>
       <nav class="cat-nav" aria-label="Categories">
-        <div class="cat-nav-inner" id="catNav"><a href="/" >All Deals</a><a href="/new-year/" class="ny-nav">New Year Deals</a><a href="/electronics/">Electronics</a><a href="/computers/">Computers &amp; Accessories</a><a href="/cell-phones/">Cell Phones &amp; Accessories</a><a href="/camera/">Camera &amp; Photo</a><a href="/video-games/">Video Games</a><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a><a href="/home-kitchen/">Home &amp; Kitchen</a><a href="/beauty/">Beauty &amp; Personal Care</a><a href="/toys/">Toys &amp; Games</a><a href="/baby/">Baby Products</a><a href="/sports/">Sports &amp; Outdoors</a><a href="/books/" class="active">Books</a><a href="/tools/">Tools &amp; Home Improvement</a><a href="/flights/">Flights</a></div>
+        <div class="cat-nav-inner" id="catNav"><a href="/" >All Deals</a><a href="/new-year/" class="ny-nav" data-season-nav>New Year Deals</a><a href="/electronics/">Electronics</a><a href="/computers/">Computers &amp; Accessories</a><a href="/cell-phones/">Cell Phones &amp; Accessories</a><a href="/camera/">Camera &amp; Photo</a><a href="/video-games/">Video Games</a><a href="/clothing/">Clothing, Shoes &amp; Jewelry</a><a href="/home-kitchen/">Home &amp; Kitchen</a><a href="/beauty/">Beauty &amp; Personal Care</a><a href="/toys/">Toys &amp; Games</a><a href="/baby/">Baby Products</a><a href="/sports/">Sports &amp; Outdoors</a><a href="/books/" class="active">Books</a><a href="/tools/">Tools &amp; Home Improvement</a><a href="/flights/">Flights</a></div>
         <button type="button" class="strip-arrow strip-prev off" id="catNavPrev" aria-label="Scroll departments back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="strip-arrow strip-next off" id="catNavNext" aria-label="Scroll departments forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       </nav>

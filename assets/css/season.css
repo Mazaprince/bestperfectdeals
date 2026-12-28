@@ -1,0 +1,163 @@
+/* BestPerfectDeals SEASONAL THEME — shared by every page.
+   All seasonal colours come from the SEASON config in /assets/js/season.js
+   (CSS variables --season-*). To switch season, edit ONLY that config. */
+:root{--season-navy:#060B28;--season-navy2:#18265E;--season-navy3:#101B47;--season-navy4:#1D2C66;--season-gold:#ffd814;--season-gold2:#D4AF37;--season-gold-text:#171106;}
+/* ---------- New Year strip (always visible, above header) ---------- */
+      .ny-strip {
+        display: block;
+        background: linear-gradient(90deg, var(--season-navy) 0%, var(--season-navy2) 50%, var(--season-navy) 100%);
+        border-bottom: 2px solid var(--season-gold);
+        color: #ffffff;
+        text-decoration: none;
+        text-align: center;
+        padding: 9px 14px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+.ny-strip strong { color: var(--yellow); text-transform: uppercase; }
+.ny-strip .ny-strip-cta { color: var(--yellow); text-decoration: underline; white-space: nowrap; }
+.ny-strip:hover { background: var(--season-navy4); }
+.cat-nav a.ny-nav {
+        background: linear-gradient(135deg, #B8860B 0%, var(--season-gold2) 100%);
+        color: var(--season-gold-text);
+        font-weight: 800;
+        border-radius: 4px;
+        margin: 4px 4px 4px 0;
+        padding: 6px 12px;
+        min-height: 2.25rem;
+      }
+.cat-nav a.ny-nav:hover { color: var(--season-gold-text); }
+.cat-nav a.ny-nav.active { color: var(--season-gold-text); border-bottom-color: var(--deal-red); }
+/* ---------- New Year banner (home + dedicated page) ---------- */
+      .ny-banner {
+        background: radial-gradient(circle at 85% 12%, rgba(255,216,20,0.30) 0, rgba(255,216,20,0) 42%), radial-gradient(circle at 10% 88%, rgba(212,175,55,0.22) 0, rgba(212,175,55,0) 45%), linear-gradient(135deg, var(--season-navy) 0%, var(--season-navy3) 55%, var(--season-navy4) 100%);
+        border: 2px solid var(--season-gold);
+        color: #ffffff;
+        border-radius: var(--radius);
+        padding: 30px 28px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        overflow: hidden;
+      }
+.ny-banner .ny-copy { flex: 1 1 auto; min-width: 0; }
+.ny-banner .ny-eyebrow {
+        display: inline-block;
+        background: var(--season-gold2);
+        color: var(--season-gold-text);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 3px;
+        margin-bottom: 12px;
+      }
+.ny-banner h1, .ny-banner h2 {
+        margin: 0 0 8px;
+        font-size: 2.3rem;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+      }
+.ny-banner h1 .accent, .ny-banner h2 .accent { color: var(--yellow); }
+.ny-banner p { margin: 0 0 18px; color: #e8eaea; max-width: 56ch; font-size: 1.02rem; }
+.ny-banner .ny-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--yellow);
+        color: #0f1111;
+        font-weight: 800;
+        font-size: 1rem;
+        text-decoration: none;
+        padding: 12px 26px;
+        min-height: 2.9rem;
+        border-radius: 999px;
+        border: 1px solid #d5a900;
+      }
+.ny-banner .ny-cta:hover { background: var(--yellow-hover); }
+.ny-banner .ny-ends { display: block; margin-top: 10px; font-size: 0.85rem; color: #C7D0F2; }
+.ny-tag {
+        flex: 0 0 auto;
+        background: var(--yellow);
+        color: #0f1111;
+        border-radius: 10px;
+        padding: 18px 20px 14px;
+        text-align: center;
+        transform: rotate(3deg);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        min-width: 168px;
+      }
+.ny-tag .ny-tag-top { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
+.ny-tag .ny-tag-num { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--season-navy3); }
+.ny-tag .ny-tag-off { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.14em; }
+/* ---------- New Year deals section ---------- */
+      .ny-section {
+        background: var(--surface);
+        border: 2px solid #C9A227;
+        border-radius: var(--radius);
+        padding: 20px 22px 22px;
+        margin-bottom: 22px;
+      }
+[data-theme="dark"] .ny-section { border-color: var(--yellow); }
+.ny-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 6px; }
+.ny-section-head h2 { margin: 0; font-size: 1.45rem; }
+.ny-section-head h2 .accent { color: var(--deal-red); }
+.ny-section-head .ny-upto {
+        background: var(--yellow);
+        color: #0f1111;
+        font-weight: 800;
+        font-size: 0.82rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+.ny-section > p.ny-intro { margin: 0 0 16px; color: var(--ink-soft); max-width: 68ch; }
+.ny-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 18px; }
+.ny-highlight {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--surface);
+      }
+.ny-highlight:hover { border-color: var(--orange); }
+.ny-highlight .ny-hl-main { flex: 1 1 auto; min-width: 0; }
+.ny-highlight .ny-hl-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+.ny-highlight .ny-hl-deal { margin-top: 3px; font-size: 0.9rem; color: var(--ink-soft); }
+.ny-highlight .ny-hl-deal strong { color: var(--deal-red); font-size: 1.02rem; }
+.ny-highlight .ny-hl-deal s { color: var(--muted); }
+.ny-highlight .ny-hl-save {
+        flex: 0 0 auto;
+        background: var(--deal-red);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.78rem;
+        padding: 5px 9px;
+        border-radius: 4px;
+        text-align: center;
+        white-space: nowrap;
+      }
+.ny-highlight .ny-hl-arrow { flex: 0 0 auto; color: var(--link); font-weight: 800; }
+.ny-verified-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 18px; }
+.ny-more-link { display: inline-block; margin-top: 14px; font-weight: 700; }
+@media (max-width: 860px) {
+/* New Year on phones: banner stacks, tag sits under the copy */
+        .ny-strip { font-size: 0.84rem; padding: 8px 10px; }
+.ny-banner { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 16px; border-radius: 10px; margin-bottom: 18px; }
+.ny-banner h1, .ny-banner h2 { font-size: 1.75rem; }
+.ny-banner p { font-size: 0.95rem; margin-bottom: 14px; }
+.ny-banner .ny-cta { width: 100%; }
+.ny-tag { transform: rotate(2deg); min-width: 148px; padding: 12px 16px 10px; align-self: center; }
+.ny-tag .ny-tag-num { font-size: 2.4rem; }
+.ny-section { padding: 16px; border-radius: 10px; margin-bottom: 18px; }
+.ny-section-head h2 { font-size: 1.22rem; }
+.ny-highlights { grid-template-columns: 1fr; }
+}
