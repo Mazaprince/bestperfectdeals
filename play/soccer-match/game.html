@@ -5,58 +5,118 @@
 <title>Soccer Match — Star League</title>
 <style>
 :root{--gold:#ffb703}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
 html,body{margin:0;padding:0;font-family:"Trebuchet MS",Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#071a33,#0d2c52 55%,#0a3d24);min-height:100dvh}
+
 #wrap{max-width:1040px;margin:0 auto;padding:8px}
+
 #stage{position:relative;width:100%;aspect-ratio:960/600;background:#0a3d24;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
 .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:14px;background:linear-gradient(180deg,rgba(6,24,48,.90),rgba(6,40,24,.90));color:#fff;text-align:center;z-index:5}
+
 .overlay h1{margin:4px 0 2px;font-size:clamp(24px,4.6vw,44px);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+
 .overlay h1 .star{color:var(--gold)}
+
 .overlay p.sub{margin:2px 0 10px;color:#d7e6ff;font-size:clamp(13px,2vw,16px)}
+
 .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 12px;margin:6px 0;width:min(920px,100%)}
+
 .card h2{margin:2px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:#ffe9a8}
+
 #teams{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+
 .teamBtn{border:3px solid transparent;border-radius:12px;padding:8px 4px;cursor:pointer;color:#fff;font-weight:700;font-size:clamp(11px,1.8vw,15px);display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.07);font-family:inherit}
+
 .teamBtn .badge{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid rgba(255,255,255,.85);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+
 .teamBtn.sel{border-color:var(--gold);background:rgba(255,183,3,.18)}
+
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+
 .modeBtn,.lvlBtn{border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;font-size:15px;font-family:inherit}
+
 .modeBtn.sel{background:var(--gold);color:#231a00;border-color:var(--gold)}
+
 #levels{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+
 .lvlBtn{border-radius:10px;padding:7px 0;font-size:14px}
+
 .lvlBtn.sel{background:var(--gold);color:#231a00;border-color:var(--gold)}
+
 .lvlBtn.locked{opacity:.35;cursor:not-allowed}
+
 .lvlBtn .st{display:block;font-size:10px;color:#ffd94d;letter-spacing:1px}
+
 .lvlBtn.sel .st{color:#7a5200}
+
 #playBtn{background:linear-gradient(180deg,#ffd94d,#ffb703);color:#231a00;border:0;border-radius:999px;padding:14px 46px;font-size:clamp(18px,3vw,24px);font-weight:900;cursor:pointer;box-shadow:0 6px 0 #b97e00,0 12px 24px rgba(0,0,0,.4);margin:10px 0 4px;font-family:inherit}
+
 #playBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #b97e00}
+
 .smallBtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
+
 .howto{text-align:left;font-size:14px;line-height:1.55;color:#e6f0ff;max-width:760px}
+
 .howto b{color:#ffe9a8}
+
 #trophyLine{font-size:15px;color:#ffe9a8;font-weight:700;margin:6px 0}
+
 .hidden{display:none!important}
+
 #ftScore{font-size:clamp(28px,5.5vw,50px);font-weight:900;margin:6px 0}
+
 #ftStars{font-size:40px;color:#ffd94d;letter-spacing:6px;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+
 #controls{position:absolute;inset:0;z-index:4;pointer-events:none}
+
 #joyZone{position:absolute;left:0;bottom:0;width:46%;height:72%;pointer-events:auto;touch-action:none}
+
 #joyLabel{position:absolute;left:16px;bottom:156px;color:rgba(255,255,255,.85);font-weight:900;font-size:12px;text-shadow:0 1px 3px #000;pointer-events:none}
+
 #joy{width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.55);position:absolute;left:14px;bottom:22px;pointer-events:none;touch-action:none}
+
 #joyKnob{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.92);position:absolute;left:36px;top:36px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+
 #btns{display:grid;grid-template-columns:72px 72px;gap:10px;pointer-events:auto;position:absolute;right:12px;bottom:14px}
+
 .cbtn{width:72px;height:72px;border-radius:50%;border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:12px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit}
+
 .cbtn:active{filter:brightness(1.35)}
-#btnShoot{background:rgba(220,38,38,.78)}#btnPass{background:rgba(22,163,74,.78)}
-#btnSprint{background:rgba(37,99,235,.78)}#btnSwitch{background:rgba(124,58,237,.78)}
+
+#btnShoot{background:rgba(220,38,38,.78)}
+#btnPass{background:rgba(22,163,74,.78)}
+
+#btnSprint{background:rgba(37,99,235,.78)}
+#btnSwitch{background:rgba(124,58,237,.78)}
+
 #topBtns{position:absolute;top:8px;right:8px;z-index:6;display:flex;gap:6px}
+
 #topBtns button{background:rgba(6,24,48,.75);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;font-family:inherit}
+
 #powerWrap{position:absolute;left:50%;transform:translateX(-50%);bottom:142px;width:min(320px,60%);height:16px;background:rgba(0,0,0,.55);border:2px solid #fff;border-radius:999px;z-index:4;overflow:hidden}
+
 #powerBar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444)}
-@media(max-width:640px) and (orientation:portrait){/* portrait controls */#joy{width:96px;height:96px}#joyKnob{width:46px;height:46px;left:25px;top:25px}.cbtn{width:52px;height:52px;font-size:9px}#btns{grid-template-columns:52px 52px;gap:6px}}
-@media(max-width:640px){#levels{grid-template-columns:repeat(5,1fr)}
-#joy{width:124px;height:124px;left:10px;bottom:18px}#joyKnob{width:56px;height:56px;left:34px;top:34px}.cbtn{width:66px;height:66px;font-size:11px}
-#btns{grid-template-columns:66px 66px;gap:8px;right:8px;bottom:10px}#topBtns button{padding:5px 9px;font-size:12px}}
-</style></head><body>
+@media(max-width:640px) and (orientation:portrait) {
+/* portrait controls */#joy{width:96px;height:96px}
+#joyKnob{width:46px;height:46px;left:25px;top:25px}
+.cbtn{width:52px;height:52px;font-size:9px}
+#btns{grid-template-columns:52px 52px;gap:6px}
+}
+@media(max-width:640px) {
+#levels{grid-template-columns:repeat(5,1fr)}
+
+#joy{width:124px;height:124px;left:10px;bottom:18px}
+#joyKnob{width:56px;height:56px;left:34px;top:34px}
+.cbtn{width:66px;height:66px;font-size:11px}
+
+#btns{grid-template-columns:66px 66px;gap:8px;right:8px;bottom:10px}
+#topBtns button{padding:5px 9px;font-size:12px}
+}</style><link rel="stylesheet" href="/assets/css/season.css"><script src="/assets/js/season.js" defer></script></head><body>
 <div id="wrap"><div id="stage">
 <canvas id="cv" width="960" height="600"></canvas>
 <div id="topBtns"><button id="muteBtn" type="button">🔊 Sound</button><button id="pauseBtn" type="button" class="hidden">⏸ Pause</button></div>
@@ -727,16 +787,24 @@ window.__SL={start:(l,m)=>startMatch(l||1,m||save.mode),
 <!-- BPD fullscreen-fill v1 -->
 <style>
 html,body{height:100dvh!important;width:100%!important}
+
 body{margin:0!important;overflow:hidden!important}
+
 .bpd-root{max-width:none!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:6px!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+
 .bpd-root>*{flex-shrink:0}
+
 .bpd-root>section,.bpd-root>div{max-width:1180px}
+
 .bpd-stage{margin:auto!important}
+
 #app{max-width:none!important;width:100vw!important;height:100dvh!important}
+
 canvas{max-width:100%!important}
-/* compact chrome on short screens */
-@media(max-height:500px){.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}.bpd-root{padding:2px!important}}
-</style>
+@media(max-height:500px) {
+.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}
+.bpd-root{padding:2px!important}
+}</style>
 <script>
 (function(){function fit(){var vw=window.innerWidth,vh=window.innerHeight;
 var root=document.querySelector('#app,#wrap,.wrap,main');if(!root)return;root.classList.add('bpd-root');
@@ -753,4 +821,5 @@ window.addEventListener('resize',fit);window.addEventListener('orientationchange
 document.addEventListener('fullscreenchange',function(){setTimeout(fit,60);});
 fit();setTimeout(fit,120);setTimeout(fit,600);setInterval(fit,900);})();
 </script>
+<!-- bpd-assistant --><link rel="stylesheet" href="/assets/css/assistant.css"><script src="/assets/js/assistant.js" defer></script><!-- /bpd-assistant --><!-- bpd-ticker --><link rel="stylesheet" href="/assets/css/ticker.css"><script src="/assets/js/ticker.js" defer></script><!-- /bpd-ticker -->
 </body></html>

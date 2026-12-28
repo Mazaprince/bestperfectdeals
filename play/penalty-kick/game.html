@@ -23,7 +23,8 @@
         --navy: #0d1b2e;
         --stage-edge: #0a2417;
       }
-      @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
+
         :root {
           --bg: #0a120d;
           --panel: #12211a;
@@ -34,17 +35,23 @@
           --green-dark: #1d9e4b;
           --stage-edge: #05130b;
         }
-      }
+}
+
       * { box-sizing: border-box; }
+
       html, body { margin: 0; padding: 0; }
+
       body {
         font-family: "Barlow", system-ui, sans-serif;
         background: var(--bg);
         color: var(--ink);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
+
       button { font-family: inherit; cursor: pointer; min-height: 2.75rem; }
+
       .wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 28px; }
+
 
       /* ---------- Scoreboard bar ---------- */
       .scorebar {
@@ -52,21 +59,29 @@
         background: var(--navy); color: #fff; border-radius: 14px;
         padding: 10px 14px; margin-bottom: 12px;
       }
+
       .scorebar .game-name {
         font-family: "Barlow Condensed", sans-serif; font-weight: 700;
         font-size: 1.45rem; letter-spacing: .04em; text-transform: uppercase;
         margin-right: auto; line-height: 1;
       }
+
       .scorebar .game-name span { color: var(--gold); }
+
       .stat { text-align: center; min-width: 74px; }
+
       .stat .k { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: #9fb6cc; }
+
       .stat .v { font-family: "Barlow Condensed", sans-serif; font-size: 1.3rem; font-weight: 700; line-height: 1.05; }
+
       .icon-btn {
         background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
         border-radius: 10px; min-width: 2.75rem; padding: 0 10px; font-size: 1.05rem;
         display: inline-flex; align-items: center; justify-content: center;
       }
+
       .icon-btn:hover { background: rgba(255,255,255,.22); }
+
 
       /* ---------- Stage ---------- */
       .stage {
@@ -75,7 +90,9 @@
         box-shadow: 0 14px 34px rgba(6, 30, 16, .28);
         background: #0d2b1a;
       }
+
       canvas { display: block; width: 100%; height: auto; touch-action: none; }
+
 
       .banner {
         position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%) scale(.6);
@@ -84,10 +101,15 @@
         text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 26px rgba(0,0,0,.5);
         opacity: 0; pointer-events: none; white-space: nowrap; z-index: 4;
       }
+
       .banner.show { animation: banner-pop 1.25s ease forwards; }
+
       .banner.goal { color: #7dff9a; }
+
       .banner.bad { color: #ff9d94; }
+
       .banner.post { color: var(--gold); }
+
       @keyframes banner-pop {
         0% { opacity: 0; transform: translate(-50%,-50%) scale(.6); }
         14% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); }
@@ -95,9 +117,11 @@
         82% { opacity: 1; }
         100% { opacity: 0; transform: translate(-50%,-56%) scale(1); }
       }
-      @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+
         .banner.show { animation-duration: .01s; }
-      }
+}
+
 
       /* ---------- Overlay panels ---------- */
       .overlay {
@@ -105,76 +129,114 @@
         display: flex; align-items: center; justify-content: center;
         background: rgba(5, 18, 10, .66); padding: 16px;
       }
+
       .overlay[hidden] { display: none; }
+
       .card {
         background: var(--panel); color: var(--ink); border-radius: 16px;
         padding: 22px 22px 18px; max-width: 520px; width: 100%;
         text-align: center; box-shadow: 0 18px 44px rgba(0,0,0,.4);
         max-height: 100%; overflow-y: auto;
       }
+
       .card h2 {
         font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase;
         font-size: 2rem; margin: 0 0 4px; letter-spacing: .02em; line-height: 1.05;
       }
+
       .card p { margin: 6px 0; color: var(--muted); font-size: 1rem; }
+
       .card .big-score {
         font-family: "Barlow Condensed", sans-serif; font-size: 2.6rem; font-weight: 700;
         color: var(--green-dark); line-height: 1; margin: 8px 0 2px;
       }
+
       .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 6px; }
+
       .mode-btn {
         border-radius: 14px; border: 2px solid var(--line); background: var(--bg);
         padding: 16px 12px; text-align: center; color: var(--ink);
       }
+
       .mode-btn .mode-title {
         font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.5rem;
         text-transform: uppercase; display: block; line-height: 1.1;
       }
+
       .mode-btn .mode-desc { display: block; font-size: .9rem; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+
       .mode-btn.kids { border-color: #8fd0a2; }
+
       .mode-btn.kids:hover { background: #e2f5e8; }
+
       .mode-btn.pro { border-color: #e8a49e; }
+
       .mode-btn.pro:hover { background: #fdeceb; }
-      @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
+
         .mode-btn.kids:hover { background: #173826; }
+
         .mode-btn.pro:hover { background: #3a1d1a; }
-      }
+}
+
       .btn {
         border: none; border-radius: 12px; padding: 10px 22px;
         font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.25rem;
         text-transform: uppercase; letter-spacing: .04em;
       }
+
       .btn-primary { background: var(--green); color: #fff; }
+
       .btn-primary:hover { background: var(--green-dark); }
+
       .btn-ghost { background: transparent; color: var(--muted); border: 2px solid var(--line); }
+
       .btn-ghost:hover { color: var(--ink); }
+
       .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
       .trophy { width: 74px; height: 74px; margin: 2px auto 4px; display: block; }
+
 
       /* ---------- Controls under stage ---------- */
       .controls {
         display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap;
       }
+
       .kicks { display: flex; gap: 7px; align-items: center; }
+
       .kick-dot {
         width: 26px; height: 26px; border-radius: 50%;
         border: 2px solid var(--muted); background: var(--panel);
         position: relative; flex: none;
       }
+
       .kick-dot::after {
         content: ""; position: absolute; inset: 6px 3px auto auto; width: 6px; height: 6px;
         border-radius: 50%; background: var(--muted); opacity: .5;
       }
+
       .kick-dot.goal { background: var(--green); border-color: var(--green-dark); }
+
       .kick-dot.goal::after { background: #fff; }
+
       .kick-dot.saved { background: var(--red); border-color: #b23229; }
+
       .kick-dot.saved::after { background: #fff; }
+
       .kick-dot.miss { background: #9aa79c; border-color: #77857a; }
+
       .kick-dot.miss::after { background: #fff; }
+
       .kick-dot.now { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,179,1,.35); }
+
       .need-label { font-weight: 600; color: var(--muted); font-size: .95rem; }
+
       .wind-label { font-weight: 700; color: #9a6a00; font-size: .95rem; letter-spacing: .06em; }
-      @media (prefers-color-scheme: dark) { .wind-label { color: var(--gold); } }
+@media (prefers-color-scheme: dark) {
+ .wind-label { color: var(--gold); }
+}
+
       .shoot-btn {
         margin-left: auto; background: var(--gold); color: #231a00; border: none;
         border-radius: 999px; padding: 12px 38px;
@@ -182,53 +244,79 @@
         text-transform: uppercase; letter-spacing: .05em;
         box-shadow: 0 6px 0 #b57f00, 0 10px 20px rgba(0,0,0,.25);
       }
+
       .shoot-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b57f00; }
+
       .shoot-btn:disabled { opacity: .45; box-shadow: none; cursor: default; }
+
       .hint { width: 100%; text-align: center; color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
+
 
       /* ---------- Info sections ---------- */
       .info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
-      @media (max-width: 640px) { .info { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+ .info { grid-template-columns: 1fr; }
+}
+
       .info section {
         background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
       }
+
       .info h3 {
         font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-weight: 700;
         font-size: 1.3rem; margin: 0 0 8px; letter-spacing: .03em;
       }
+
       .info p, .info li { color: var(--muted); font-size: .97rem; line-height: 1.45; }
+
       .info ul { margin: 0; padding-left: 18px; }
+
       .level-list { list-style: none; padding: 0; margin: 0; }
+
       .level-list li {
         display: flex; justify-content: space-between; gap: 10px;
         padding: 7px 0; border-bottom: 1px dashed var(--line); color: var(--ink);
       }
+
       .level-list li:last-child { border-bottom: none; }
+
       .level-list .lv-name { font-weight: 600; }
+
       .level-list .lv-need { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+
       .tip {
         margin-top: 14px; background: var(--panel); border: 1px solid var(--line);
         border-radius: 14px; padding: 13px 18px; color: var(--muted); font-size: .97rem;
       }
-      .tip strong { color: var(--ink); }
 
-      /* Compact overlay cards on short phone stages so both modes stay visible */
-      @media (max-width: 560px) {
+      .tip strong { color: var(--ink); }
+@media (max-width: 560px) {
+
         .overlay { padding: 8px; }
+
         .card { padding: 13px 14px 11px; border-radius: 12px; }
+
         .card h2 { font-size: 1.45rem; }
+
         .card p { font-size: .88rem; margin: 4px 0; line-height: 1.3; }
+
         .card .big-score { font-size: 2rem; }
+
         .mode-grid { gap: 8px; margin: 10px 0 4px; }
+
         .mode-btn { padding: 10px 8px; border-radius: 10px; }
+
         .mode-btn .mode-title { font-size: 1.12rem; }
+
         .mode-btn .mode-desc { font-size: .78rem; line-height: 1.25; margin-top: 3px; }
+
         .btn { font-size: 1.1rem; padding: 8px 18px; }
+
         .btn-row { margin-top: 10px; }
+
         .trophy { width: 52px; height: 52px; }
-      }
-    </style>
-  </head>
+}</style>
+  <link rel="stylesheet" href="/assets/css/season.css"><script src="/assets/js/season.js" defer></script></head>
   <body>
     <main class="wrap">
       <!-- Scoreboard -->
@@ -1015,16 +1103,24 @@
 <!-- BPD fullscreen-fill v1 -->
 <style>
 html,body{height:100dvh!important;width:100%!important}
+
 body{margin:0!important;overflow:hidden!important}
+
 .bpd-root{max-width:none!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:6px!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+
 .bpd-root>*{flex-shrink:0}
+
 .bpd-root>section,.bpd-root>div{max-width:1180px}
+
 .bpd-stage{margin:auto!important}
+
 #app{max-width:none!important;width:100vw!important;height:100dvh!important}
+
 canvas{max-width:100%!important}
-/* compact chrome on short screens */
-@media(max-height:500px){.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}.bpd-root{padding:2px!important}}
-</style>
+@media(max-height:500px) {
+.scorebar,.title,.hud,.mode-row,.hud-top{transform:scale(.74);transform-origin:top center;margin-bottom:-16px!important}
+.bpd-root{padding:2px!important}
+}</style>
 <script>
 (function(){function fit(){var vw=window.innerWidth,vh=window.innerHeight;
 var root=document.querySelector('#app,#wrap,.wrap,main');if(!root)return;root.classList.add('bpd-root');
@@ -1041,5 +1137,6 @@ window.addEventListener('resize',fit);window.addEventListener('orientationchange
 document.addEventListener('fullscreenchange',function(){setTimeout(fit,60);});
 fit();setTimeout(fit,120);setTimeout(fit,600);setInterval(fit,900);})();
 </script>
+<!-- bpd-assistant --><link rel="stylesheet" href="/assets/css/assistant.css"><script src="/assets/js/assistant.js" defer></script><!-- /bpd-assistant --><!-- bpd-ticker --><link rel="stylesheet" href="/assets/css/ticker.css"><script src="/assets/js/ticker.js" defer></script><!-- /bpd-ticker -->
 </body>
 </html>
